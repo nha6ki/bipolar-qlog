@@ -1431,8 +1431,6 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
 .waiting .primary{margin-top:7px;padding:8px 14px}
 .sleepStep label{display:block;font-weight:600}
 .sleepStep select,.sleepStep input[type=time]{display:block;width:100%;box-sizing:border-box;min-width:0;padding:10px 12px;border:1px solid #acc6bf;background:white;min-height:48px;border-radius:12px;font-size:1.05rem;margin-top:5px}
-.sleepStep .keepBed{display:flex;align-items:center;gap:10px;min-height:44px}
-.keepBed input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
 .clockKey{display:flex;gap:16px;font-size:.84rem;font-weight:600;color:#424f98}
 .clockKey span{display:flex;align-items:center;gap:6px}
 .clockKey span:before{content:"";width:10px;height:10px;background:#515faf;border-radius:50%}
@@ -4574,7 +4572,7 @@ function setSleepMode(auto){
 }
 
 // A bedtime is a draft, never an SL01 answer. Only the local wall-clock minute
-// can cross a reload, with explicit consent for this night and this demo mode.
+// can cross a reload, separately for each demo mode.
 let pendingBed=null
 const bedKey=()=>'bql.bedtime.v1.'+(walkthrough?'sample':'empty')
 function recentBedtime(stamp){
@@ -4590,22 +4588,26 @@ function restoreBedtime(){
   else if(stamp!=null)window.localStorage.removeItem(key)
  }catch{} // Storage may be disabled. In-memory entry still works.
 }
-function replaceBedtime(stamp=null,keep=false){
- if(keep||pendingBed?.keep){
+function replaceBedtime(stamp=null){
+ let keep=false
+ if(stamp||pendingBed?.keep){
   try{
    const store=window.localStorage,key=bedKey()
    const saved=store.getItem(key)
-   if((pendingBed?.keep&&saved!==pendingBed.stamp)||(!pendingBed?.keep&&recentBedtime(saved))){
+   if(pendingBed?.keep?saved!==pendingBed.stamp:recentBedtime(saved)){
     $('err').textContent=L('別のタブで就寝記録が変更されました。元のタブで確認してください。','Check the bedtime in the other tab first.')
     return false
    }
-   if(keep)store.setItem(key,stamp)
-   else if(saved===pendingBed?.stamp)store.removeItem(key)
+   if(stamp){
+    store.setItem(key,stamp)
+    keep=true
+   }else store.removeItem(key)
   }catch{
-   $('err').textContent=pendingBed?.keep?
-    L('一時保存を解除できません。ブラウザーの保存設定を確認してください。','Cannot clear the draft. Check browser storage permissions.'):
-    L('一時保存できません。チェックを外すとこの画面で続けられます。','Storage unavailable. Uncheck the box to continue in this tab.')
-   return false
+   // Never leave a previously stored timestamp behind after an edit or removal.
+   if(pendingBed?.keep){
+    $('err').textContent=L('一時保存を更新できません。ブラウザーの保存設定を確認してください。','Cannot update the draft. Check browser storage permissions.')
+    return false
+   }
   }
  }
  pendingBed=stamp?{stamp,keep}:null
@@ -4646,17 +4648,13 @@ function openSleepStep(waking){
   `<div class="sleepResult"><span>${L('睡眠時間の目安','Time in bed')}</span><output id="wakeResult" for="stepTime" aria-live="polite"></output></div>
   <small>${L('寝つくまでや途中で起きていた時間も含みます。起床日の記録になります。','Includes time awake in bed. Saved on the day you got up.')}</small>
   ${last('SL01',day)?.demo?'<small>'+L('今日の睡眠の入力例を更新します。','This updates today’s sample sleep entry.')+'</small>':''}`:
-  `<label class="keepBed"><input id="bedKeep" type="checkbox" ${pendingBed?.keep?'checked':''}>
-  <span>${L('タブを閉じても就寝日時を保持する','Keep bedtime after closing this tab')}</span></label>
-  <small>${L('オフの場合は朝までこのページを開いたままにしてください。オンの場合は同じブラウザーで再開できます。共有端末ではオフにしてください。','Leave this page open until morning, or check the box to resume in the same browser. Leave it off on shared devices.')}</small>
-  <small>${L('起床の記録・取り消し時、または就寝から24時間後にページを開いたときに削除します。','The draft clears on completion or cancellation, or when the page is active after 24 hours.')}</small>`
+  ''
  modal(title,`<div class="stack sleepStep">
   ${dayField}
   <div><label for="stepTime">${waking?fmt(day)+L(' の起床時刻',' · Wake time'):L('就寝時刻','Bedtime')}</label>
   <input type="time" id="stepTime" required step="60" value="${waking?now():start.slice(-5)}" ${waking?'oninput="wakePreview()"':''}></div>
   ${description}
   <div id="err" role="alert" class="error"></div>
-  <small>${L('架空の時刻でお試しください。','Use fictional times only.')}</small>
   ${btn(L('保存','Save'),waking?'saveWakeTime()':'saveBedtime()','primary')}
   ${!waking&&pendingBed?btn(L('就寝の記録を取り消す','Discard bedtime'),'cancelBedtime()','link danger'):''}</div>`)
  openedAt=Date.now()
@@ -4668,8 +4666,9 @@ function saveBedtime(){
   $('err').textContent=L('現在までの24時間以内の就寝日時を入力してください。','Enter a bedtime within the past 24 hours.')
   return
  }
- if(!replaceBedtime(stamp,$('bedKeep').checked))return
+ if(!replaceBedtime(stamp))return
  closeSheet();render()
+ if(!pendingBed.keep)return toast(L('一時保存できないため、このタブを開いたままにしてください。','Storage unavailable. Keep this tab open.'))
  toast(L('起きたら「起床を記録」を選んでください。','Choose “Log wake time” when you get up.'))
 }
 function cancelBedtime(){
@@ -4856,7 +4855,7 @@ function renderDemoNotice(){
  <summary>${I('shield',16)}<span>${L('架空データ専用・診断や治療には使えません','Fictional data only · Not for diagnosis or treatment')}</span>${I('down',14)}</summary>
  <div class="demoInfo">
  <h2>${L('体験版を使う前に','About this demo')}</h2>
- <p>${L('実際の健康情報や個人情報は入力しないでください。回答・メモ・予定は再読み込みで初期状態に戻ります。希望した場合のみ、起床前の就寝日時をブラウザーに一時保存します。保存したPDFは端末に残ります。','Use fictional information only. Reloading resets answers, notes and schedules. Only a pending bedtime can be kept in this browser if you opt in. Downloaded PDFs remain on your device.')}</p>
+ <p>${L('実際の健康情報や個人情報は入力しないでください。回答・メモ・予定は再読み込みで初期状態に戻ります。起床前の就寝日時だけはブラウザーに自動で一時保存されます。共有端末での就寝記録は避けてください。保存したPDFは端末に残ります。','Use fictional information only. Reloading resets answers, notes and schedules. This browser automatically stores only the pending bedtime until wake-up, cancellation or expiry. Avoid logging bedtime on shared devices. Downloaded PDFs remain on your device.')}</p>
  <p>${L('記録と振り返りを試すためのデモです。病気の診断・治療・予防を目的としていません。得点だけで状態を判断したり、服薬を変更したりせず、主治医に相談してください。','This demo is for exploring a diary. It does not diagnose, treat or prevent illness. Discuss concerns with your clinician. Do not use scores alone to assess your health or change medication.')}</p>
  <p>${L('医療機関への自動送信や見守りはありません。緊急時はアプリを使わず、地域の救急に連絡してください。相談先は「振り返り」から確認できます。','There is no monitoring or automatic notification to clinicians. In an emergency, contact local emergency services. Support resources are available under Review.')}</p>
  </div></details>`
