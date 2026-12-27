@@ -44,7 +44,9 @@ python3 -X utf8 build.py
 node test.mjs
 ```
 
-`src/` が編集対象です。ビルドすると単独で動作する `docs/index.html` と、開発用の `.dev/` が生成されます。配布するHTMLには開発用の確認画面を含めていません。変更後は再ビルドし、テスト後に `docs/index.html` も一緒に更新します。
+`src/` が編集対象です。ビルドすると単独で動作する `docs/index.html` と、開発用の `.dev/` が生成されます。配布するHTMLには開発用の確認画面を含めていません。変更後は再ビルドし、テスト後に `docs/` の生成物も一緒に更新します。
+
+タブ用アイコンは配色に連動し、HTMLに含まれます。ホーム画面用のアイコンは「茜と紺」で固定し、Web配信時に `icons/` と `site.webmanifest` を使います。ロゴの原画を変更したときだけ、ビルド前に Inkscape 1.4 で `node tools/export-icons.mjs` を実行して `src/icons/` を更新してください。
 
 ## 製作者・ライセンス
 

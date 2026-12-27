@@ -3016,7 +3016,37 @@ vm.runInNewContext(source+'\n;('+walkthroughTests.toString()+')()', {...context,
 const published=fs.readFileSync('docs/index.html','utf8')
 const releaseCode=published.split('<script>')[1].split('</script>')[0]
 assert(!/openChecks|checkCases|trialBar|M12 ·|downloadContract|questionContract|[?]check=|deviceChecks|checkMode|bootTrial|trialSaved|planKeep|localStorage[.]setItem/.test(published))
-assert.deepEqual(fs.readdirSync('docs').sort(),['.nojekyll','index.html'])
+assert.deepEqual(fs.readdirSync('docs').sort(),['.nojekyll','icons','index.html','site.webmanifest'])
+const manifest=JSON.parse(fs.readFileSync('docs/site.webmanifest','utf8'))
+const iconFiles=['apple-touch-icon.png','icon-192.png','icon-512.png','maskable-512.png']
+assert.deepEqual(fs.readdirSync('docs/icons').sort(),iconFiles)
+assert.deepEqual([manifest.name,manifest.scope,manifest.start_url],['Bipolar Q-Log','./','./'])
+assert.deepEqual(manifest.icons.map(x=>[x.src,x.sizes,x.purpose]),[
+ ['icons/icon-192.png','192x192','any'],['icons/icon-512.png','512x512','any'],['icons/maskable-512.png','512x512','maskable']
+])
+function assertIcon(png,size){
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+ assert.equal(png.readUInt32BE(16),size)
+ assert.equal(png.readUInt32BE(20),size)
+}
+for(const [i,file] of iconFiles.entries()){
+ const png=fs.readFileSync('docs/icons/'+file)
+ assertIcon(png,[180,192,512,512][i])
+ assert.deepEqual(png,fs.readFileSync('src/icons/'+file))
+}
+assert(published.includes('rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"'))
+assert(published.includes('rel="manifest" href="./site.webmanifest"'))
+const [,iconLight,iconDark]=published.match(/id="tabIcon"[^>]*href="([^"]+)" data-dark="([^"]+)"/)
+assert.notEqual(iconLight,iconDark)
+for(const url of [iconLight,iconDark]){
+ assert(url.startsWith('data:image/png;base64,'))
+ assertIcon(Buffer.from(url.split(',')[1],'base64'),64)
+}
+const favicon={dataset:{dark:iconDark},getAttribute:()=>iconLight}
+vm.runInNewContext(releaseCode+'\n;assert.equal(tabIcon.href,light);toggleTheme();assert.equal(tabIcon.href,dark);toggleTheme();assert.equal(tabIcon.href,light)',{
+ ...context,light:iconLight,dark:iconDark,document:{...document,documentElement:{},querySelector:s=>s==='#tabIcon'?favicon:null},window:{addEventListener(){}}
+})
+console.log('PASS Taigan tab theme cycle, Apple touch icon and maskable home screen assets')
 // Exercise the two entry points in the actual release without launching a dialer.
 function supportLinkTests(){
  function check(html){

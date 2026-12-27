@@ -263,10 +263,13 @@ function themeLabel(){
 function themeIcon(){
  return I(currentTheme()==='dark'?'sun':'moon',20)
 }
+const tabIcon=document.querySelector?.('#tabIcon')
+const lightIcon=tabIcon?.getAttribute('href')
 function applyTheme(){
  const mode=currentTheme()
  document.documentElement.setAttribute?.('data-theme',mode)
  document.querySelector?.('meta[name="theme-color"]')?.setAttribute('content',mode==='dark'?'#20203b':'#ffffff')
+ if(tabIcon)tabIcon.href=mode==='dark'?tabIcon.dataset.dark:lightIcon
  // Update in place so focus, dates, form drafts and the open report survive.
  const button=document.querySelector?.('#themeButton')
  if(button){

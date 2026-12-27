@@ -44,7 +44,9 @@ python3 -X utf8 build.py
 node test.mjs
 ```
 
-Edit the files in `src/`. The build generates the standalone app in `docs/index.html` and development previews in `.dev/`. The standalone app excludes developer checks. After editing, rebuild, run the tests, and commit the updated `docs/index.html` alongside your source changes.
+Edit the files in `src/`. The build generates the standalone app in `docs/index.html` and development previews in `.dev/`. The standalone app excludes developer checks. After editing, rebuild, run the tests, and commit the generated files in `docs/` with your source changes.
+
+Both tab icons are embedded in the HTML and follow the active theme. The hosted home-screen shortcut uses the fixed light artwork in `icons/` and `site.webmanifest`. Only when changing the artwork, run `node tools/export-icons.mjs` with Inkscape 1.4 before building to refresh `src/icons/`.
 
 ## Author and license
 

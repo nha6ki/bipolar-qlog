@@ -1,4 +1,4 @@
-import re,json,sys,hashlib,collections
+import base64,re,json,sys,hashlib,collections
 from pathlib import Path
 p=Path('src/questions.json')
 if len(sys.argv)>1:
@@ -87,8 +87,13 @@ def scripts(dev):
    code="\n".join(line.rstrip() for line in code.split("\n"))
   parts.append(code)
  return '\n'.join(parts)
+def tab_icon(mode):
+ data=Path('src/icons/tab-'+mode+'.png').read_bytes()
+ return 'data:image/png;base64,'+base64.b64encode(data).decode('ascii')
+
 def template(dev):
- return read('shell.html').replace('@CSS@',read('style.css')+(read('checks.css') if dev else '')+art+read('theme.css')).replace('@JS@',scripts(dev)).replace('@DATA@',json.dumps(a,ensure_ascii=False,separators=(',',':')))
+ shell=read('shell.html').replace('@LIGHT_ICON@',tab_icon('light')).replace('@DARK_ICON@',tab_icon('dark'))
+ return shell.replace('@CSS@',read('style.css')+(read('checks.css') if dev else '')+art+read('theme.css')).replace('@JS@',scripts(dev)).replace('@DATA@',json.dumps(a,ensure_ascii=False,separators=(',',':')))
 def render(dev):
  html=template(dev)
  license_text=Path('LICENSE').read_text(encoding='utf-8').strip()
@@ -113,9 +118,13 @@ bundle['forms']['bdsx']=json.loads(bds)
 assert '</script' not in dmx.lower()+bds.lower()
 release=render(False)
 assert all(x not in release for x in ('openChecks','bootTrial','downloadContract','deviceChecks','trialBar','questionContract','planKeep'))
-Path('docs').mkdir(exist_ok=True)
+# Only the hosted shortcut uses separate files. Both tab icons stay in the HTML.
+for root in (Path('docs'),Path('.dev')):
+ (root/'icons').mkdir(parents=True,exist_ok=True)
+ (root/'site.webmanifest').write_bytes(Path('src/site.webmanifest').read_bytes())
+ for filename in ('apple-touch-icon.png','icon-192.png','icon-512.png','maskable-512.png'):
+  (root/'icons'/filename).write_bytes((Path('src/icons')/filename).read_bytes())
 Path('docs/.nojekyll').write_text('\n')
 Path('docs/index.html').write_text(release)
-Path('.dev').mkdir(exist_ok=True)
 Path('.dev/index.html').write_text(render(True))
 Path('.dev/questions.html').write_text(diary['review_page'](previous,a,labels,why,topics))
