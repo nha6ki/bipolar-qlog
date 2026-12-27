@@ -43,7 +43,7 @@ function pdfDocument(r,detailed=false){
  let commands=[],words=[]
  const text=(...args)=>{words.push(String(args[0]));commands.push(()=>tools.text(...args))}
  const rect=(...args)=>commands.push(()=>tools.rect(...args))
- const diaryPlot=(g,...args)=>{
+ const diaryPlot=(g,left,right,top,bottom)=>{
   if(!detailed){
    // Describe only marks in the summary. Never take free text from raw rows.
    const t=g.trend
@@ -60,7 +60,13 @@ function pdfDocument(r,detailed=false){
    if(entries.length)words.push(entries.join('\n'))
   }
   if(g.trend.sleepBands?.length===2)words.push(...g.trend.sleepBands.map(b=>b.label))
-  commands.push(()=>pdfDiaryPlot(g,tools,...args))
+  const chartEnd=bottom-pdfSleepHeight(g)
+  commands.push(()=>pdfDiaryPlot(g,tools,left,right,top,chartEnd))
+  if(g.sleepClock){
+   words.push(L('就寝・起床時刻（起床日ごと）','Bedtime and wake time (by wake date)'))
+   words.push(g.sleepClock.spans.map((p,i)=>g.stats.ds[i]+'  '+(p?sleepDisplay(p.v):'—')).join('\n'))
+   commands.push(()=>pdfSleepPlot(g,tools,detailed?68:50,left,right,chartEnd+52,bottom))
+  }
  }
  const scorePlot=(p,dates,...args)=>{
   if(!detailed)words.push(dates.map((d,i)=>d.end+(d.clock?' '+d.clock:'')+' '+plotNumber(d,p.values[i])).join('、'))
@@ -114,7 +120,7 @@ function pdfDocument(r,detailed=false){
   const s=g.stats,hasPlot=!continued&&(s.n||g.rows.length),info=pdfDiaryInfo(g)
   const title=wrap(g.label+(continued?L('（続き）',' (continued)'):''),674,18,true)
   const value=hasPlot?pdfStatLines(g,info.value,wrap,199,18):[]
-  const block=hasPlot?Math.max(g.trend.sleepBands?.length===2?292:155,105+value.length*26+(s.extraCoverage?22:0),(g.trend.lanes?.length||0)*20+45):0
+  const block=hasPlot?pdfSleepHeight(g)+Math.max(g.trend.sleepBands?.length===2?292:155,105+value.length*26+(s.extraCoverage?22:0),(g.trend.lanes?.length||0)*20+45):0
   // Keep short tables with the plot when they fit on a fresh page.
   const header=title.length*27+block+(hasPlot?48:39)
   const rows=!continued&&g.rows.length<=14?g.rows.reduce((n,row)=>n+10+24*wrap(row.text,524).length,0):0

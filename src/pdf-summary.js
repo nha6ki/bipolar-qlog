@@ -22,9 +22,9 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
   if(s.extraCoverage)detail.push(...wrap(s.extraCoverage,165,13))
   if(s.absent?.length&&s.absent.length<s.n)detail.push(...wrap(absenceSummary(get(g.id),s.absent.length),165,13))
   const content=label.length*21+stat.length*18+detail.length*17+10
-  const height=Math.max(t.sleepBands?.length===2?276:92,content+18,(t.lanes?.length||0)*20+33)
+  const height=pdfSleepHeight(g)+Math.max(t.sleepBands?.length===2?276:92,content+18,(t.lanes?.length||0)*20+33)
   return {height,draw(y,h){
-   let at=y+(h-content)/2
+   let at=y+(h-pdfSleepHeight(g)-content)/2
    for(const v of label){text(v,50,at+17,17,ink,true);at+=21}
    at+=6
    for(const v of stat){text(v,50,at+14,14,green,true);at+=18}

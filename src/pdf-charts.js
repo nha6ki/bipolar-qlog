@@ -24,6 +24,46 @@ function pdfStatLines(g,value,wrap,width,size){
  const lines=bands?.length===2?[L('就寝〜起床 ','In bed ')+bands[0].average,L('手入力 ','Manual ')+bands[1].average]:[value]
  return lines.flatMap(line=>wrap(line,width,size,true))
 }
+// The clock panel shares its date columns with the duration plot above it.
+// Reserve the same height in the page planner and in both PDF renderers.
+function pdfSleepHeight(g){return g.sleepClock?154:0}
+function pdfSleepPlot(g,{c,text,rect},labelX,left,right,top,bottom){
+ const {spans,lo,hi,step}=g.sleepClock,ds=g.stats.ds
+ const dx=(right-left)/ds.length,x=i=>left+(i+.5)*dx
+ const y=v=>top+(v-lo)/(hi-lo)*(bottom-top)
+ const {ink,muted}=pdfColors,bed='#515faf',wake='#a95813'
+ const circle=(cx,cy,r)=>{
+  c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle=bed;c.fill()
+ }
+ const square=(cx,cy,r)=>rect(cx-r,cy-r,2*r,2*r,wake)
+ const mid=(top+bottom)/2
+ text(L('就寝・起床時刻','Bedtime and wake time'),labelX,mid-32,16,ink,true)
+ text(L('起床日ごと','By wake date'),labelX,mid-11,13,muted)
+ circle(labelX+6,mid+10,5)
+ text(L('就寝','Bedtime'),labelX+21,mid+15,14,bed,true)
+ square(labelX+6,mid+33,4.5)
+ text(L('起床','Wake time'),labelX+21,mid+38,14,wake,true)
+ spans.forEach((p,i)=>{
+  if(!p)rect(left+i*dx,top-5,dx+.1,bottom-top+10,'#e6ebec')
+ })
+ for(const i of pdfTicks(ds.length,Math.min(8,Math.floor((right-left)/55)))){
+  rect(x(i),top-5,1,bottom-top+10,'#d3dedc')
+  text(ds[i].slice(5).replace('-','/'),x(i),bottom+22,12.5,muted,false,'center')
+ }
+ for(let v=lo;v<=hi;v+=step){
+  const label=(v<0?L('前日 ','Prev. '):'')+clockLabel(v)
+  rect(left,y(v),right-left,1,v===0?'#94a5bf':'#cfddda')
+  text(label,left-9,y(v)+4.5,13,muted,v===0,'right')
+ }
+ const w=Math.min(14,dx*.54),r=Math.min(4.5,dx*.4)
+ spans.forEach((p,i)=>{
+  if(!p)return
+  const a=y(p.start),b=y(p.end),cx=x(i)
+  rect(cx-w/2,a,w,b-a,'#bfd0e7')
+  circle(cx,a,r)
+  square(cx,b,r*.91)
+ })
+}
 function pdfDiaryPlot(g,{c,text,rect,wrap},left,right,top,bottom){
  const {trend:t,stats:s,kind}=g,{green,muted}=pdfColors
  // Both methods use the same day positions and hour scale. Only one panel owns each observation.

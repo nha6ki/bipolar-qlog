@@ -250,7 +250,7 @@ function compareGraphs(ds,index){
  }).join('')
 }
 // Each column belongs to a wake date. Minutes before its midnight are negative.
-function sleepClockPlot(ds,index,left){
+function sleepClockData(ds){
  const spans=ds.map(d=>{
   const v=answeredOn('SL01',d)&&last('SL01',d).interval
   if(!v)return null
@@ -258,10 +258,16 @@ function sleepClockPlot(ds,index,left){
   return {start:end-v.minutes,end,v}
  })
  const entries=spans.filter(Boolean)
- if(!entries.length)return ''
+ if(!entries.length)return null
  const first=Math.min(...entries.map(p=>p.start)),lastMinute=Math.max(...entries.map(p=>p.end))
  const step=[60,120,180,240,360,480,720].find(n=>Math.ceil(lastMinute/n)-Math.floor(first/n)<=5)
  const lo=Math.floor(first/step)*step,hi=Math.ceil(lastMinute/step)*step
+ return {spans,lo,hi,step}
+}
+function sleepClockPlot(ds,index,left){
+ const clock=sleepClockData(ds)
+ if(!clock)return ''
+ const {spans,lo,hi,step}=clock
  const right=25,x=compareX(ds,left,right),y=v=>12+108*(v-lo)/(hi-lo)
  const radius=Math.min(4.3,119/ds.length),width=Math.min(13,173/ds.length)
  let marks=''

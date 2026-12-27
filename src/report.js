@@ -42,7 +42,8 @@ function reportSnapshot(){
  const groups=selectedReport().map(id=>{
   const q=get(id),kind=inputSpec(q).kind
   return {id,label:q.question[lang]+(custom[id]?' · '+id:''),kind,
-   stats:reportStats(id,ds,kind,scheduled),trend:comparisonSeries(id,ds),rows:dailyRows(id,ds)}
+   stats:reportStats(id,ds,kind,scheduled),trend:comparisonSeries(id,ds),rows:dailyRows(id,ds),
+   sleepClock:id==='SL01'?sleepClockData(ds):null}
  })
  const note=includeNote&&reportedNote.trim()?reportedNote:''
  const selected=eligibleForms(ds).filter(x=>reportScaleIds.has(x.id))

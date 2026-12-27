@@ -444,7 +444,6 @@ function edit(id){
  ${a&&a.state!=='answered'?'<p class="sub">'+E(display(id,a))+'</p>':''}
  <div class="answerActions">
  <div id="err" class="error" role="alert"></div>
- <small>${L('実際の健康情報は入力しないでください。','Do not enter personal health information.')}</small>
  <div class="saveRow">
  ${skipped?'':btn(L('スキップ','Skip'),"saveDaily('"+id+"','skip')",'link skipAction')}
  ${btn(L('保存','Save'),"saveDaily('"+id+"')",'primary','id="dailySave"')}</div></div>

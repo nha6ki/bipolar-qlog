@@ -19,7 +19,6 @@ dialog{max-height:min(94dvh,calc(var(--view-height,100dvh) - 8px));scroll-paddin
 #sheetTitle{outline:none}
 .inside .stack,.stack{grid-template-columns:minmax(0,1fr)}
 .inside input,.inside textarea,.inside select{font-size:max(1rem,16px);scroll-margin-block:8px}
-.answerActions small{display:block;text-align:center;line-height:1.5;margin:0 0 10px}
 .error:not(:empty){margin-bottom:8px}
 .saveRow{display:flex;flex-wrap:wrap;gap:8px}
 .saveRow button{flex:1 1 116px;min-height:48px;padding:10px 4px;font-size:.9375rem}
@@ -262,7 +261,6 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
  .scale .on{box-shadow:0 3px 6px #09605722}
  .scale+.between{margin-top:-9px}
  .answerActions{padding-top:10px}
- .answerActions small{font-size:.79rem}
  .inside summary{font-size:.93rem}
  .case{font-size:.94rem}
 }
