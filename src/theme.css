@@ -1,0 +1,100 @@
+/* A3-2 対岸. Screen themes never recolor the PDF canvas or print sheet. */
+@media screen{
+ :root{
+  color-scheme:light;
+  --sky:#f8d5cb;--sun:#b73250;--deep:#292548;--fog:#fbe4de;--band:#fbe4de;
+  --ink:#292548;--mut:#665971;--bg:#faf4f4;--surface:#fff;--line:#e3d9e1;
+  --teal:#393360;--solid:#393360;--light:#f0eaf5;--soft:#f7f4fa;--ind:#504d92;
+  --accent:#a82749;--blush:#f9e7ec;--warm:#fcf0da;--gold:#895011;--danger:#982f40;
+  --plot1:#504276;--plot2:#505dae;--plot3:#a54b16;--plot4:#8c4785;
+  --plot5:#226785;--plot6:#913451;--plot7:#975015;
+ }
+ :root[data-theme=dark]{
+  color-scheme:dark;
+  --sky:#8880b0;--sun:#ffdf87;--deep:#17182f;--fog:#302f54;--band:#302d50;
+  --ink:#f7f4ff;--mut:#c6c1dc;--bg:#17182f;--surface:#24243f;--line:#474766;
+  --teal:#ddd5ff;--solid:#615598;--light:#3d385e;--soft:#302f4e;--ind:#b6c3ff;
+  --accent:#ffdf87;--blush:#50374e;--warm:#493d36;--gold:#ffda90;--danger:#ffa4b3;
+  --plot1:#dfd5ff;--plot2:#aabfff;--plot3:#ffbc86;--plot4:#e7a9f1;
+  --plot5:#8fddf1;--plot6:#ffa3bf;--plot7:#ffdc83;--curve-lightness:76%;
+ }
+ :root{color:var(--ink);background:var(--bg)}
+ header,nav,dialog{color:var(--ink);background:var(--surface)}
+ .brand{color:var(--ink)}
+ .brand b,nav button.on,nav button:hover,.utilities .themeButton{color:var(--accent)}
+ nav .on:after,.dayProgress i,.books i:nth-child(2){background:var(--sun)}
+ nav .on:before,#notice,.catalog,.chapter,.chapter3{background:var(--band);color:var(--ink)}
+ .chapter3:before{filter:none}
+ .chapter .sub,.catalog p,.demoInfo h2{color:var(--ink)}
+ .books i:first-child,.books i:last-child{background:var(--solid)}
+ .utilities .themeButton{display:inline-flex;min-width:44px;min-height:44px;border-radius:50%}
+ .utilities .themeButton:hover{background:var(--band)}
+ .head .utilities{gap:2px}
+ .journal .hero{color:var(--ink);background-color:var(--fog)}
+ .hero .dateBtn,.hero .link,.hero .complete,.journal .dayProgress b,.journal .demoHint,.journal .noPlan{color:var(--ink)}
+ .dayProgress span{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+ .journal .hero .dateBtn,.journal .hero .link{background:transparent}
+ .journal .hero .dateBtn:hover,.journal .hero .link:hover{background:var(--fog)}
+ .primary:enabled:hover,.week .chosen:hover{background:var(--accent);color:white}
+ .sym.rose{color:var(--accent);background:var(--blush)}
+ .sym.blue,.bedAction .bedStart{background:var(--light);color:var(--teal)}
+ .comparePlot svg text,.plot text,.scorePlots svg text{fill:var(--mut)}
+ .clockKey,.clockKey span:first-child{color:var(--plot2)}
+ .clockKey span:first-child:before{background:var(--plot2)}
+ .clockKey span+span{color:var(--plot7)}
+ .clockKey span+span:before{background:var(--plot7)}
+ .periodStart{--edge:var(--solid)}
+ .periodEnd{--edge:#884275}
+
+ /* Raised and lowered mood share a horizon. The arrow gives direction. */
+ .dayList .sym{color:var(--teal);background:var(--light)}
+ .dayList .sym.blue{color:var(--ind);background:var(--soft)}
+ .dayList .sym.rose{color:var(--accent);background:var(--blush)}
+ .dayList .sym.gold{color:var(--gold);background:var(--warm)}
+ .dayList .sym svg{width:22px;height:22px}
+ .dayList [data-id="EN01"] .sym path{fill:currentColor;fill-opacity:.17}
+ .dayList [data-id="SL01"] .sym path{fill:currentColor;fill-opacity:.13}
+ .pageIcon{flex:none;vertical-align:middle}
+ nav button[aria-current=page] .pageShape{fill:currentColor}
+ nav button[aria-current=page] .pageDetail{stroke:var(--surface);stroke-width:2}
+ nav button[aria-current=page]{font-weight:700}
+ @media (max-width:920px){
+  nav button{padding-block:4px;gap:3px;min-height:56px}
+  nav .on:before{height:32px;top:0;width:54px;border-radius:16px}
+  nav .pageIcon{width:24px;height:24px}
+ }
+ @media (max-width:380px){
+  .journal .dayList .sym svg{width:20px;height:20px}
+ }
+ @media (forced-colors:active){
+  nav button[aria-current=page] .pageShape{fill:none}
+  nav button[aria-current=page] .pageDetail{stroke:currentColor}
+  nav button[aria-current=page]{outline:2px solid currentColor;outline-offset:-3px}
+ }
+ .themeButton:focus-visible{outline-color:var(--accent)}
+ [data-theme=dark] :is(header,nav){background:#20203b}
+ [data-theme=dark] .primary,[data-theme=dark] .hero .primary{background:var(--sun);color:var(--deep)}
+ [data-theme=dark] .primary:enabled:hover{background:#ffedb8;color:var(--deep)}
+ [data-theme=dark] .week .chosen:hover{background:#635992}
+ [data-theme=dark] .comparePlot [stroke=white]{stroke:var(--surface)}
+ [data-theme=dark] svg [stroke="#cfdfdc"]{stroke:#545778}
+ [data-theme=dark] svg [stroke="#cdd9ea"]{stroke:#656c9a}
+ [data-theme=dark] .chapter:before{mask-image:linear-gradient(90deg,transparent 48%,#000 84%)}
+ [data-theme=dark] .chapter .mini{background:var(--surface)}
+ [data-theme=dark] .periodFields button:not([aria-pressed=true]) small{color:var(--ink)}
+ [data-theme=dark] .reportSetup.manyPicks .reportJump{background:var(--sun);color:var(--deep)}
+ [data-theme=dark] .hero .dateBtn{background:#302f5440}
+ [data-theme=dark] .scoreStrip [stroke="#dce6e4"]{stroke:#555777}
+ [data-theme=dark] .scoreStrip circle[fill=white]{fill:var(--surface)}
+ [data-theme=dark] .periodFields button[aria-pressed=true] span{color:var(--edge)}
+ [data-theme=dark] .rateStatus.missing:before{background:var(--surface)}
+ [data-theme=dark] dialog::backdrop{background:#08091c99}
+ [data-theme=dark] .demoInfo a{color:var(--sun)}
+ [data-theme=dark] .reviewCal .boundary{background:var(--edge,var(--solid))}
+}
+@media screen and (max-width:720px){
+ .journal .hero:after{background:linear-gradient(90deg,var(--fog),color-mix(in srgb,var(--fog) 90%,transparent) 28%,color-mix(in srgb,var(--fog) 55%,transparent) 52%,transparent 78%)}
+ .journal .hero .demoHint{background:color-mix(in srgb,var(--fog) 90%,transparent);border-radius:4px;padding-inline:3px;max-width:100%}
+ [data-theme=dark] .chapter:before{opacity:.24}
+}
+@media screen and (max-width:460px){.head .utilities .pill.demo{display:none}.head .utilities .language{padding-inline:5px}}

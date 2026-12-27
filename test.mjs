@@ -3420,3 +3420,63 @@ function overnightTests(){
 vm.runInNewContext(releaseCode+'\n;('+overnightTests.toString()+')()',{
  ...context,document:{...document},Date:Clock,window:{addEventListener(){}},at(time){stamp=new Date(time).valueOf()}
 })
+
+function themeTests(){
+ const memory=new Map([['unrelated','keep']])
+ const savedLog=log,savedPlan=plan
+ let theme
+ document.documentElement.setAttribute=(key,val)=>{if(key==='data-theme')theme=val}
+ window.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}
+ assert.equal(initialTheme(),null)
+ assert.equal(currentTheme(),'light')
+ for(const locale of ['ja','en']){
+  lang=locale
+  assert(themeButton().includes(L('ダークモードに切り替え','Switch to dark mode')))
+  toggleTheme()
+  assert.equal(theme,'dark')
+  assert.equal(initialTheme(),'dark')
+  assert(themeButton().includes(L('ライトモードに切り替え','Switch to light mode')))
+  toggleTheme()
+  assert.equal(theme,'light')
+  assert.equal(initialTheme(),'light')
+ }
+ assert.equal(memory.size,2)
+ assert.equal(memory.get('unrelated'),'keep')
+ memory.set(themeKey,'unknown')
+ assert.equal(initialTheme(),null)
+ Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})
+ assert.equal(initialTheme(),null)
+ toggleTheme()
+ assert.equal(theme,'dark')
+ assert.equal(log,savedLog)
+ assert.equal(plan,savedPlan)
+ console.log('PASS JA/EN light and dark, theme preference isolation, blocked storage and preserved diary')
+}
+vm.runInNewContext(releaseCode+'\n;('+themeTests.toString()+')()',{
+ ...context,document:{...document,documentElement:{}},Date:Clock,window:{addEventListener(){}}
+})
+
+function journalIconTests(){
+ assert.deepEqual(Object.keys(categoryMarks).sort(),Object.keys(categoryLabels).sort())
+ assert.equal(new Set(Object.values(categoryMarks).map(([key])=>key)).size,23)
+ const icons=bank.map(q=>promptIcon(q.id))
+ assert(icons.every(svg=>svg.includes('aria-hidden="true"')&&!svg.includes('undefined')))
+ assert.equal(new Set(examplePrompts.map(promptIcon)).size,5)
+ assert(promptIcon('custom_example').includes(paths.pencil))
+ assert.equal(new Set(Object.keys(pageMarks).map(k=>pageIcon(k))).size,4)
+ for(const locale of ['ja','en']){
+  lang=locale
+  assert.deepEqual(bank.map(q=>promptIcon(q.id)),icons)
+  for(let i=0;i<4;i++){
+   go(i)
+   const menu=$('hd').innerHTML
+   assert.equal((menu.match(/class="pageIcon"/g)||[]).length,4)
+   assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
+   assert(!menu.includes('undefined'))
+  }
+ }
+ console.log('PASS Journal icons for all 260 prompts, 23 categories, custom fallback and four JA/EN destinations')
+}
+vm.runInNewContext(releaseCode+'\n;('+journalIconTests.toString()+')()',{
+ ...context,document:{...document,documentElement:{}},Date:Clock,window:{addEventListener(){}}
+})

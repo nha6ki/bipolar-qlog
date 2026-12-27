@@ -30,7 +30,8 @@ In **Report**, select the sleep duration entry to include the bedtime and wake t
 ## Data and privacy
 
 - The app keeps answers, notes, and schedules in page memory. It does not send your entries to a server. Reloading resets completed entries and schedules.
-- The browser automatically stores only the pending bedtime date and time for that demo mode. Reopen the same mode in the same browser. The app removes the draft on completion, cancellation, or the first check after 24 hours. Closing the browser delays cleanup. Avoid logging bedtime on shared devices. If browser storage is unavailable, keep the tab open.
+- The initial theme follows your device. Use the moon or sun button at the top right to switch between dark and light. The browser remembers your choice when storage is available. Otherwise it lasts for the open page. PDFs and printouts keep a white background.
+- The browser automatically stores the pending bedtime date and time for that demo mode. Reopen the same mode in the same browser. The app removes the draft on completion, cancellation, or the first check after 24 hours. Closing the browser delays cleanup. Avoid logging bedtime on shared devices. If browser storage is unavailable, keep the tab open.
 - The summary report omits free-text answers and optional details. The detailed report includes them for selected prompts. A discussion note appears in either version only if you select it for inclusion.
 - PDFs are image-based. Reloading the demo does not remove downloads or printouts. Keep health information, reports, and personal details out of public issues and comments.
 

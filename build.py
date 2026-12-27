@@ -88,7 +88,7 @@ def scripts(dev):
   parts.append(code)
  return '\n'.join(parts)
 def template(dev):
- return read('shell.html').replace('@CSS@',read('style.css')+(read('checks.css') if dev else '')+art).replace('@JS@',scripts(dev)).replace('@DATA@',json.dumps(a,ensure_ascii=False,separators=(',',':')))
+ return read('shell.html').replace('@CSS@',read('style.css')+(read('checks.css') if dev else '')+art+read('theme.css')).replace('@JS@',scripts(dev)).replace('@DATA@',json.dumps(a,ensure_ascii=False,separators=(',',':')))
 def render(dev):
  html=template(dev)
  license_text=Path('LICENSE').read_text(encoding='utf-8').strip()

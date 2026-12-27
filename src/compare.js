@@ -1,6 +1,6 @@
 // The comparison is a view of the diary. The draft lasts only while its dialog is open.
 let comparison=null,compareDraft=new Set()
-const compareColors=['#126e63','#515faf','#ac531b','#855090','#28698d','#925368']
+const compareColors=['var(--plot1,#126e63)','var(--plot2,#515faf)','var(--plot3,#ac531b)','var(--plot4,#855090)','var(--plot5,#28698d)','var(--plot6,#925368)']
 function selectComparison(scope){
  // Search only filters the list. Bulk actions cover the full picker.
  const {ids,past}=comparisonOptions()
@@ -281,8 +281,8 @@ function sleepClockPlot(ds,index,left){
   const a=y(p.start),b=y(p.end),cx=x(i)
   marks+=`<g class="sleepSpan"><title>${E(fmt(ds[i])+' · '+sleepDisplay(p.v))}</title>
    <path d="M${cx} ${a}V${b}" stroke="#cdd9ea" stroke-width="${width}" stroke-linecap="round"/>
-   <g color="#515faf">${lineMarker(0,cx,a,radius)}</g>
-   <g color="#a95813">${lineMarker(1,cx,b,radius)}</g></g>`
+   <g color="var(--plot2,#515faf)">${lineMarker(0,cx,a,radius)}</g>
+   <g color="var(--plot7,#a95813)">${lineMarker(1,cx,b,radius)}</g></g>`
  })
  const name=L('就寝・起床時刻','Bedtime and wake time')
  const value=dateLabel(ds[index])+' · '+(spans[index]?sleepDisplay(spans[index].v):'—')
@@ -301,9 +301,9 @@ function compareRow(s,ds,index,scheduled,left){
   const panels=s.sleepBands.map((band,k)=>{
    const track=comparison.splitSleep?id+(k?'Manual':'Auto'):id
    const chart=comparePlot({...s,a:band.a},left,index,band.a[index]!=null?reading:'—',25,track,band.label)
-   return `<div class="sleepBand" style="--series:${k?'#515faf':'#126e63'}"><div><b>${band.label}</b><span>${L('平均 ','Avg. ')+band.average}</span></div>${chart}</div>`
+   return `<div class="sleepBand" style="--series:${k?'var(--plot2,#515faf)':'var(--plot1,#126e63)'}"><div><b>${band.label}</b><span>${L('平均 ','Avg. ')+band.average}</span></div>${chart}</div>`
   }).join('')
-  return `<section class="compareRow" data-series="SL01" style="--series:#126e63">
+  return `<section class="compareRow" data-series="SL01" style="--series:var(--plot1,#126e63)">
    <div class="compareLegend"><h3>${compareName(id)}</h3><strong id="readingSL01">${E(reading)}</strong></div>${sleepClockPlot(ds,index,left)}${panels}</section>`
  }
  const plot=s.a.some(v=>v!=null)?comparePlot(s,left,index,reading)+note:
@@ -357,7 +357,7 @@ function sharedAxis(lines){
  return {lo,hi,ticks}
 }
 function lineColor(i){
- return compareColors[i]||'hsl('+Math.round((i*137.508)%360)+' 56% 36%)'
+ return compareColors[i]||'hsl('+Math.round((i*137.508)%360)+' 56% var(--curve-lightness,36%))'
 }
 function lineMarker(i,x,y,r){
  const attrs='fill="currentColor" stroke="white" stroke-width="'+(r<2?.35:1)+'"'

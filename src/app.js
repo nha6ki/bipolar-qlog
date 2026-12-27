@@ -24,7 +24,7 @@ const paths={
  lock:'M5 10H19V21H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 15V17',
  arrow:'M4 12H20M14 6L20 12 14 18',next:'M9 5L16 12 9 19',back:'M15 5L8 12 15 19',
  walk:'M14 5A1.6 1.6 0 1 1 14 1.8A1.6 1.6 0 1 1 14 5 M5 13L6 9 12 7 16 12H20 M12 7L10 14 15 17 16 22 M10 14L8 19 4 21',
- sun:'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 5',
+ sun:'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M5 19L6.4 17.6M17.6 6.4L19 5',
  cal:'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M7 14H8M12 14H13M7 17H8',
  x:'M5 5L19 19 M5 19L19 5', clock:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M12 7V12L16 14',
  heart:'M12 21L3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z',
@@ -32,7 +32,7 @@ const paths={
  star:'M12 2L15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9Z',
  up:'M5 15L12 8 19 15',down:'M5 9L12 16 19 9',save:'M12 3V16M7 11L12 16 17 11M4 16V21H20V16'}
 const I=(k,n=20,fill=false)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
-const logo='<svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#125e59"/><circle cx="26" cy="14" r="6.3" fill="#ffd28d"/><path fill="#c5e3cf" d="M4 25Q13 8 21 20T41 23Q31 38 19 26T4 25"/><path d="M5 28Q12 21 20 29T38 29Q29 42 18 33Q13 28 5 28" fill="white"/></svg>'
+const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" aria-hidden="true"><defs><clipPath id="edge"><rect width="120" height="120" rx="26"/></clipPath></defs><g clip-path="url(#edge)"><path fill="var(--sky)" d="M0 0H120V120H0Z"/><circle fill="var(--sun)" cx="39" cy="38" r="24"/><path fill="var(--deep)" d="M0 53C43 79 71 26 120 43V49C73 33 46 86 0 57Z"/><path fill="var(--deep)" d="M0 64C46 92 76 39 120 55V120H0Z"/><path fill="var(--sky)" d="M56 84C77 98 98 80 97 62A23 23 0 1 1 56 84Z"/></g></svg>'
 const btn=(text,action,cls='',attrs='')=>'<button type="button" class="'+cls+'" onclick="'+E(action)+'" '+attrs+'>'+text+'</button>',ic=(icon,action,title,dis=false)=>btn(I(icon),action,'ic','aria-label="'+E(title)+'" title="'+E(title)+'" '+(dis?'disabled':'')), opt=(v,name,sel)=>'<option value="'+E(v)+'" '+(String(v)===String(sel)?'selected':'')+'>'+E(name)+'</option>'
 const dayKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),dt=d=>new Date(d+'T12:00:00'),shift=(d,n)=>{let a=dt(d);a.setDate(a.getDate()+n);return dayKey(a)},days=(end,n)=>Array.from({length:n},(_,i)=>shift(end,i-n+1))
 const fmt=(d,o={month:'short',day:'numeric'})=>dt(d).toLocaleDateString(L('ja-JP','en-US'),o),dow=d=>dt(d).getDay(),dateLabel=d=>fmt(d,{month:'long',day:'numeric',weekday:'short'}),now=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
@@ -245,6 +245,75 @@ function sectionHeader(heading,action,group,first,selected,controls=''){
  ${option('doc',L('評価尺度','Assessment scales'),first.scalesAction,selected)}
  </div>${controls}</div></div>`
 }
+// Only explicit choices override the OS. No diary content belongs in this key.
+const themeKey='bql.theme.v1'
+const darkScheme=window.matchMedia?.('(prefers-color-scheme: dark)')
+function initialTheme(){
+ try{
+  const saved=window.localStorage?.getItem(themeKey)
+  if(saved==='dark'||saved==='light')return saved
+ }catch{}
+ return null
+}
+let preferredTheme=initialTheme()
+const currentTheme=()=>preferredTheme||(darkScheme?.matches?'dark':'light')
+function themeLabel(){
+ return currentTheme()==='dark'?L('ライトモードに切り替え','Switch to light mode'):L('ダークモードに切り替え','Switch to dark mode')
+}
+function themeIcon(){
+ return I(currentTheme()==='dark'?'sun':'moon',20)
+}
+function applyTheme(){
+ const mode=currentTheme()
+ document.documentElement.setAttribute?.('data-theme',mode)
+ document.querySelector?.('meta[name="theme-color"]')?.setAttribute('content',mode==='dark'?'#20203b':'#ffffff')
+ // Update in place so focus, dates, form drafts and the open report survive.
+ const button=document.querySelector?.('#themeButton')
+ if(button){
+  button.title=themeLabel()
+  button.setAttribute('aria-label',themeLabel())
+  button.innerHTML=themeIcon()
+ }
+}
+function toggleTheme(){
+ preferredTheme=currentTheme()==='dark'?'light':'dark'
+ applyTheme()
+ try{
+  const storage=window.localStorage
+  storage?.setItem(themeKey,preferredTheme)
+ }catch{} // Storage may be unavailable in private browsing or local files.
+}
+function themeButton(){
+ const title=E(themeLabel())
+ return btn(themeIcon(),'toggleTheme()','ic themeButton','id="themeButton" aria-label="'+title+'" title="'+title+'"')
+}
+darkScheme?.addEventListener?.('change',()=>{if(!preferredTheme)applyTheme()})
+
+// Filled silhouettes distinguish the current destination even in monochrome.
+const pageMarks={
+ home:[
+  'M5 4.8H19Q21 4.8 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 4.8 5 4.8Z',
+  'M3.5 9H20.5M8.4 14.7L11 17.3L15.8 12.5',
+  'M7.5 2.4V6.4M16.5 2.4V6.4'
+ ],
+ list:[
+  'M3 10.8C3 5.9 6.8 2.7 12.1 2.7S21.5 6.1 21.5 11C21.5 16 17.7 19.3 12 19.3Q10.5 19.3 9.5 19L4 21.4L5 16.2Q3 14.1 3 10.8Z',
+  'M9.4 8.7C9.9 5.5 15 5.7 14.8 8.9C14.7 10.8 12 10.8 12 12.6M12 15.7V15.8'
+ ],
+ chart:[
+  'M3 12.5Q3 11 4.5 11H6Q7.5 11 7.5 12.5V20.5H3ZM9.75 5Q9.75 3.5 11.25 3.5H12.75Q14.25 3.5 14.25 5V20.5H9.75ZM16.5 9Q16.5 7.5 18 7.5H19.5Q21 7.5 21 9V20.5H16.5Z'
+ ],
+ doc:[
+  'M6 2.5H14L20 8.5V19.5Q20 21.5 18 21.5H6Q4 21.5 4 19.5V4.5Q4 2.5 6 2.5Z',
+  'M13.5 3V9H19.5M8 13H16M8 17H13.5'
+ ]
+}
+function pageIcon(key,size=23){
+ const [body,detail,tabs]=pageMarks[key]
+ return `<svg class="pageIcon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+ <path class="pageShape" d="${body}"/>${detail?'<path class="pageDetail" d="'+detail+'"/>':''}${tabs?'<path d="'+tabs+'"/>':''}</svg>`
+}
+
 function render(){
  releasePdf()
  document.documentElement.lang=lang
@@ -258,10 +327,10 @@ function render(){
   ['doc',L('レポート','Report'),'go(3)']
  ]
  const nav=pages.map(([icon,label,action],i)=>
-  btn(I(icon)+label,action,tab===i?'on':'',tab===i?'aria-current="page"':'')
+  btn(pageIcon(icon)+label,action,tab===i?'on':'',tab===i?'aria-current="page"':'')
  ).join('')
  const utilities='<div class="flex utilities"><span class="pill demo">'+L('体験版','Demo')+'</span>'+
-  languageSwitch+'</div>'
+  themeButton()+languageSwitch+'</div>'
  $('hd').innerHTML='<div class="head">'+brand+(/*DEV*/invited?languageSwitch:/*END*/'<nav aria-label="'+L('メインメニュー','Main menu')+'">'+nav+'</nav>'+utilities)+'</div>'
  renderDemoNotice()
  renderCredits()
@@ -339,9 +408,41 @@ function browseWeek(step){
  toggleDates()
  $('pickDay').focus()
 }
+// The five starter examples have specific marks. Other questions use their
+// primary category, independent of language, schedule, order and answer.
+const journalSymbols={
+ sleep:'M18.8 15.2A8.9 8.9 0 0 1 8.8 4.1 9.1 9.1 0 1 0 18.8 15.2Z M16.8 2.5Q16.8 6.3 13.3 6.7Q16.8 7.1 16.8 10.9Q17 7.1 20.6 6.7Q17 6.3 16.8 2.5Z',
+ low:'M12 3V14M7.6 9.7L12 14.2L16.4 9.7M2.5 16.5Q12 24 21.5 16.5',
+ high:'M12 21V10M7.6 14.3L12 9.8L16.4 14.3M2.5 7.5Q12 0 21.5 7.5',
+ energy:'M13.6 2L4.8 13.5H11L10.2 22L19.2 10.4H13Z',
+ outside:'M19.5 9.8C19.5 15 12 21.7 12 21.7S4.5 15 4.5 9.8A7.5 7.5 0 0 1 19.5 9.8Z M14.7 9.8A2.7 2.7 0 1 1 9.3 9.8A2.7 2.7 0 1 1 14.7 9.8Z',
+ focus:'M3 8V5Q3 3 5 3H8M16 3H19Q21 3 21 5V8M21 16V19Q21 21 19 21H16M8 21H5Q3 21 3 19V16M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z',
+ chat:'M4 17C-1 11 3 3 12 3S25 13 18 18Q14 21 9 19L3 21ZM8 11H8.1M12 11H12.1M16 11H16.1',
+ people:'M12 8A3.6 3.6 0 1 1 4.8 8A3.6 3.6 0 1 1 12 8ZM2 20Q2 14 8.4 14T15 20 M15 5Q21 8 15 11.5 M17 14.5Q21.5 15.5 21.5 20',
+ work:'M3 7H21V20H3ZM8.5 7V4H15.5V7M3 11Q12 15 21 11M12 12.5V15',
+ choice:'M12 21V15Q12 10 5 7M4 12V5H11M19 7L15 11M13 5H20V12',
+ phone:'M7 2.5H17Q19 2.5 19 5V19Q19 21.5 17 21.5H7Q5 21.5 5 19V5Q5 2.5 7 2.5ZM10.5 18H13.5',
+ meal:'M3 4V8Q3 12 6.5 12T10 8V4M6.5 4V21M19 21V3Q14 6 14 14H19',
+ body:'M2 12H7L10 4L14 20L17 12H22',
+ flag:'M5 21V4Q8 2 13 4T21 4V14Q18 16 13 14T5 14',
+ eye:'M2 12Q12-3 22 12Q12 27 2 12ZM15.2 12A3.2 3.2 0 1 1 8.8 12A3.2 3.2 0 1 1 15.2 12Z'
+}
+const questionMarks={
+ SL01:['sleep','blue'],SL21:['sleep','blue'],SL03:['sunset','gold'],
+ MO01:['low','blue'],MO02:['high','rose'],EX01:['outside','plain']
+}
+const categoryMarks={
+ MO:['heart','rose'],AX:['cloud','blue'],EN:['energy','gold'],CO:['focus','plain'],
+ SL:['sleep','blue'],RY:['clock','blue'],AC:['cal','plain'],EX:['walk','plain'],
+ SP:['chat','blue'],SO:['people','rose'],WK:['work','plain'],DL:['home','gold'],
+ IM:['choice','blue'],FI:['wallet','plain'],DG:['phone','blue'],FD:['meal','gold'],
+ PH:['body','rose'],ST:['flag','gold'],CP:['leaf','plain'],QL:['star','gold'],
+ MD:['pill','blue'],PS:['eye','plain'],RV:['list','plain']
+}
 function promptIcon(id){
- const [symbol,color]=({SL21:['moon','blue'],SL01:['moon','blue'],SL03:['clock','gold'],EX01:['walk',''],EN01:['bolt','gold'],MO01:['heart','blue'],MO02:['sun','rose']})[id]||['list','']
- return `<span class="sym ${color}">${I(symbol)}</span>`
+ const [key,tone]=questionMarks[id]||categoryMarks[get(id)?.primary_category]||['pencil','plain']
+ const path=journalSymbols[key]||paths[key]
+ return `<span class="sym ${tone}" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></span>`
 }
 function journalRow({id,slot}){
  const saved=done(id,date)
@@ -698,4 +799,5 @@ function bootDemo(query){
  }
  if(view==='sleep'){edit('SL01');if(!awaitingWake())setSleepMode(true)}
 }
+applyTheme()
 bootDemo(window.location?.search);bindMobile()

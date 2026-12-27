@@ -1,5 +1,6 @@
 """Draw the responsive lake and its dusk companion. No external images or fonts."""
 import base64
+import re
 import random
 import struct
 import zlib
@@ -110,10 +111,57 @@ def lake():
       <path d="M17-15l6-5 5 5Z" fill="#fff1b8"/><path d="M15-12L36 1" stroke="#193947" stroke-width="1.6"/>
     </g>
     <rect width="1200" height="300" fill="url(#fog)"/></svg>''')
-    return data('svg+xml',''.join(out).encode())
+    return ''.join(out)
+
+def palette(night):
+    """A3-2 H (light) and I (dark) inks for the lake and chapter engraving."""
+    if night:
+        sky,sun,lake,top,glow='#8880B0','#FFDF87','#17182F','#363567','#9580A3'
+    else:
+        sky,sun,lake,top,glow='#F8D5CB','#B73250','#292548','#C5859F','#F8C3B6'
+    def mix(x,y,k):
+        return '#'+''.join('%02x'%round(int(x[i:i+2],16)*(1-k)+int(y[i:i+2],16)*k) for i in (1,3,5))
+    fog='#302F54' if night else mix(sky,'#ffffff',.36)
+    mist='#4E4B79' if night else mix(lake,sky,.65)
+    art={'#8dcac5':top,
+         '#d2e6d6':mix(top,glow,.6),
+         '#ffdea9':glow,
+         '#ffd399':glow,
+         '#ffce83':glow,
+         '#ffe1a2':glow,
+         '#ffedcd':sky,
+         '#ffdea5':glow,
+         '#aed6c9':mist,
+         '#3a9295':mix(lake,sky,.12),
+         '#e5efe4':fog,
+         '#f4f0d9':fog,
+         '#ffeacb':fog,
+         '#fffce0':sun,
+         '#fff2b8':mix(sun,glow,.16),
+         '#ffebc5':glow,
+         '#fff3d4':sky,
+         '#f7c57c':sun,
+         '#b1dbcb':mix(lake,sky,.57),
+         '#92c9bc':mix(lake,sky,.3),
+         '#df7946':sun,
+         '#a64a27':sun,
+         '#b7bfa1':mist,
+         '#397468':lake}
+    def color(m):
+        h=m[0]
+        if h in art:return art[h]
+        if h.startswith('#ff'):return mix(sun,sky,.57) if night else mix(sky,'#ffffff',.25)
+        green=int(h[3:5],16)
+        return mix(lake,sky,min(1,(green-70)/225)) if green>=70 else mix(lake,'#050e24',.26)
+    return lambda svg:data('svg+xml',re.sub(r'#[0-9a-f]{6}\b',color,svg).encode())
 
 def artwork():
-    return ':root{--horizon:'+horizon()+';--lake:'+lake()+';--paper:'+paper()+'}'
+    full,small=lake(),horizon()
+    css=':root{--paper:'+paper()+'}'
+    for mode in ('light','dark'):
+        paint=palette(mode=='dark')
+        css+=':root[data-theme='+mode+']{--horizon:'+paint(small)+';--lake:'+paint(full)+'}'
+    return css
 
 def horizon():
     """A small line engraving in the margins of inner pages."""
@@ -128,4 +176,4 @@ def horizon():
     <g stroke="#f4fbf1" stroke-width=".9" fill="none" opacity=".68">'''+''.join(curves)+'''</g>
     <g fill="none" stroke="#397468" stroke-width="1.5" stroke-linecap="round">
     <path d="M255 24q7 0 10 5 4-7 13-7M283 14q5 0 8 3 3-5 8-5M293 30q5-1 8 3 4-5 9-5"/></g></svg>'''
-    return data('svg+xml',svg.encode())
+    return svg

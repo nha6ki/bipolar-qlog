@@ -46,7 +46,7 @@ function seedSampleReport(){
  includeNote=true
 }
 function demoGuide(){
- const link=(icon,title,detail,action)=>btn(I(icon,20)+'<span>'+title+'<small>'+detail+'</small></span>'+I('next',16),action,'guideLink')
+ const link=(icon,title,detail,action)=>btn((icon==='trend'?I(icon,21):pageIcon(icon,21))+'<span>'+title+'<small>'+detail+'</small></span>'+I('next',16),action,'guideLink')
  return `<aside class="card demoGuide">
  <h2>${L('双極症のセルフ記録','A bipolar mood diary')}</h2>
  <p>${L('過去8週間の架空の記録を使って、気分の振り返りや診察の準備を試せます。','Explore eight weeks of fictional entries, from daily check-ins to preparing for an appointment.')}</p>
@@ -63,7 +63,7 @@ function renderDemoNotice(){
  <summary>${I('shield',16)}<span>${L('架空データ専用・診断や治療には使えません','Fictional data only · Not for diagnosis or treatment')}</span>${I('down',14)}</summary>
  <div class="demoInfo">
  <h2>${L('体験版を使う前に','About this demo')}</h2>
- <p>${L('実際の健康情報や個人情報は入力しないでください。回答・メモ・予定は再読み込みで初期状態に戻ります。起床前の就寝日時だけはブラウザーに自動で一時保存されます。共有端末での就寝記録は避けてください。保存したPDFは端末に残ります。','Use fictional information only. Reloading resets answers, notes and schedules. This browser automatically stores only the pending bedtime until wake-up, cancellation or expiry. Avoid logging bedtime on shared devices. Downloaded PDFs remain on your device.')}</p>
+ <p>${L('実際の健康情報や個人情報は入力しないでください。回答・メモ・予定は再読み込みで初期状態に戻ります。切り替えた配色はこのブラウザーに保存されます。起床前の就寝日時はブラウザーに自動で一時保存されます。共有端末での就寝記録は避けてください。保存したPDFは端末に残ります。','Use fictional information only. Reloading resets answers, notes and schedules. This browser remembers your chosen theme and temporarily stores the pending bedtime until wake-up, cancellation or expiry. Avoid logging bedtime on shared devices. Downloaded PDFs remain on your device.')}</p>
  <p>${L('記録と振り返りを試すためのデモです。病気の診断・治療・予防を目的としていません。得点だけで状態を判断したり、服薬を変更したりせず、主治医に相談してください。','This demo is for exploring a diary. It does not diagnose, treat or prevent illness. Discuss concerns with your clinician. Do not use scores alone to assess your health or change medication.')}</p>
  <p>${L('医療機関への自動送信や見守りはありません。緊急時はアプリを使わず、地域の救急に連絡してください。相談先は「振り返り」から確認できます。','There is no monitoring or automatic notification to clinicians. In an emergency, contact local emergency services. Support resources are available under Review.')}</p>
  </div></details>`
