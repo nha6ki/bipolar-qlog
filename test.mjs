@@ -2449,6 +2449,10 @@ function sleepChecks(){
   assert.equal(pdfDiaryInfo(g).value,sleepDuration(450))
   assert(g.rows[0].text.includes('23:30 → 07:00'))
   assert.deepEqual(g.rows[0].a.interval,last(id,today).interval)
+  assert.equal(g.sleepClock.spans.at(-1).start,-30)
+  assert.equal(g.sleepClock.spans.at(-1).end,420)
+  assert.equal(g.sleepClock.spans.filter(Boolean).length,1)
+  assert.equal(sleepClockData([shift(today,-1)]),null)
   edit(id)
   assert($('sheet').innerHTML.includes('value="23:30"')&&$('sheet').innerHTML.includes('value="07:00"'))
   pair('23:30','07:00');save();assert.equal(hist(id,today).length,1);assert(reportSet.has(id))
@@ -3075,6 +3079,14 @@ function releaseTests(){
   assert.equal(label,L('回答 1日 / 1日','Answered 1 of 1 day'))
   for(const detail of [false,true])assert(pdfDocument(weekly,detail).description(0).includes(label))
   assert.equal(rateSummary(responseStats('SL01',weekly.ds)),L('回答 0日 / 1日','Answered 0 of 1 day'))
+  assert($('notice').innerHTML.includes(L('実際の健康情報や個人情報は入力しないでください。','Use fictional information only.')))
+  for(const id of ['MO01','SL01']){
+   edit(id)
+   const dialog=$('sheet').innerHTML
+   assert(dialog.includes('dailySave'))
+   assert(!/実際の健康情報は入力しないでください。|Do not enter personal health information[.]/.test(dialog))
+   closeSheet()
+  }
   edit('SL01');saveAnswer('SL01','skip')
   reportSet.clear();reportSet.add('SL01')
   const skipped=reportSnapshot()
@@ -3098,12 +3110,31 @@ function releaseTests(){
   assert.equal(auto.a.at(-1),null);assert.equal(manual.a.at(-1),0)
   assert.equal(auto.a.filter(v=>v!=null).length,55)
   assert.equal(manual.a.filter(v=>v!=null).length,1)
+  const clockTitle=L('就寝・起床時刻','Bedtime and wake time')
+  assert.equal(g.sleepClock.spans.filter(Boolean).length,55)
+  assert.equal(g.sleepClock.spans.at(-1),null)
+  const circles=[],boxes=[]
+  const c={beginPath(){},arc(x,y){circles.push([x,y])},fill(){}}
+  pdfSleepPlot(g,{c,text(){},rect:(...args)=>boxes.push(args)},50,330,726,40,142)
+  const wakes=boxes.filter(b=>b[4]==='#a95813').slice(1) // omit legend
+  assert.equal(wakes.length,55);assert.equal(circles.length,56)
+  assert.equal(boxes.filter(b=>b[4]==='#e6ebec').length,1)
+  wakes.forEach(([x,y,w,h],i)=>{
+   const [cx,cy]=circles[i+1]
+   assert(Math.abs(x+w/2-cx)<.001&&cy<y+h/2)
+  })
+  const withoutSleep={...snapshot,groups:snapshot.groups.filter(row=>row.id!=='SL01')}
+  assert(!pdfDocument(withoutSleep).reading(0).includes(clockTitle))
   for(const detail of [false,true]){
    const doc=pdfDocument(snapshot,detail)
    const desc=Array.from({length:doc.count},(_,k)=>doc.description(k)).join(' ')
    assert(desc.includes(auto.label)&&desc.includes(manual.label))
    drawn.length=0;doc.blob()
    assert(drawn.includes(auto.label)&&drawn.includes(manual.label))
+   assert.equal(drawn.filter(v=>v===clockTitle).length,1)
+   assert(drawn.includes(L('就寝','Bedtime'))&&drawn.includes(L('起床','Wake time')))
+   assert(desc.includes(clockTitle)&&desc.includes(sleepDisplay(g.sleepClock.spans[0].v)))
+   assert(desc.includes(today+'  —'))
    assert(!/NaN|undefined|Infinity/.test(desc))
   }
   assert.equal(snapshot.rows,273)
@@ -3363,6 +3394,10 @@ function overnightTests(){
   assert.equal(ans('SL01',today),5.5)
   edit('SL01');setSleepMode(false);$('val').value='6';$('val').type='number';saveAnswer('SL01','answered')
   assert(!sleepClockPlot([today],0,53));assert.equal(ans('SL01',today),6)
+  reportSet.add('SL01')
+  const manualOnly=reportSnapshot().groups.find(g=>g.id==='SL01')
+  assert.equal(manualOnly.sleepClock,null)
+  assert.equal(pdfSleepHeight(manualOnly),0)
   bed(morning,'01:15');openSleepStep(false);cancelBedtime()
   assert(!pendingBed&&!values.size);assert.equal(ans('SL01',today),6)
   bed(morning,'01:15');at('2027-01-02T01:14');bootDemo(empty);assert(pendingBed.keep)

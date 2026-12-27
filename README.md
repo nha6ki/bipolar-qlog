@@ -25,6 +25,8 @@ In **Today**, select **Log bedtime** at night. In the morning, choose **Log wake
 
 In **Review**, each column connects bedtime (circle) to wake time (square). Select a day to read the exact times. Estimates entered in hours appear on their own duration chart and leave a gap in the clock chart.
 
+In **Report**, select the sleep duration entry to include the bedtime and wake time chart in both PDF formats. Each column represents a wake date. Hours entered manually have no time markers. The chart appears only if the period contains a recorded bedtime and wake time.
+
 ## Data and privacy
 
 - The app keeps answers, notes, and schedules in page memory. It does not send your entries to a server. Reloading resets completed entries and schedules.
