@@ -3315,9 +3315,10 @@ function overnightTests(){
  const values=new Map(),empty='?demo=empty'
  const storage={getItem:k=>values.get(k)??null,removeItem:k=>values.delete(k),setItem:(k,v)=>values.set(k,v)}
  window.localStorage=storage
- function bed(day,time,keep=false){
+ function bed(day,time){
   openSleepStep(false)
-  $('bedDay').value=day;$('stepTime').value=time;$('bedKeep').checked=keep
+  $('bedDay').value=day;$('stepTime').value=time
+  assert(!/bedKeep|keepBed|架空の時刻|fictional times|Keep bedtime after|タブを閉じても/.test($('sheet').innerHTML))
   saveBedtime()
  }
  for(lang of ['ja','en']){
@@ -3325,10 +3326,13 @@ function overnightTests(){
   at(eve+'T23:45');bootDemo(empty)
   assert(todayPage().includes('bedStart'))
   bed(eve,'23:59');assert(!pendingBed&&$('err').textContent);closeSheet()
-  bed(eve,'23:30');assert(!values.size&&!done('SL01',eve))
+  bed(eve,'23:30');assert.equal(values.get(bedKey()),eve+'T23:30');assert(!done('SL01',eve))
   assert(!sleepClockPlot([eve],0,53));assert(todayPage().includes('bedEdit'))
-  bootDemo(empty);assert(!pendingBed)
-  bed(eve,'23:00',true);bed(eve,'23:30',true)
+  bootDemo(empty);assert.equal(pendingBed.stamp,eve+'T23:30')
+  values.set(bedKey(),eve+'T23:10')
+  bed(eve,'23:05');assert.equal(values.get(bedKey()),eve+'T23:10');assert($('err').textContent);closeSheet()
+  bootDemo(empty)
+  bed(eve,'23:00');bed(eve,'23:30')
   assert.equal(values.size,1);assert.equal(values.get(bedKey()),eve+'T23:30')
   at(morning+'T07:15');syncDay()
   assert.equal(date,morning);assert(awaitingWake())
@@ -3359,15 +3363,16 @@ function overnightTests(){
   assert.equal(ans('SL01',today),5.5)
   edit('SL01');setSleepMode(false);$('val').value='6';$('val').type='number';saveAnswer('SL01','answered')
   assert(!sleepClockPlot([today],0,53));assert.equal(ans('SL01',today),6)
-  bed(morning,'01:15',true);openSleepStep(false);cancelBedtime()
+  bed(morning,'01:15');openSleepStep(false);cancelBedtime()
   assert(!pendingBed&&!values.size);assert.equal(ans('SL01',today),6)
-  bed(morning,'01:15',true);at('2027-01-02T01:15');syncDay();assert(!pendingBed&&!values.size)
+  bed(morning,'01:15');at('2027-01-02T01:14');bootDemo(empty);assert(pendingBed.keep)
+  at('2027-01-02T01:15');syncDay();assert(!pendingBed&&!values.size)
   values.set(bedKey(),'bad');bootDemo(empty);assert(!pendingBed&&!values.size)
   window.localStorage={...storage,setItem(){throw Error('blocked')}}
-  bed(today,'00:35',true);assert(!pendingBed&&$('err').textContent)
-  $('bedKeep').checked=false;saveBedtime();assert(pendingBed);assert(!values.size)
+  bed(today,'00:35');assert(pendingBed&&!pendingBed.keep);assert(!values.size)
+  openSleepStep(false);cancelBedtime();assert(!pendingBed)
   window.localStorage=storage
-  at(eve+'T23:45');bootDemo('');bed(today,'23:15',true)
+  at(eve+'T23:45');bootDemo('');bed(today,'23:15')
   at(morning+'T09:00');bootDemo('')
   assert(awaitingWake()&&!last('SL01',morning))
   openSleepStep(true);$('stepTime').value='07:00';saveWakeTime()
@@ -3375,7 +3380,7 @@ function overnightTests(){
   const long=sleepClockPlot(days(today,90),89,53)
   assert.equal((long.match(/class="sleepSpan"/g)||[]).length,56)
  }
- console.log('PASS W5.75 JA/EN split sleep, rollover, opt-in, corrections, expiry, blocked storage, manual gaps and synced clock plot')
+ console.log('PASS W5.75 JA/EN split sleep, rollover, automatic retention, corrections, expiry, blocked storage, manual gaps and synced clock plot')
 }
 vm.runInNewContext(releaseCode+'\n;('+overnightTests.toString()+')()',{
  ...context,document:{...document},Date:Clock,window:{addEventListener(){}},at(time){stamp=new Date(time).valueOf()}
