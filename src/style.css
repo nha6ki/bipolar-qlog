@@ -1431,8 +1431,6 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
 .waiting .primary{margin-top:7px;padding:8px 14px}
 .sleepStep label{display:block;font-weight:600}
 .sleepStep select,.sleepStep input[type=time]{display:block;width:100%;box-sizing:border-box;min-width:0;padding:10px 12px;border:1px solid #acc6bf;background:white;min-height:48px;border-radius:12px;font-size:1.05rem;margin-top:5px}
-.sleepStep .keepBed{display:flex;align-items:center;gap:10px;min-height:44px}
-.keepBed input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
 .clockKey{display:flex;gap:16px;font-size:.84rem;font-weight:600;color:#424f98}
 .clockKey span{display:flex;align-items:center;gap:6px}
 .clockKey span:before{content:"";width:10px;height:10px;background:#515faf;border-radius:50%}
