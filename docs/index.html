@@ -19,7 +19,6 @@ dialog{max-height:min(94dvh,calc(var(--view-height,100dvh) - 8px));scroll-paddin
 #sheetTitle{outline:none}
 .inside .stack,.stack{grid-template-columns:minmax(0,1fr)}
 .inside input,.inside textarea,.inside select{font-size:max(1rem,16px);scroll-margin-block:8px}
-.answerActions small{display:block;text-align:center;line-height:1.5;margin:0 0 10px}
 .error:not(:empty){margin-bottom:8px}
 .saveRow{display:flex;flex-wrap:wrap;gap:8px}
 .saveRow button{flex:1 1 116px;min-height:48px;padding:10px 4px;font-size:.9375rem}
@@ -262,7 +261,6 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
  .scale .on{box-shadow:0 3px 6px #09605722}
  .scale+.between{margin-top:-9px}
  .answerActions{padding-top:10px}
- .answerActions small{font-size:.79rem}
  .inside summary{font-size:.93rem}
  .case{font-size:.94rem}
 }
@@ -2651,7 +2649,7 @@ function compareGraphs(ds,index){
  }).join('')
 }
 // Each column belongs to a wake date. Minutes before its midnight are negative.
-function sleepClockPlot(ds,index,left){
+function sleepClockData(ds){
  const spans=ds.map(d=>{
   const v=answeredOn('SL01',d)&&last('SL01',d).interval
   if(!v)return null
@@ -2659,10 +2657,16 @@ function sleepClockPlot(ds,index,left){
   return {start:end-v.minutes,end,v}
  })
  const entries=spans.filter(Boolean)
- if(!entries.length)return ''
+ if(!entries.length)return null
  const first=Math.min(...entries.map(p=>p.start)),lastMinute=Math.max(...entries.map(p=>p.end))
  const step=[60,120,180,240,360,480,720].find(n=>Math.ceil(lastMinute/n)-Math.floor(first/n)<=5)
  const lo=Math.floor(first/step)*step,hi=Math.ceil(lastMinute/step)*step
+ return {spans,lo,hi,step}
+}
+function sleepClockPlot(ds,index,left){
+ const clock=sleepClockData(ds)
+ if(!clock)return ''
+ const {spans,lo,hi,step}=clock
  const right=25,x=compareX(ds,left,right),y=v=>12+108*(v-lo)/(hi-lo)
  const radius=Math.min(4.3,119/ds.length),width=Math.min(13,173/ds.length)
  let marks=''
@@ -2853,7 +2857,8 @@ function reportSnapshot(){
  const groups=selectedReport().map(id=>{
   const q=get(id),kind=inputSpec(q).kind
   return {id,label:q.question[lang]+(custom[id]?' · '+id:''),kind,
-   stats:reportStats(id,ds,kind,scheduled),trend:comparisonSeries(id,ds),rows:dailyRows(id,ds)}
+   stats:reportStats(id,ds,kind,scheduled),trend:comparisonSeries(id,ds),rows:dailyRows(id,ds),
+   sleepClock:id==='SL01'?sleepClockData(ds):null}
  })
  const note=includeNote&&reportedNote.trim()?reportedNote:''
  const selected=eligibleForms(ds).filter(x=>reportScaleIds.has(x.id))
@@ -3021,7 +3026,7 @@ function pdfDocument(r,detailed=false){
  let commands=[],words=[]
  const text=(...args)=>{words.push(String(args[0]));commands.push(()=>tools.text(...args))}
  const rect=(...args)=>commands.push(()=>tools.rect(...args))
- const diaryPlot=(g,...args)=>{
+ const diaryPlot=(g,left,right,top,bottom)=>{
   if(!detailed){
    // Describe only marks in the summary. Never take free text from raw rows.
    const t=g.trend
@@ -3038,7 +3043,13 @@ function pdfDocument(r,detailed=false){
    if(entries.length)words.push(entries.join('\n'))
   }
   if(g.trend.sleepBands?.length===2)words.push(...g.trend.sleepBands.map(b=>b.label))
-  commands.push(()=>pdfDiaryPlot(g,tools,...args))
+  const chartEnd=bottom-pdfSleepHeight(g)
+  commands.push(()=>pdfDiaryPlot(g,tools,left,right,top,chartEnd))
+  if(g.sleepClock){
+   words.push(L('就寝・起床時刻（起床日ごと）','Bedtime and wake time (by wake date)'))
+   words.push(g.sleepClock.spans.map((p,i)=>g.stats.ds[i]+'  '+(p?sleepDisplay(p.v):'—')).join('\n'))
+   commands.push(()=>pdfSleepPlot(g,tools,detailed?68:50,left,right,chartEnd+52,bottom))
+  }
  }
  const scorePlot=(p,dates,...args)=>{
   if(!detailed)words.push(dates.map((d,i)=>d.end+(d.clock?' '+d.clock:'')+' '+plotNumber(d,p.values[i])).join('、'))
@@ -3092,7 +3103,7 @@ function pdfDocument(r,detailed=false){
   const s=g.stats,hasPlot=!continued&&(s.n||g.rows.length),info=pdfDiaryInfo(g)
   const title=wrap(g.label+(continued?L('（続き）',' (continued)'):''),674,18,true)
   const value=hasPlot?pdfStatLines(g,info.value,wrap,199,18):[]
-  const block=hasPlot?Math.max(g.trend.sleepBands?.length===2?292:155,105+value.length*26+(s.extraCoverage?22:0),(g.trend.lanes?.length||0)*20+45):0
+  const block=hasPlot?pdfSleepHeight(g)+Math.max(g.trend.sleepBands?.length===2?292:155,105+value.length*26+(s.extraCoverage?22:0),(g.trend.lanes?.length||0)*20+45):0
   // Keep short tables with the plot when they fit on a fresh page.
   const header=title.length*27+block+(hasPlot?48:39)
   const rows=!continued&&g.rows.length<=14?g.rows.reduce((n,row)=>n+10+24*wrap(row.text,524).length,0):0
@@ -3270,6 +3281,46 @@ function pdfStatLines(g,value,wrap,width,size){
  const lines=bands?.length===2?[L('就寝〜起床 ','In bed ')+bands[0].average,L('手入力 ','Manual ')+bands[1].average]:[value]
  return lines.flatMap(line=>wrap(line,width,size,true))
 }
+// The clock panel shares its date columns with the duration plot above it.
+// Reserve the same height in the page planner and in both PDF renderers.
+function pdfSleepHeight(g){return g.sleepClock?154:0}
+function pdfSleepPlot(g,{c,text,rect},labelX,left,right,top,bottom){
+ const {spans,lo,hi,step}=g.sleepClock,ds=g.stats.ds
+ const dx=(right-left)/ds.length,x=i=>left+(i+.5)*dx
+ const y=v=>top+(v-lo)/(hi-lo)*(bottom-top)
+ const {ink,muted}=pdfColors,bed='#515faf',wake='#a95813'
+ const circle=(cx,cy,r)=>{
+  c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle=bed;c.fill()
+ }
+ const square=(cx,cy,r)=>rect(cx-r,cy-r,2*r,2*r,wake)
+ const mid=(top+bottom)/2
+ text(L('就寝・起床時刻','Bedtime and wake time'),labelX,mid-32,16,ink,true)
+ text(L('起床日ごと','By wake date'),labelX,mid-11,13,muted)
+ circle(labelX+6,mid+10,5)
+ text(L('就寝','Bedtime'),labelX+21,mid+15,14,bed,true)
+ square(labelX+6,mid+33,4.5)
+ text(L('起床','Wake time'),labelX+21,mid+38,14,wake,true)
+ spans.forEach((p,i)=>{
+  if(!p)rect(left+i*dx,top-5,dx+.1,bottom-top+10,'#e6ebec')
+ })
+ for(const i of pdfTicks(ds.length,Math.min(8,Math.floor((right-left)/55)))){
+  rect(x(i),top-5,1,bottom-top+10,'#d3dedc')
+  text(ds[i].slice(5).replace('-','/'),x(i),bottom+22,12.5,muted,false,'center')
+ }
+ for(let v=lo;v<=hi;v+=step){
+  const label=(v<0?L('前日 ','Prev. '):'')+clockLabel(v)
+  rect(left,y(v),right-left,1,v===0?'#94a5bf':'#cfddda')
+  text(label,left-9,y(v)+4.5,13,muted,v===0,'right')
+ }
+ const w=Math.min(14,dx*.54),r=Math.min(4.5,dx*.4)
+ spans.forEach((p,i)=>{
+  if(!p)return
+  const a=y(p.start),b=y(p.end),cx=x(i)
+  rect(cx-w/2,a,w,b-a,'#bfd0e7')
+  circle(cx,a,r)
+  square(cx,b,r*.91)
+ })
+}
 function pdfDiaryPlot(g,{c,text,rect,wrap},left,right,top,bottom){
  const {trend:t,stats:s,kind}=g,{green,muted}=pdfColors
  // Both methods use the same day positions and hour scale. Only one panel owns each observation.
@@ -3429,9 +3480,9 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
   if(s.extraCoverage)detail.push(...wrap(s.extraCoverage,165,13))
   if(s.absent?.length&&s.absent.length<s.n)detail.push(...wrap(absenceSummary(get(g.id),s.absent.length),165,13))
   const content=label.length*21+stat.length*18+detail.length*17+10
-  const height=Math.max(t.sleepBands?.length===2?276:92,content+18,(t.lanes?.length||0)*20+33)
+  const height=pdfSleepHeight(g)+Math.max(t.sleepBands?.length===2?276:92,content+18,(t.lanes?.length||0)*20+33)
   return {height,draw(y,h){
-   let at=y+(h-content)/2
+   let at=y+(h-pdfSleepHeight(g)-content)/2
    for(const v of label){text(v,50,at+17,17,ink,true);at+=21}
    at+=6
    for(const v of stat){text(v,50,at+14,14,green,true);at+=18}
@@ -5309,7 +5360,6 @@ function edit(id){
  ${a&&a.state!=='answered'?'<p class="sub">'+E(display(id,a))+'</p>':''}
  <div class="answerActions">
  <div id="err" class="error" role="alert"></div>
- <small>${L('実際の健康情報は入力しないでください。','Do not enter personal health information.')}</small>
  <div class="saveRow">
  ${skipped?'':btn(L('スキップ','Skip'),"saveDaily('"+id+"','skip')",'link skipAction')}
  ${btn(L('保存','Save'),"saveDaily('"+id+"')",'primary','id="dailySave"')}</div></div>
