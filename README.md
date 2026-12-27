@@ -52,6 +52,10 @@ Both tab icons are embedded in the HTML and follow the active theme. The hosted 
 
 Created by [Haruki Niwa](https://nha6ki.github.io/) · © 2026
 
-The [Bipolar Q-Log Web Demo License](LICENSE) allows personal evaluation of the unmodified demo with fictional data. It does not grant additional permission to redistribute copies, publish modified versions, or use the original portions commercially. Rights under applicable law and the GitHub Terms of Service remain unaffected.
+The [MIT License](LICENSE) covers the original code, diary questions, explanatory text and documentation. You may modify, redistribute and sell the covered material. Include the copyright and permission notices in copies or substantial portions.
+
+The Bipolar Q-Log logo and icons are excluded, including the SVG artwork in `src/app.js`, the images in `src/icons/` and `docs/icons/`, and embedded copies in `docs/index.html`. © 2026 Haruki Niwa. All rights reserved. To redistribute under MIT alone, replace or remove the artwork and any separately licensed content.
+
+The public demo is for fictional data only. Do not enter personal or real health information. It is not intended for clinical use.
 
 PHQ-4, PHQ-9, GAD-7, PHQ-15, DMX-12, and BDSx have separate [sources and terms of use](THIRD_PARTY_NOTICES.md). The Japanese translation of BDSx is an unvalidated draft prepared for this demo.

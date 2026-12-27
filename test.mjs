@@ -3343,7 +3343,10 @@ vm.runInNewContext(releaseCode+'\n;('+reviewSupportTests.toString()+')()',{
 
 // Credits and license texts travel with the standalone HTML.
 const licenseText=fs.readFileSync('LICENSE','utf8').trim()
+assert(licenseText.startsWith('MIT License\n\nCopyright (c) 2026 Haruki Niwa'))
+for(const phrase of ['Permission is hereby granted','copies or substantial portions','THE SOFTWARE IS PROVIDED "AS IS"','Excluded materials','logo and icon artwork','Assessment instruments','THIRD_PARTY_NOTICES.md'])assert(licenseText.includes(phrase))
 for(const page of [html,published]){
+ assert(!page.includes('Bipolar Q-Log Web Demo License'))
  assert(page.includes('<meta name="author" content="Haruki Niwa">'))
  assert(page.includes('<footer id="credits"></footer>'))
  assert(page.includes('const projectLicense='+JSON.stringify(licenseText)+';'))
@@ -3361,6 +3364,9 @@ function creditTests(){
    openLicenses()
    const content=$('sheet').innerHTML
    assert(content.includes(E(projectLicense)))
+   assert(content.includes(L('独自の記録用質問','original code, diary questions')))
+   assert(content.includes(L('埋め込み画像も含めてMITの対象外','embedded images, are excluded from MIT')))
+   assert(content.includes(L('BDSxの日本語試訳','draft Japanese BDSx translation')))
    for(const id of Object.keys(scales))assert(content.includes(scaleSource(id)))
    closeSheet()
    assert.equal(state(),previous)

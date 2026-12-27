@@ -76,12 +76,14 @@ function renderCredits(){
 function openLicenses(){
  const title=L('製作者とライセンス','Creator and licenses')
  const source=L('評価尺度の出典と利用条件','Assessment sources and terms')
- const rights=L('評価尺度の質問文や翻訳などには、それぞれの出典の条件が適用されます。','Questionnaires and their translations are subject to the terms of their respective sources.')
+ const rights=L('評価尺度とその翻訳（BDSxの日本語試訳を含む）には、MITとは別に各資料の利用条件が適用されます。','Assessment instruments and their translations, including the draft Japanese BDSx translation, are outside MIT and retain their respective terms.')
  const resources=['phq4','phq9','gad7','phq15','dmx12','bdsx'].map(id=>
   `<details class="scaleGuide sourceGroup"><summary>${E(scales[id].name)}</summary>${scaleSource(id)}</details>`).join('')
  modal(title,`<div class="sourceList licenses">
  <p>Bipolar Q-Log · ${webVersion}<br>${L('製作','Created by')} ${sourceLink('https://nha6ki.github.io/','Haruki Niwa')}</p>
- <h3>${L('アプリの自作部分','Original application code')}</h3>
+ <h3>${L('MITライセンスの対象','MIT License coverage')}</h3>
+ <p>${L('自作コード、独自の記録用質問、説明文、ドキュメントは、著作権表示と許諾文を残して改変・再配布・商用利用できます。','The MIT License covers the original code, diary questions, explanatory text and documentation. You may modify, redistribute and sell them with the copyright and permission notices.')}</p>
+ <p>${L('ロゴとアイコンの図案は、埋め込み画像も含めてMITの対象外です。権利はHaruki Niwaに帰属します。','The logo and icon artwork, including embedded images, are excluded from MIT. © 2026 Haruki Niwa. All rights reserved.')}</p>
  <details class="licenseText"><summary>${E(projectLicense.split('\n')[0])}</summary><div lang="en">${E(projectLicense)}</div></details>
  <h3>${source}</h3><p>${rights}</p>${resources}</div>`)
 }
