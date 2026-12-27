@@ -1403,17 +1403,37 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
 
 @media screen{
  main#app{padding-bottom:20px}
- #credits{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 14px;
-  color:var(--mut);padding:6px 12px 28px;font-size:.875rem}
+ .brand .aboutButton{font:inherit;letter-spacing:inherit;padding:0;gap:inherit;white-space:inherit}
+ .brand .aboutButton:hover span{text-decoration:underline;text-underline-offset:4px}
+ #credits{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;
+  color:var(--mut);padding:2px 10px 24px;font-size:.86rem}
  #credits a,#credits button{display:inline-flex;align-items:center;min-height:44px;
-  color:var(--teal);font-size:inherit;text-decoration:underline;text-underline-offset:3px}
- #credits button{padding:4px;font-weight:500}
- #credits a:hover,#credits button:hover,.licenses a{color:var(--teal)}
- .licenses h3{margin:20px 0 6px}
- .licenses p{margin:0 0 10px}
- .licenses .licenseText{border:1px solid var(--line);border-radius:12px;padding:0 12px}
- .licenses .licenseText summary{cursor:pointer;padding:10px 0;min-height:44px;font-weight:600;color:var(--teal)}
- .licenses .licenseText div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem;padding:6px 0 16px}
+  color:inherit;font-size:inherit;text-underline-offset:3px}
+ #credits .creditOpen{padding:0;gap:4px;font-weight:600;color:var(--teal)}
+ #credits a:hover,#credits button:hover,.licenses a:hover{color:var(--accent)}
+ .licenses{font-size:.94rem;line-height:1.65;overflow-wrap:anywhere}
+ .licenses a{color:var(--teal);text-underline-offset:3px}
+ .creditBrand,.creditBy,.licenses .licenseText summary span{display:flex;align-items:center}
+ .creditBrand{gap:13px;border-bottom:1px solid var(--line);padding-bottom:16px}
+ .creditBrand>svg{width:50px;height:50px;flex:none}
+ .creditName{display:block;font:700 1.32rem/1.35 Arial,sans-serif;letter-spacing:-.045em}
+ .creditName b{color:var(--accent)}
+ .creditName small{font:500 .82rem/1.4 system-ui,sans-serif;color:var(--mut);letter-spacing:0;margin-left:4px}
+ .creditBy{flex-wrap:wrap;gap:2px 6px;color:var(--mut);font-size:.87rem}
+ .creditBy a{display:inline-flex;align-items:center;min-height:30px}
+ .creditBy span{margin:0 3px}
+ .licenses h3{margin:17px 0 6px;font-size:1.05rem;line-height:1.55}
+ .licenses p{margin:0 0 9px;text-wrap:pretty;color:var(--mut)}
+ .licenses strong{color:var(--ink)}
+ .licenses .licenseText{border-radius:11px;padding:0 12px;background:var(--soft)}
+ .licenses .licenseText summary{min-height:46px;padding-block:8px;font-size:.89rem}
+ .licenses .licenseText summary span{gap:7px}
+ .licenses .licenseText summary span svg{transform:none}
+ .licenses .licenseText div{white-space:pre-line;font-size:.9rem;padding:6px 0 16px;line-height:1.62}
+ .licenses .sourceGroup>summary{gap:9px;min-height:49px;color:var(--ink);font-size:.93rem}
+ .licenses .sourceGroup small{margin-left:auto;font-size:.82rem;font-weight:500;color:var(--mut);white-space:nowrap}
+ .licenses .sourceGroup .scaleSource{font-size:.89rem}
+ @media (min-width:721px){#sheet:has(.licenses){width:min(560px,94vw)}}
 }
 @media screen and (max-width:920px){
  #credits{padding-bottom:calc(92px + env(safe-area-inset-bottom))}

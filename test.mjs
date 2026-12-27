@@ -3356,6 +3356,8 @@ function creditTests(){
   lang=locale
   for(const view of ['sleep','questions','review','history','report']){
    bootDemo('?view='+view)
+   const head=$('hd').innerHTML
+   assert(head.includes('class="aboutButton" onclick="openLicenses()"')&&head.includes('aria-haspopup="dialog"'))
    const credits=$('credits').innerHTML
    assert(credits.includes('href="https://nha6ki.github.io/" target="_blank" rel="noopener noreferrer">Haruki Niwa'))
    assert(credits.includes('openLicenses()')&&credits.includes(L('ライセンス','Licenses')))
@@ -3363,11 +3365,16 @@ function creditTests(){
    const previous=state()
    openLicenses()
    const content=$('sheet').innerHTML
-   assert(content.includes(E(projectLicense)))
+   assert(content.replace(/\s+/g,' ').includes(E(projectLicense).replace(/\s+/g,' ')))
    assert(content.includes(L('独自の記録用質問','original code, diary questions')))
    assert(content.includes(L('埋め込み画像も含めてMITの対象外','embedded images, are excluded from MIT')))
    assert(content.includes(L('BDSxの日本語試訳','draft Japanese BDSx translation')))
-   for(const id of Object.keys(scales))assert(content.includes(scaleSource(id)))
+   assert(content.includes('https://github.com/nha6ki/bipolar-qlog')&&content.includes(webVersion))
+   assert.equal((content.match(/class="scaleGuide sourceGroup"/g)||[]).length,6)
+   for(const id of Object.keys(scales)){
+    assert(content.includes(scaleSource(id)))
+    assert(content.includes(E(scaleTitle(id)))&&content.includes(E(scales[id].name)))
+   }
    closeSheet()
    assert.equal(state(),previous)
   }

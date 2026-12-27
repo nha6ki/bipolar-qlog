@@ -69,21 +69,27 @@ function renderDemoNotice(){
  </div></details>`
 }
 
+const creatorLink=()=>sourceLink('https://nha6ki.github.io/','Haruki Niwa')
 function renderCredits(){
- $('credits').innerHTML=`<span>© 2026 ${sourceLink('https://nha6ki.github.io/','Haruki Niwa')}</span>
- ${btn(L('ライセンス','Licenses'),'openLicenses()','link','aria-haspopup="dialog"')}`
+ $('credits').innerHTML=`<span>© 2026 ${creatorLink()}</span>
+ ${btn(L('ライセンス・出典','Licenses & sources')+I('next',14),'openLicenses()','creditOpen','aria-haspopup="dialog"')}`
 }
 function openLicenses(){
- const title=L('製作者とライセンス','Creator and licenses')
- const source=L('評価尺度の出典と利用条件','Assessment sources and terms')
- const rights=L('評価尺度とその翻訳（BDSxの日本語試訳を含む）には、MITとは別に各資料の利用条件が適用されます。','Assessment instruments and their translations, including the draft Japanese BDSx translation, are outside MIT and retain their respective terms.')
+ const title=L('クレジットとライセンス','Credits and licenses')
+ // Reflow hard-wrapped English paragraphs without changing the license terms.
+ const fullText=projectLicense.split('\n\n').map(block=>block.startsWith('---')?block:block.replace(/\n(?!- ) */g,' ')).join('\n\n')
+ const repo=sourceLink('https://github.com/nha6ki/bipolar-qlog','GitHub')
  const resources=['phq4','phq9','gad7','phq15','dmx12','bdsx'].map(id=>
-  `<details class="scaleGuide sourceGroup"><summary>${E(scales[id].name)}</summary>${scaleSource(id)}</details>`).join('')
+  `<details class="scaleGuide sourceGroup"><summary><span>${E(scaleTitle(id))}</span><small>${E(scales[id].name)}</small>${I('down',17)}</summary>${scaleSource(id)}</details>`).join('')
  modal(title,`<div class="sourceList licenses">
- <p>Bipolar Q-Log · ${webVersion}<br>${L('製作','Created by')} ${sourceLink('https://nha6ki.github.io/','Haruki Niwa')}</p>
- <h3>${L('MITライセンスの対象','MIT License coverage')}</h3>
- <p>${L('自作コード、独自の記録用質問、説明文、ドキュメントは、著作権表示と許諾文を残して改変・再配布・商用利用できます。','The MIT License covers the original code, diary questions, explanatory text and documentation. You may modify, redistribute and sell them with the copyright and permission notices.')}</p>
- <p>${L('ロゴとアイコンの図案は、埋め込み画像も含めてMITの対象外です。権利はHaruki Niwaに帰属します。','The logo and icon artwork, including embedded images, are excluded from MIT. © 2026 Haruki Niwa. All rights reserved.')}</p>
- <details class="licenseText"><summary>${E(projectLicense.split('\n')[0])}</summary><div lang="en">${E(projectLicense)}</div></details>
- <h3>${source}</h3><p>${rights}</p>${resources}</div>`)
+ <div class="creditBrand">${logo.replaceAll('edge','creditEdge')}
+ <div><div class="creditName">Bipolar <b>Q-Log</b> <small>${E(webVersion)}</small></div>
+ <div class="creditBy">© 2026 ${creatorLink()} <span aria-hidden="true">·</span> ${repo}</div></div></div>
+ <h3>${L('コードと素材の利用条件','Code and artwork')}</h3>
+ <p><strong>${L('MITライセンス','MIT License')}</strong>${L('　自作コード、独自の記録用質問、説明文、文書は、著作権表示と許諾文を残せば改変・再配布・商用利用できます。',' covers the original code, diary questions, explanatory text and documentation. You may modify, redistribute and sell these materials if you keep the copyright and permission notices.')}</p>
+ <p><strong>${L('ロゴ・アイコン','Logo and icons,')}</strong>${L('は埋め込み画像も含めてMITの対象外です。',' including embedded images, are excluded from MIT. Haruki Niwa reserves all rights to this artwork.')}</p>
+ <details class="licenseText scaleGuide"><summary><span>${I('doc',17)}${L('MIT全文と適用範囲（英語）','Full MIT License and scope')}</span>${I('down',17)}</summary><div lang="en">${E(fullText)}</div></details>
+ <h3>${L('評価尺度の出典と利用条件','Assessment sources and terms')}</h3>
+ <p>${L('各尺度と翻訳（BDSxの日本語試訳を含む）には、出典ごとの条件が適用されます。','Assessments and translations, including the draft Japanese BDSx translation, are outside MIT. See each scale for its terms.')}</p>
+ ${resources}</div>`)
 }

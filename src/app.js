@@ -321,7 +321,8 @@ function render(){
  releasePdf()
  document.documentElement.lang=lang
  document.title=L('Bipolar Q-Log｜双極症のセルフ記録・体験版','Bipolar Q-Log | Bipolar mood diary demo')
- const brand='<div class="brand">'+logo+'<span>Bipolar <b>Q-Log</b></span></div>'
+ const about=L('Bipolar Q-Log のクレジットとライセンス','Bipolar Q-Log credits and licenses')
+ const brand='<div class="brand">'+btn(logo+'<span>Bipolar <b>Q-Log</b></span>','openLicenses()','aboutButton','aria-label="'+about+'" title="'+about+'" aria-haspopup="dialog"')+'</div>'
  const languageSwitch=btn(I('globe',17)+L('EN','日本語'),'toggleLang()','language','aria-label="'+L('English','日本語')+'"')
  const pages=[
   ['home',L('今日','Today'),'returnToday()'],
