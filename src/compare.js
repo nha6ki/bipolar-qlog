@@ -78,6 +78,7 @@ function compareStep(index){
   const value=compareReading(id,d,scheduled)
   $('reading'+id).textContent=value
   syncCompareTrack(id,i,dateLabel(d)+' · '+value)
+  if(id==='SL01')syncCompareTrack('SL01Clock',i,dateLabel(d)+' · '+(last(id,d)?.interval?value:'—'))
   if(id==='SL01'&&comparison.splitSleep){
    const timed=!!last(id,d)?.interval
    syncCompareTrack('SL01Manual',i,dateLabel(d)+' · '+(timed?'—':value))
@@ -167,7 +168,7 @@ function comparisonSeries(id,ds){
 }
 function comparisonMargin(s){
  if(!s.a.some(v=>v!=null))return 0
- if(s.clock)return 53
+ if(s.clock||s.sleepBands?.length)return 53
  if(s.lanes)return Math.max(...s.lanes.map(row=>row.label.length*(lang==='ja'?13:7.5)+10))
  return s.bin?51:chartSpec(s.a,s.ds,s.lo,s.hi).left+(s.bars?11:0)
 }
@@ -248,6 +249,41 @@ function compareGraphs(ds,index){
   return overlayPlot(group.ids.map(id=>byId.get(id)),ds,index,scheduled,left,track,group.title)
  }).join('')
 }
+// Each column belongs to a wake date. Minutes before its midnight are negative.
+function sleepClockPlot(ds,index,left){
+ const spans=ds.map(d=>{
+  const v=answeredOn('SL01',d)&&last('SL01',d).interval
+  if(!v)return null
+  const end=Number(v.wake.slice(-5,-3))*60+Number(v.wake.slice(-2))
+  return {start:end-v.minutes,end,v}
+ })
+ const entries=spans.filter(Boolean)
+ if(!entries.length)return ''
+ const first=Math.min(...entries.map(p=>p.start)),lastMinute=Math.max(...entries.map(p=>p.end))
+ const step=[60,120,180,240,360,480,720].find(n=>Math.ceil(lastMinute/n)-Math.floor(first/n)<=5)
+ const lo=Math.floor(first/step)*step,hi=Math.ceil(lastMinute/step)*step
+ const right=25,x=compareX(ds,left,right),y=v=>12+108*(v-lo)/(hi-lo)
+ const radius=Math.min(4.3,119/ds.length),width=Math.min(13,173/ds.length)
+ let marks=''
+ for(let v=lo;v<=hi;v+=step){
+  const label=(v<0&&hi-lo>=1440?L('前','−1 '):'')+clockLabel(v)
+  marks+=`<path d="M${left} ${y(v)}H${356-right}" stroke="${v===0?'#9daac8':'#cfdfdc'}" stroke-dasharray="${v===0?'none':'3 4'}"/>
+   <text x="${left-7}" y="${y(v)+4}" text-anchor="end">${label}</text>`
+ }
+ spans.forEach((p,i)=>{
+  if(!p)return
+  const a=y(p.start),b=y(p.end),cx=x(i)
+  marks+=`<g class="sleepSpan"><title>${E(fmt(ds[i])+' · '+sleepDisplay(p.v))}</title>
+   <path d="M${cx} ${a}V${b}" stroke="#cdd9ea" stroke-width="${width}" stroke-linecap="round"/>
+   <g color="#515faf">${lineMarker(0,cx,a,radius)}</g>
+   <g color="#a95813">${lineMarker(1,cx,b,radius)}</g></g>`
+ })
+ const name=L('就寝・起床時刻','Bedtime and wake time')
+ const value=dateLabel(ds[index])+' · '+(spans[index]?sleepDisplay(spans[index].v):'—')
+ return `<div class="sleepBand clockBand"><div><b>${name}</b><span>${L('起床日ごと','By wake date')}</span></div>
+  <div class="clockKey"><span>${L('就寝','Bedtime')}</span><span>${L('起床','Wake time')}</span></div>
+  ${plotFrame({id:'SL01Clock',ds,left,right,index,marks,height:148,name,value})}</div>`
+}
 function compareRow(s,ds,index,scheduled,left){
  const {id,i}=s,reading=compareReading(id,ds[index],scheduled),q=get(id)
  const scale=q.answer.ja.includes('段階')?'1–'+q.options.length:
@@ -262,7 +298,7 @@ function compareRow(s,ds,index,scheduled,left){
    return `<div class="sleepBand" style="--series:${k?'#515faf':'#126e63'}"><div><b>${band.label}</b><span>${L('平均 ','Avg. ')+band.average}</span></div>${chart}</div>`
   }).join('')
   return `<section class="compareRow" data-series="SL01" style="--series:#126e63">
-   <div class="compareLegend"><h3>${compareName(id)}</h3><strong id="readingSL01">${E(reading)}</strong></div>${panels}</section>`
+   <div class="compareLegend"><h3>${compareName(id)}</h3><strong id="readingSL01">${E(reading)}</strong></div>${sleepClockPlot(ds,index,left)}${panels}</section>`
  }
  const plot=s.a.some(v=>v!=null)?comparePlot(s,left,index,reading)+note:
   note||'<div class="compareEmpty">'+L('この期間に回答はありません','No answers in this period')+'</div>'

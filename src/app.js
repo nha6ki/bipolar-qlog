@@ -45,7 +45,7 @@ const item=id=>({id,slot:baseTime(get(id)),weekday:dow(today)})
 // Keep past sample schedules intact. A fresh daily plan needs no setup.
 const starterIds=['SL01','MO01','MO02']
 function reset(showExample=false){
- walkthrough=false;sampleNoteActive=false
+ walkthrough=false;sampleNoteActive=false;pendingBed=null
  releasePdf()
  /*DEV*/stopTrial()/*END*/
  comparison=null;compareDraft.clear()
@@ -98,7 +98,9 @@ function matches(c,v){
 // Freeze the schedule when a day ends so old entries remain editable.
 function planFor(d){return d===today?plan:savedPlans.get(d)??archive}
 function syncDay(next=dayKey(new Date())){
- if(next===today||$('sheet').open)return
+ if($('sheet').open)return
+ const expired=expireBedtime()
+ if(next===today){if(expired&&tab===0)render();return}
  const previous=today
  // On resume keep the schedule for intervening dates too. The earliest
  // selectable report ends 89 days ago and can span another 89 days.
@@ -372,6 +374,11 @@ function todayPage(){
   if(isToday)action=btn(L('質問を選ぶ','Choose prompts'),'openPlan()','primary')
  }
  const guided=walkthrough&&isToday
+ const sleepDue=list.some(x=>x.id==='SL01')
+ const rows=list.map(x=>{
+  if(!isToday||x.id!=='SL01')return journalRow(x)
+  return (awaitingWake()?'':journalRow(x))+sleepAction()
+ }).join('')+(isToday&&pendingBed&&!sleepDue?sleepAction():'')
  return `<div class="journal stack${guided?' guided':''}">
  <section class="hero">
  <div class="heroDate">${pick}${isToday?'':btn(L('今日へ','Today'),'setDate(today)','link')}</div>
@@ -380,7 +387,7 @@ function todayPage(){
  ${guided&&list.length?'<small class="demoHint">'+(remaining?L('未回答の項目は架空の内容で試せます。','Try the remaining prompts with fictional answers.'):L('項目を選ぶと回答を編集できます。','Choose an entry to edit the sample answer.'))+'</small>':''}</section>
  ${datePanel()}
  ${diaryStart&&date<diaryStart?'<p class="info pastNotice">'+L('記録開始前の日です。入力した回答は予定外の記録として残り、回答率には含まれません。','This date precedes the diary. Entries will be marked as unscheduled and excluded from response rates.')+'</p>':''}
- ${list.length?'<section class="card group dayList" aria-label="'+L('記録する項目','Check-in prompts')+'">'+list.map(journalRow).join('')+'</section>':''}
+ ${rows?'<section class="card group dayList" aria-label="'+L('記録する項目','Check-in prompts')+'">'+rows+'</section>':''}
  ${guided?demoGuide():''}
  ${scheduled}
  ${pastAnswers(list)}</div>`
@@ -428,6 +435,7 @@ function saveDaily(id,state='answered'){
  saveAnswer(id,state,!done(id,date))
 }
 function edit(id){
+ if(id==='SL01'&&date===today&&awaitingWake())return openSleepStep(true)
  const q=get(id),a=last(id,date),prev=hist(id,date)
  absenceSelected=!!(q.absence&&a?.absence===q.absence.code&&standalone(q,date))
  const skipped=['skip','unknown','na'].includes(a?.state)
@@ -488,6 +496,9 @@ function saveAnswer(id,state,advance=false){
  }
  if(v==null||v===''){$('err').textContent=L('値を入力するか、回答を選択してください。','Enter a value or select an option.');return}
  }
+ commitDailyAnswer(id,state,v,extra,advance)
+}
+function commitDailyAnswer(id,state,v,extra,advance){
  const old=last(id,date)
  if(old&&old.state===state&&JSON.stringify([v,extra.interval,extra.detail,extra.absence])===JSON.stringify([old.v,old.interval,old.detail,old.absence])){finishAnswer(advance);return}
  const kids=state==='answered'?bank.filter(x=>x.condition?.parent===id&&linked(x,date)&&done(x.id,date)&&!matches(x.condition,v)):[]
@@ -658,6 +669,10 @@ function bootDemo(query){
  const empty=/*DEV*/!invited&&!checkMode&&/*END*/params?.get('demo')==='empty'
  reset(/*DEV*/!invited&&!checkMode&&/*END*/!empty)
  if(empty)startEmpty();else seedCheckHistory()
+ restoreBedtime()
+ // A fresh sample must not complete the night the visitor is still recording.
+ const sample=last('SL01',today)
+ if(sample?.demo&&pendingBed&&pendingBed.stamp<sample.interval?.wake)delete log[today+'_SL01']
  if(walkthrough)seedSampleReport()
  // Retire only the old schedule key. Never read or persist a schedule.
  try{window.localStorage?.removeItem('bql.scalePlans.v1')}catch{}
@@ -682,6 +697,6 @@ function bootDemo(query){
   if(index>=0)previewTopic(index)
   else $('goalPicker')?.scrollIntoView?.({block:'start'})
  }
- if(view==='sleep'){edit('SL01');setSleepMode(true)}
+ if(view==='sleep'){edit('SL01');if(!awaitingWake())setSleepMode(true)}
 }
 bootDemo(window.location?.search);bindMobile()

@@ -63,7 +63,7 @@ function renderDemoNotice(){
  <summary>${I('shield',16)}<span>${L('架空データ専用・診断や治療には使えません','Fictional data only · Not for diagnosis or treatment')}</span>${I('down',14)}</summary>
  <div class="demoInfo">
  <h2>${L('体験版を使う前に','About this demo')}</h2>
- <p>${L('実際の健康情報や個人情報は入力しないでください。回答・メモ・予定は再読み込みで初期状態に戻ります。保存したPDFは端末に残ります。','Use fictional information only. Reloading resets answers, notes and schedules. Downloaded PDFs remain on your device.')}</p>
+ <p>${L('実際の健康情報や個人情報は入力しないでください。回答・メモ・予定は再読み込みで初期状態に戻ります。希望した場合のみ、起床前の就寝日時をブラウザーに一時保存します。保存したPDFは端末に残ります。','Use fictional information only. Reloading resets answers, notes and schedules. Only a pending bedtime can be kept in this browser if you opt in. Downloaded PDFs remain on your device.')}</p>
  <p>${L('記録と振り返りを試すためのデモです。病気の診断・治療・予防を目的としていません。得点だけで状態を判断したり、服薬を変更したりせず、主治医に相談してください。','This demo is for exploring a diary. It does not diagnose, treat or prevent illness. Discuss concerns with your clinician. Do not use scores alone to assess your health or change medication.')}</p>
  <p>${L('医療機関への自動送信や見守りはありません。緊急時はアプリを使わず、地域の救急に連絡してください。相談先は「振り返り」から確認できます。','There is no monitoring or automatic notification to clinicians. In an emergency, contact local emergency services. Support resources are available under Review.')}</p>
  </div></details>`

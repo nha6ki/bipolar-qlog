@@ -1420,3 +1420,21 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
 @media screen and (max-width:920px){
  #credits{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
+
+/* A bedtime is part of the sleep prompt, not another daily question. */
+.bedAction{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bedAction button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:.92rem}
+.bedAction .bedStart{color:#424f98;background:#f0f2fc;border-radius:12px;width:100%;font-weight:600}
+.bedAction.waiting{background:#f3f5fb;border-radius:14px;padding:5px 12px 12px;margin-top:8px}
+.waiting .bedEdit{color:#424f98;padding:0;background:none;font-variant-numeric:tabular-nums}
+.waiting small{display:block;margin-top:-4px}
+.waiting .primary{margin-top:7px;padding:8px 14px}
+.sleepStep label{display:block;font-weight:600}
+.sleepStep select,.sleepStep input[type=time]{display:block;width:100%;box-sizing:border-box;min-width:0;padding:10px 12px;border:1px solid #acc6bf;background:white;min-height:48px;border-radius:12px;font-size:1.05rem;margin-top:5px}
+.sleepStep .keepBed{display:flex;align-items:center;gap:10px;min-height:44px}
+.keepBed input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.clockKey{display:flex;gap:16px;font-size:.84rem;font-weight:600;color:#424f98}
+.clockKey span{display:flex;align-items:center;gap:6px}
+.clockKey span:before{content:"";width:10px;height:10px;background:#515faf;border-radius:50%}
+.clockKey span+span{color:#975015}
+.clockKey span+span:before{background:#a95813;border-radius:2px}

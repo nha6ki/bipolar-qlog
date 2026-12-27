@@ -59,3 +59,126 @@ function setSleepMode(auto){
  $('err').textContent=''
  if(auto)updateSleep()
 }
+
+// A bedtime is a draft, never an SL01 answer. Only the local wall-clock minute
+// can cross a reload, with explicit consent for this night and this demo mode.
+let pendingBed=null
+const bedKey=()=>'bql.bedtime.v1.'+(walkthrough?'sample':'empty')
+function recentBedtime(stamp){
+ if(typeof stamp!=='string'||!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(stamp))return false
+ const day=dayKey(new Date()),time=now()
+ return (stamp.slice(0,10)===day&&stamp.slice(-5)<=time)||
+  (stamp.slice(0,10)===shift(day,-1)&&stamp.slice(-5)>time)
+}
+function restoreBedtime(){
+ try{
+  const key=bedKey(),stamp=window.localStorage?.getItem(key)
+  if(recentBedtime(stamp))pendingBed={stamp,keep:true}
+  else if(stamp!=null)window.localStorage.removeItem(key)
+ }catch{} // Storage may be disabled. In-memory entry still works.
+}
+function replaceBedtime(stamp=null,keep=false){
+ if(keep||pendingBed?.keep){
+  try{
+   const store=window.localStorage,key=bedKey()
+   const saved=store.getItem(key)
+   if((pendingBed?.keep&&saved!==pendingBed.stamp)||(!pendingBed?.keep&&recentBedtime(saved))){
+    $('err').textContent=L('別のタブで就寝記録が変更されました。元のタブで確認してください。','Check the bedtime in the other tab first.')
+    return false
+   }
+   if(keep)store.setItem(key,stamp)
+   else if(saved===pendingBed?.stamp)store.removeItem(key)
+  }catch{
+   $('err').textContent=pendingBed?.keep?
+    L('一時保存を解除できません。ブラウザーの保存設定を確認してください。','Cannot clear the draft. Check browser storage permissions.'):
+    L('一時保存できません。チェックを外すとこの画面で続けられます。','Storage unavailable. Uncheck the box to continue in this tab.')
+   return false
+  }
+ }
+ pendingBed=stamp?{stamp,keep}:null
+ return true
+}
+function expireBedtime(){
+ if(!pendingBed||recentBedtime(pendingBed.stamp))return false
+ if(pendingBed.keep)try{
+  const store=window.localStorage,key=bedKey()
+  if(store.getItem(key)===pendingBed.stamp)store.removeItem(key)
+ }catch{}
+ pendingBed=null
+ return true
+}
+function awaitingWake(){
+ return pendingBed&&!done('SL01',today)&&(pendingBed.stamp.slice(0,10)<today||pendingBed.stamp.slice(-5)<'12:00')
+}
+function bedSummary(){
+ return fmt(pendingBed.stamp.slice(0,10))+' '+pendingBed.stamp.slice(-5)+L(' 就寝',' · Bedtime')
+}
+function sleepAction(){
+ if(!pendingBed)return '<div class="bedAction">'+btn(I('moon',17)+L('就寝を記録','Log bedtime'),'openSleepStep(false)','bedStart')+'</div>'
+ return `<div class="bedAction waiting">
+  <div>${btn(E(bedSummary())+I('pencil',15),'openSleepStep(false)','bedEdit','aria-label="'+E(L('就寝を編集','Edit bedtime')+' · '+bedSummary())+'"')}
+  <small>${pendingBed.keep?L('ブラウザーに一時保存中','Saved temporarily in this browser'):L('この画面でのみ保持','This page only')}</small></div>
+  ${btn(I('sun',17)+L('起床を記録','Log wake time'),'openSleepStep(true)','primary')}</div>`
+}
+function openSleepStep(waking){
+ const day=dayKey(new Date()),previous=shift(day,-1)
+ if(waking&&!pendingBed)return
+ const title=waking?L('起床を記録','Log wake time'):pendingBed?L('就寝を編集','Edit bedtime'):L('就寝を記録','Log bedtime')
+ const start=pendingBed?.stamp||day+'T'+now()
+ const dayField=waking?`<p class="info">${E(bedSummary())}</p>`:
+  `<div><label for="bedDay">${L('就寝日','Bedtime date')}</label><select id="bedDay">
+  ${opt(day,L('今日','Today')+' · '+fmt(day),start.slice(0,10))}
+  ${opt(previous,L('昨日','Yesterday')+' · '+fmt(previous),start.slice(0,10))}</select></div>`
+ const description=waking?
+  `<div class="sleepResult"><span>${L('睡眠時間の目安','Time in bed')}</span><output id="wakeResult" for="stepTime" aria-live="polite"></output></div>
+  <small>${L('寝つくまでや途中で起きていた時間も含みます。起床日の記録になります。','Includes time awake in bed. Saved on the day you got up.')}</small>
+  ${last('SL01',day)?.demo?'<small>'+L('今日の睡眠の入力例を更新します。','This updates today’s sample sleep entry.')+'</small>':''}`:
+  `<label class="keepBed"><input id="bedKeep" type="checkbox" ${pendingBed?.keep?'checked':''}>
+  <span>${L('タブを閉じても就寝日時を保持する','Keep bedtime after closing this tab')}</span></label>
+  <small>${L('オフの場合は朝までこのページを開いたままにしてください。オンの場合は同じブラウザーで再開できます。共有端末ではオフにしてください。','Leave this page open until morning, or check the box to resume in the same browser. Leave it off on shared devices.')}</small>
+  <small>${L('起床の記録・取り消し時、または就寝から24時間後にページを開いたときに削除します。','The draft clears on completion or cancellation, or when the page is active after 24 hours.')}</small>`
+ modal(title,`<div class="stack sleepStep">
+  ${dayField}
+  <div><label for="stepTime">${waking?fmt(day)+L(' の起床時刻',' · Wake time'):L('就寝時刻','Bedtime')}</label>
+  <input type="time" id="stepTime" required step="60" value="${waking?now():start.slice(-5)}" ${waking?'oninput="wakePreview()"':''}></div>
+  ${description}
+  <div id="err" role="alert" class="error"></div>
+  <small>${L('架空の時刻でお試しください。','Use fictional times only.')}</small>
+  ${btn(L('保存','Save'),waking?'saveWakeTime()':'saveBedtime()','primary')}
+  ${!waking&&pendingBed?btn(L('就寝の記録を取り消す','Discard bedtime'),'cancelBedtime()','link danger'):''}</div>`)
+ openedAt=Date.now()
+ if(waking)wakePreview()
+}
+function saveBedtime(){
+ const stamp=$('bedDay').value+'T'+$('stepTime').value
+ if(!recentBedtime(stamp)){
+  $('err').textContent=L('現在までの24時間以内の就寝日時を入力してください。','Enter a bedtime within the past 24 hours.')
+  return
+ }
+ if(!replaceBedtime(stamp,$('bedKeep').checked))return
+ closeSheet();render()
+ toast(L('起きたら「起床を記録」を選んでください。','Choose “Log wake time” when you get up.'))
+}
+function cancelBedtime(){
+ if(!confirm(L('就寝の記録を取り消しますか？','Discard this bedtime?'))||!replaceBedtime())return
+ closeSheet();render()
+}
+function wakePreview(){
+ const wake=$('stepTime').value,stamp=pendingBed.stamp
+ const v=sleepInterval(today,stamp.slice(-5),wake)
+ const error=dayKey(new Date())!==today?L('日付が変わりました。閉じて開き直してください。','The date changed. Close and reopen this dialog.'):
+  wake>now()?L('未来の時刻は入力できません。','Choose a time up to now.'):
+  v?.bed!==stamp?L('就寝より後で、24時間以内の起床時刻を入力してください。','Enter a wake time after bedtime and less than 24 hours later.'):''
+ $('err').textContent=error
+ $('wakeResult').textContent=error?'—':sleepDuration(v.minutes)
+ return error?null:v
+}
+function saveWakeTime(){
+ const v=wakePreview()
+ if(!v)return
+ const prior=last('SL01',today)
+ if(prior?.state==='answered'&&!prior.demo&&!confirm(L('今日の睡眠記録を更新しますか？','Update today’s sleep entry?')))return
+ if(!replaceBedtime())return
+ date=today
+ commitDailyAnswer('SL01','answered',v.minutes/60,{interval:v},false)
+}
