@@ -19,9 +19,16 @@ Open the demo in your browser without an account or installation. To use it offl
 
 For a local copy, append `?lang=en` to the file URL. Add `&demo=empty`, `&view=review`, or `&view=report` to open a specific view in English.
 
+### Log sleep in two steps
+
+In **Today**, select **Log bedtime** at night. In the morning, choose **Log wake time**. You can try both steps immediately by picking yesterday’s date and a fictional bedtime less than 24 hours ago. The app counts one answer on the wake date. The interval uses local clock times and includes time awake in bed. You can still enter both times together or enter an estimate of hours slept.
+
+In **Review**, each column connects bedtime (circle) to wake time (square). Select a day to read the exact times. Estimates entered in hours appear on their own duration chart and leave a gap in the clock chart.
+
 ## Data and privacy
 
-- The app keeps answers, notes, and schedules in page memory. It does not send your entries to a server. Reloading resets the demo.
+- The app keeps answers, notes, and schedules in page memory. It does not send your entries to a server. Reloading resets completed entries and schedules.
+- By default, leave the tab open overnight. If you opt in, the browser stores only the pending bedtime date and time for that demo mode. Reopen the same mode in the same browser. The app removes the draft on completion, cancellation, or the first check after 24 hours. Closing the browser delays cleanup. Avoid this option on shared devices.
 - The summary report omits free-text answers and optional details. The detailed report includes them for selected prompts. A discussion note appears in either version only if you select it for inclusion.
 - PDFs are image-based. Reloading the demo does not remove downloads or printouts. Keep health information, reports, and personal details out of public issues and comments.
 

@@ -3310,3 +3310,73 @@ function creditTests(){
 vm.runInNewContext(releaseCode+'\n;('+creditTests.toString()+')()',{
  ...context,document:{...document},Date:Clock,window:{addEventListener(){}},URL:{createObjectURL:b=>b.type}
 })
+
+function overnightTests(){
+ const values=new Map(),empty='?demo=empty'
+ const storage={getItem:k=>values.get(k)??null,removeItem:k=>values.delete(k),setItem:(k,v)=>values.set(k,v)}
+ window.localStorage=storage
+ function bed(day,time,keep=false){
+  openSleepStep(false)
+  $('bedDay').value=day;$('stepTime').value=time;$('bedKeep').checked=keep
+  saveBedtime()
+ }
+ for(lang of ['ja','en']){
+  const eve='2026-12-31',morning='2027-01-01'
+  at(eve+'T23:45');bootDemo(empty)
+  assert(todayPage().includes('bedStart'))
+  bed(eve,'23:59');assert(!pendingBed&&$('err').textContent);closeSheet()
+  bed(eve,'23:30');assert(!values.size&&!done('SL01',eve))
+  assert(!sleepClockPlot([eve],0,53));assert(todayPage().includes('bedEdit'))
+  bootDemo(empty);assert(!pendingBed)
+  bed(eve,'23:00',true);bed(eve,'23:30',true)
+  assert.equal(values.size,1);assert.equal(values.get(bedKey()),eve+'T23:30')
+  at(morning+'T07:15');syncDay()
+  assert.equal(date,morning);assert(awaitingWake())
+  bootDemo('');assert(!pendingBed)
+  bootDemo(empty+'&view=sleep');assert(awaitingWake()&&pendingBed.keep);assert($('sheet').innerHTML.includes('wakeResult'));closeSheet()
+  assert(!last('SL01',morning)&&!last('SL01',eve))
+  edit('SL01');assert($('sheet').innerHTML.includes('wakeResult'))
+  $('stepTime').value='08:00';saveWakeTime();assert(pendingBed&&$('err').textContent)
+  $('stepTime').value='07:00'
+  assert.equal(wakePreview().minutes,450)
+  reportSet.add('SL01');saveWakeTime()
+  assert(!pendingBed&&!values.size&&!reportSet.has('SL01'))
+  assert.equal(last('SL01',morning).interval.bed,eve+'T23:30')
+  assert.equal(ans('SL01',morning),7.5);assert.equal(hist('SL01',morning).length,1)
+  assert.equal(hist('SL01',eve).length,0)
+  openReview();assert($('app').innerHTML.includes('scrubSL01Clock'))
+  compareStep(range-1);assert.equal($('scrubSL01Clock').value,range-1)
+  assert($('readingSL01').textContent.includes('23:30 → 07:00'))
+  const chart=sleepClockPlot([eve,morning],1,53)
+  assert(chart.includes('00:00')&&chart.includes('23:30')&&!/NaN|Infinity|undefined/.test(chart))
+  assert.equal((chart.match(/class="sleepSpan"/g)||[]).length,1)
+  bootDemo(empty);bed(morning,'00:30')
+  openSleepStep(true)
+  for(const t of ['00:30','00:10','']){
+   $('stepTime').value=t;saveWakeTime();assert(pendingBed&&!done('SL01',today))
+  }
+  $('stepTime').value='06:00';saveWakeTime()
+  assert.equal(ans('SL01',today),5.5)
+  edit('SL01');setSleepMode(false);$('val').value='6';$('val').type='number';saveAnswer('SL01','answered')
+  assert(!sleepClockPlot([today],0,53));assert.equal(ans('SL01',today),6)
+  bed(morning,'01:15',true);openSleepStep(false);cancelBedtime()
+  assert(!pendingBed&&!values.size);assert.equal(ans('SL01',today),6)
+  bed(morning,'01:15',true);at('2027-01-02T01:15');syncDay();assert(!pendingBed&&!values.size)
+  values.set(bedKey(),'bad');bootDemo(empty);assert(!pendingBed&&!values.size)
+  window.localStorage={...storage,setItem(){throw Error('blocked')}}
+  bed(today,'00:35',true);assert(!pendingBed&&$('err').textContent)
+  $('bedKeep').checked=false;saveBedtime();assert(pendingBed);assert(!values.size)
+  window.localStorage=storage
+  at(eve+'T23:45');bootDemo('');bed(today,'23:15',true)
+  at(morning+'T09:00');bootDemo('')
+  assert(awaitingWake()&&!last('SL01',morning))
+  openSleepStep(true);$('stepTime').value='07:00';saveWakeTime()
+  assert.equal(ans('SL01',morning),7.75);assert(!values.size)
+  const long=sleepClockPlot(days(today,90),89,53)
+  assert.equal((long.match(/class="sleepSpan"/g)||[]).length,56)
+ }
+ console.log('PASS W5.75 JA/EN split sleep, rollover, opt-in, corrections, expiry, blocked storage, manual gaps and synced clock plot')
+}
+vm.runInNewContext(releaseCode+'\n;('+overnightTests.toString()+')()',{
+ ...context,document:{...document},Date:Clock,window:{addEventListener(){}},at(time){stamp=new Date(time).valueOf()}
+})
