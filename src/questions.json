@@ -1,0 +1,11239 @@
+[
+ {
+  "id": "MO01",
+  "question": {
+   "ja": "今、どのくらい気分が落ち込んでいますか？",
+   "en": "How low do you feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "MO02",
+  "question": {
+   "ja": "今、どのくらい気分が高ぶっていますか？",
+   "en": "How elevated does your mood feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "MO03",
+  "question": {
+   "ja": "今、どのくらいいら立っていますか？",
+   "en": "How irritable do you feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO04",
+  "question": {
+   "ja": "今、どのくらい穏やかな気持ちですか？",
+   "en": "How calm do you feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO05",
+  "question": {
+   "ja": "今、どのくらい悲しさを感じますか？",
+   "en": "How sad do you feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO06",
+  "question": {
+   "ja": "今、どのくらい気持ちが張り詰めていますか？",
+   "en": "How tense do you feel emotionally right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO07",
+  "question": {
+   "ja": "今、どのくらい楽しい気分ですか？",
+   "en": "How cheerful do you feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO08",
+  "question": {
+   "ja": "今、感情がわきにくいと感じるのはどの程度ですか？",
+   "en": "How emotionally numb do you feel right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO09",
+  "question": {
+   "ja": "今、どのくらい自分を責めていますか？",
+   "en": "How much are you blaming yourself right now?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO10",
+  "question": {
+   "ja": "今日、気分の浮き沈みはどのくらい大きかったですか？",
+   "en": "How much did your mood fluctuate today?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO11",
+  "question": {
+   "ja": "今日、気分の落ち込みと普段以上の高ぶりを同時に感じたことはありましたか？",
+   "en": "Did you feel low and unusually elated at the same time today?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO12",
+  "question": {
+   "ja": "今日、気分が沈んでいるときに、体が落ち着かないことはありましたか？",
+   "en": "Did you feel low and physically restless at the same time today?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO13",
+  "question": {
+   "ja": "今日、いつもより涙もろいと感じましたか？",
+   "en": "Did you feel more tearful than usual today?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MO14",
+  "question": {
+   "ja": "今回、気分が変わったと気づく直前に何をしていましたか？",
+   "en": "What were you doing just before you noticed this change in your mood?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX01",
+  "question": {
+   "ja": "今、不安をどのくらい感じますか？",
+   "en": "How anxious do you feel right now?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "AX02",
+  "question": {
+   "ja": "今、じっとしていられない気持ちはどのくらい強いですか？",
+   "en": "How strong is your urge to move around right now?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX03",
+  "question": {
+   "ja": "今、心配事がどのくらい頭を占めていますか？",
+   "en": "How much are you preoccupied with worries right now?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX04",
+  "question": {
+   "ja": "今、どのくらい焦りを感じますか？",
+   "en": "How rushed do you feel right now?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX05",
+  "question": {
+   "ja": "今、体の緊張をどのくらい感じますか？",
+   "en": "How physically tense do you feel right now?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX06",
+  "question": {
+   "ja": "今日、急に強い恐怖を感じたことはありましたか？",
+   "en": "Did you suddenly feel intense fear at any point today?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX07",
+  "question": {
+   "ja": "今日、急に強い恐怖を感じたのは何回ですか？",
+   "en": "How many times did you suddenly feel intense fear today?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "1以上・回",
+   "en": "1 or more times"
+  },
+  "options": [],
+  "condition": {
+   "parent": "AX06",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX08",
+  "question": {
+   "ja": "今日、不安から予定していたことを見送りましたか？",
+   "en": "Did anxiety lead you to skip something you had planned today?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX09",
+  "question": {
+   "ja": "今日、人と接するときにどのくらい緊張しましたか？",
+   "en": "How tense did you feel around other people today?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AX11",
+  "question": {
+   "ja": "今回、不安が強まったとき、どんな状況でしたか？",
+   "en": "What was happening when your anxiety got worse this time?"
+  },
+  "category": {
+   "ja": "不安・緊張・パニック",
+   "en": "Anxiety, tension and panic"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN01",
+  "question": {
+   "ja": "今の活力はどのくらいですか？",
+   "en": "How much energy do you have now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "とても低い／低い／ふつう／高い／とても高い",
+   "en": "Very low／Low／Moderate／High／Very high"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても低い",
+    "en": "Very low"
+   },
+   {
+    "code": "2",
+    "ja": "低い",
+    "en": "Low"
+   },
+   {
+    "code": "3",
+    "ja": "ふつう",
+    "en": "Moderate"
+   },
+   {
+    "code": "4",
+    "ja": "高い",
+    "en": "High"
+   },
+   {
+    "code": "5",
+    "ja": "とても高い",
+    "en": "Very high"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "energy",
+  "entry": true
+ },
+ {
+  "id": "EN02",
+  "question": {
+   "ja": "今、どのくらい疲れていますか？",
+   "en": "How tired do you feel right now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN03",
+  "question": {
+   "ja": "今、物事に取りかかる意欲はどのくらいありますか？",
+   "en": "How motivated do you feel to start doing things right now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN04",
+  "question": {
+   "ja": "今、何かをせずにはいられない気持ちはどのくらい強いですか？",
+   "en": "How strong is your need to keep busy right now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN05",
+  "question": {
+   "ja": "今、休みたい気持ちはどのくらい強いですか？",
+   "en": "How strong is your need to rest right now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN06",
+  "question": {
+   "ja": "今、どのくらい自信を感じていますか？",
+   "en": "How confident do you feel right now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN07",
+  "question": {
+   "ja": "今、いつもより多くのことをこなせそうに感じますか？",
+   "en": "Do you feel you could get more done than usual right now?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN08",
+  "question": {
+   "ja": "今日、普段好きなことにどのくらい関心がありましたか？",
+   "en": "Today, how interested were you in the things you usually enjoy?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN09",
+  "question": {
+   "ja": "今日、休憩しても疲れが残りましたか？",
+   "en": "Did you still feel tired after taking a break today?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN10",
+  "question": {
+   "ja": "今日、疲れを感じても活動を続けたことがありましたか？",
+   "en": "Did you keep going at any point today even though you felt tired?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN11",
+  "question": {
+   "ja": "今日、疲れのために横になった時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend lying down because you felt tired today?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EN12",
+  "question": {
+   "ja": "今日、夕方以降に急に元気になったと感じましたか？",
+   "en": "Did you notice a sudden burst of energy this evening?"
+  },
+  "category": {
+   "ja": "活力・疲労・意欲",
+   "en": "Energy, fatigue and motivation"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO01",
+  "question": {
+   "ja": "今、考えが浮かぶ速さは普段と比べてどうですか？",
+   "en": "How fast are your thoughts coming to you right now compared with usual?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "かなり遅い／やや遅い／普段どおり／やや速い／かなり速い",
+   "en": "Much slower／A little slower／About the same／A little faster／Much faster"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり遅い",
+    "en": "Much slower"
+   },
+   {
+    "code": "2",
+    "ja": "やや遅い",
+    "en": "A little slower"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや速い",
+    "en": "A little faster"
+   },
+   {
+    "code": "5",
+    "ja": "かなり速い",
+    "en": "Much faster"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO02",
+  "question": {
+   "ja": "今、ひとつのことにどのくらい集中しやすいですか？",
+   "en": "How easy is it to focus on one thing right now?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "とても難しい／難しい／どちらともいえない／容易／とても容易",
+   "en": "Very difficult／Difficult／Neither easy nor difficult／Easy／Very easy"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても難しい",
+    "en": "Very difficult"
+   },
+   {
+    "code": "2",
+    "ja": "難しい",
+    "en": "Difficult"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither easy nor difficult"
+   },
+   {
+    "code": "4",
+    "ja": "容易",
+    "en": "Easy"
+   },
+   {
+    "code": "5",
+    "ja": "とても容易",
+    "en": "Very easy"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO03",
+  "question": {
+   "ja": "今日、作業中に気が散ることはどのくらいの頻度でありましたか？",
+   "en": "How often did you get distracted while working on a task today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "全くない／まれに／ときどき／よく／ほぼ常に",
+   "en": "Never／Rarely／Sometimes／Often／Almost always"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "全くない",
+    "en": "Never"
+   },
+   {
+    "code": "2",
+    "ja": "まれに",
+    "en": "Rarely"
+   },
+   {
+    "code": "3",
+    "ja": "ときどき",
+    "en": "Sometimes"
+   },
+   {
+    "code": "4",
+    "ja": "よく",
+    "en": "Often"
+   },
+   {
+    "code": "5",
+    "ja": "ほぼ常に",
+    "en": "Almost always"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO04",
+  "question": {
+   "ja": "今、考えが次々に浮かんで止めにくいと、どのくらい感じますか？",
+   "en": "How hard is it to stop the thoughts that keep coming to mind right now?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO05",
+  "question": {
+   "ja": "今、同じ考えがどのくらい繰り返し浮かびますか？",
+   "en": "How repetitive do your thoughts feel right now?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO06",
+  "question": {
+   "ja": "今、考えを言葉にするのはどのくらい容易ですか？",
+   "en": "How easy is it to put your thoughts into words right now?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "とても難しい／難しい／どちらともいえない／容易／とても容易",
+   "en": "Very difficult／Difficult／Neither easy nor difficult／Easy／Very easy"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても難しい",
+    "en": "Very difficult"
+   },
+   {
+    "code": "2",
+    "ja": "難しい",
+    "en": "Difficult"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither easy nor difficult"
+   },
+   {
+    "code": "4",
+    "ja": "容易",
+    "en": "Easy"
+   },
+   {
+    "code": "5",
+    "ja": "とても容易",
+    "en": "Very easy"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO07",
+  "question": {
+   "ja": "今日、会話中に自分が次々と話題を変えることがありましたか？",
+   "en": "Did you switch topics rapidly during a conversation today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO08",
+  "question": {
+   "ja": "今日、日常の小さなことを決めるのはどのくらい容易でしたか？",
+   "en": "How easy was it to make small everyday decisions today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "とても難しい／難しい／どちらともいえない／容易／とても容易",
+   "en": "Very difficult／Difficult／Neither easy nor difficult／Easy／Very easy"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても難しい",
+    "en": "Very difficult"
+   },
+   {
+    "code": "2",
+    "ja": "難しい",
+    "en": "Difficult"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither easy nor difficult"
+   },
+   {
+    "code": "4",
+    "ja": "容易",
+    "en": "Easy"
+   },
+   {
+    "code": "5",
+    "ja": "とても容易",
+    "en": "Very easy"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO09",
+  "question": {
+   "ja": "今日、忘れていた約束や用事は何件ありましたか？",
+   "en": "How many appointments or errands did you forget today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・件",
+   "en": "0 or more (commitments)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO10",
+  "question": {
+   "ja": "今日、読んだ内容が頭に入りにくいことがありましたか？",
+   "en": "Did you have trouble taking in what you read today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO11",
+  "question": {
+   "ja": "今日、途中で何をしていたか分からなくなったことがありましたか？",
+   "en": "Did you lose track of what you were doing at any point today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CO12",
+  "question": {
+   "ja": "今日、ひとつの作業に続けて集中できたのは、最長で何分くらいですか？",
+   "en": "About how many minutes was your longest stretch of focus on one task today?"
+  },
+  "category": {
+   "ja": "思考・集中・記憶",
+   "en": "Thinking, attention and memory"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL01",
+  "question": {
+   "ja": "昨夜は何時間眠りましたか？",
+   "en": "How long did you sleep last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "0〜24時間・小数可",
+   "en": "0–24 hours, decimals allowed"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "sleep",
+  "entry": true
+ },
+ {
+  "id": "SL02",
+  "question": {
+   "ja": "今、もっと眠りたい気持ちはどのくらいありますか？",
+   "en": "How strong is your desire for more sleep right now?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL03",
+  "question": {
+   "ja": "今朝、寝床を出たのは何時ですか？",
+   "en": "What time did you get out of bed this morning?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "SL04",
+  "question": {
+   "ja": "昨夜、眠るために寝床に入ったのは何時ですか？",
+   "en": "What time did you go to bed to sleep last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL05",
+  "question": {
+   "ja": "昨夜、眠りについたのは何時ごろですか？",
+   "en": "About what time did you fall asleep last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL06",
+  "question": {
+   "ja": "昨夜、眠ろうとしてから寝つくまで、何分くらいかかりましたか？",
+   "en": "About how many minutes did it take you to fall asleep last night once you started trying to sleep?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL07",
+  "question": {
+   "ja": "昨夜、眠りについてから、朝の最後の目覚めを除いて何回目が覚めましたか？",
+   "en": "How many times did you wake up last night, excluding your final awakening?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "0以上・回",
+   "en": "0 or more (times)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL08",
+  "question": {
+   "ja": "昨夜、眠りについてから最後に目覚めるまでに、途中で起きていた時間は合計何分くらいですか？",
+   "en": "About how many minutes in total were you awake during the night after falling asleep, before your final awakening?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL09",
+  "question": {
+   "ja": "今朝、最後に目が覚めたのは何時ですか？",
+   "en": "What time did you wake up for the last time this morning?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL10",
+  "question": {
+   "ja": "今朝、予定より早く目が覚めて、そのまま起きていましたか？",
+   "en": "Did you wake up earlier than planned this morning and stay awake?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL11",
+  "question": {
+   "ja": "昨夜の睡眠にどのくらい満足していますか？",
+   "en": "How satisfied are you with last night's sleep?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL12",
+  "question": {
+   "ja": "今朝、目覚めたとき、どのくらい休めたと感じましたか？",
+   "en": "How rested did you feel when you woke up this morning?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL13",
+  "question": {
+   "ja": "昨夜は普段より睡眠が短かったですか？",
+   "en": "Did you sleep less than usual last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "SL14",
+  "question": {
+   "ja": "今朝は短い睡眠でも十分に眠れたと感じましたか？",
+   "en": "Even though you slept less, did you feel you had slept enough this morning?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": {
+   "parent": "SL13",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL15",
+  "question": {
+   "ja": "昨夜、眠りたくても眠れない時間がありましたか？",
+   "en": "Was there a time last night when you wanted to sleep but couldn't?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": {
+   "parent": "SL13",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL16",
+  "question": {
+   "ja": "昨夜は予定のために眠る時間が限られていましたか？",
+   "en": "Did your schedule limit how much time you had to sleep last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": {
+   "parent": "SL13",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL17",
+  "question": {
+   "ja": "昨夜、何かに取り組んで予定より寝るのが遅くなりましたか？",
+   "en": "Did you stay up later than planned to work on something last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL18",
+  "question": {
+   "ja": "昨夜、夢で目が覚めましたか？",
+   "en": "Did a dream wake you up last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL19",
+  "question": {
+   "ja": "今日、昼寝をした時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend napping today?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SL20",
+  "question": {
+   "ja": "今日、日中の眠気はどのくらい強かったですか？",
+   "en": "How sleepy did you feel during the day today?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY01",
+  "question": {
+   "ja": "今日、初めて誰かと声で会話したのは何時ですか？",
+   "en": "What time did you first speak with someone today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY02",
+  "question": {
+   "ja": "今日、仕事や家事など主な活動を始めたのは何時ですか？",
+   "en": "What time did you start your main activity today, such as work or housework?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY03",
+  "question": {
+   "ja": "今日、最初の食事を始めたのは何時ですか？",
+   "en": "What time did you start your first meal today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY04",
+  "question": {
+   "ja": "今日、夕食を始めたのは何時ですか？",
+   "en": "What time did you start eating dinner today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY05",
+  "question": {
+   "ja": "今日、主な活動を終えたのは何時ですか？",
+   "en": "What time did you finish your main activity today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY06",
+  "question": {
+   "ja": "今日、初めて屋外に出たのは何時ですか？",
+   "en": "What time did you first go outdoors today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY07",
+  "question": {
+   "ja": "今朝、屋外で自然光を浴びる時間がありましたか？",
+   "en": "Did you spend any time in daylight outdoors this morning?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY08",
+  "question": {
+   "ja": "今日、普段の日課が大きく変わりましたか？",
+   "en": "Was there a major change in your usual routine today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY09",
+  "question": {
+   "ja": "今日、仕事や授業があったのはどの時間帯ですか？",
+   "en": "What time of day did you work or attend classes today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "単一選択",
+   "en": "Choose one"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日中のみ／夜間のみ／日中と夜間の両方／仕事・授業なし／その他",
+   "en": "Daytime only／Nighttime only／Both daytime and nighttime／No work or classes／Other"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "日中のみ",
+    "en": "Daytime only"
+   },
+   {
+    "code": "2",
+    "ja": "夜間のみ",
+    "en": "Nighttime only"
+   },
+   {
+    "code": "3",
+    "ja": "日中と夜間の両方",
+    "en": "Both daytime and nighttime"
+   },
+   {
+    "code": "4",
+    "ja": "仕事・授業なし",
+    "en": "No work or classes"
+   },
+   {
+    "code": "5",
+    "ja": "その他",
+    "en": "Other"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY10",
+  "question": {
+   "ja": "今日、時差のある地域を移動しましたか？",
+   "en": "Did you travel to a different time zone today?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY11",
+  "question": {
+   "ja": "昨夜、普段と違う場所で眠りましたか？",
+   "en": "Did you sleep somewhere other than your usual place last night?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RY12",
+  "question": {
+   "ja": "この7日間で、予定した時間帯に寝床を出た日は何日ですか？",
+   "en": "On how many of the past 7 days did you get out of bed within the time window you planned?"
+  },
+  "category": {
+   "ja": "生活リズム・日課",
+   "en": "Daily routines and timing"
+  },
+  "answer": {
+   "ja": "日数",
+   "en": "Days"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "0〜7日・整数",
+   "en": "0–7 days, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC01",
+  "question": {
+   "ja": "今日、新しく入れた予定はいくつですか？",
+   "en": "How many new plans have you made today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・件",
+   "en": "0 or more plans"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "plans",
+  "entry": false
+ },
+ {
+  "id": "AC02",
+  "question": {
+   "ja": "今日の活動量は普段と比べてどうでしたか？",
+   "en": "How active were you today compared with usual?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり少ない／やや少ない／普段どおり／やや多い／かなり多い",
+   "en": "Much less／A little less／About the same／A little more／Much more"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり少ない",
+    "en": "Much less"
+   },
+   {
+    "code": "2",
+    "ja": "やや少ない",
+    "en": "A little less"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや多い",
+    "en": "A little more"
+   },
+   {
+    "code": "5",
+    "ja": "かなり多い",
+    "en": "Much more"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "AC03",
+  "question": {
+   "ja": "今日、新しく始めた作業は何件ですか？",
+   "en": "How many new tasks did you start today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・件",
+   "en": "0 or more (items)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC04",
+  "question": {
+   "ja": "今日、予定していた作業を何件終えましたか？",
+   "en": "How many planned tasks did you finish today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・件",
+   "en": "0 or more (items)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC05",
+  "question": {
+   "ja": "今日、複数のことに同時に手をつけましたか？",
+   "en": "Did you start several things at once today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC06",
+  "question": {
+   "ja": "今日、予定を詰め込みすぎたと感じましたか？",
+   "en": "Did you feel you had packed too much into your schedule today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC07",
+  "question": {
+   "ja": "今日、食事を忘れるほど何かに熱中しましたか？",
+   "en": "Did you get so absorbed in something today that you forgot to eat?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC08",
+  "question": {
+   "ja": "今日、予定の終了時刻を過ぎても作業を続けましたか？",
+   "en": "Did you keep working on a task past the time you planned to stop today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC09",
+  "question": {
+   "ja": "今日、やりたいことがあっても始められない時間がありましたか？",
+   "en": "Was there a time today when you wanted to do something but couldn't get started?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC10",
+  "question": {
+   "ja": "今日、途中で活動を切り上げるのはどのくらい容易でしたか？",
+   "en": "How easy was it to stop an activity partway through today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "とても難しい／難しい／どちらともいえない／容易／とても容易",
+   "en": "Very difficult／Difficult／Neither easy nor difficult／Easy／Very easy"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても難しい",
+    "en": "Very difficult"
+   },
+   {
+    "code": "2",
+    "ja": "難しい",
+    "en": "Difficult"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither easy nor difficult"
+   },
+   {
+    "code": "4",
+    "ja": "容易",
+    "en": "Easy"
+   },
+   {
+    "code": "5",
+    "ja": "とても容易",
+    "en": "Very easy"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC11",
+  "question": {
+   "ja": "今日、新しい企画を誰かに提案しましたか？",
+   "en": "Did you suggest a new project to someone today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "AC12",
+  "question": {
+   "ja": "今日の主な活動は何でしたか？",
+   "en": "What were your main activities today?"
+  },
+  "category": {
+   "ja": "活動量と予定",
+   "en": "Activity and plans"
+  },
+  "answer": {
+   "ja": "複数選択",
+   "en": "Choose all that apply"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "家事／仕事／勉強／育児・介護／外出／趣味／休養／その他／該当なし",
+   "en": "Housework／Work／Study／Caregiving／Going out／Hobbies／Rest／Other／None of these"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "家事",
+    "en": "Housework"
+   },
+   {
+    "code": "2",
+    "ja": "仕事",
+    "en": "Work"
+   },
+   {
+    "code": "3",
+    "ja": "勉強",
+    "en": "Study"
+   },
+   {
+    "code": "4",
+    "ja": "育児・介護",
+    "en": "Caregiving"
+   },
+   {
+    "code": "5",
+    "ja": "外出",
+    "en": "Going out"
+   },
+   {
+    "code": "6",
+    "ja": "趣味",
+    "en": "Hobbies"
+   },
+   {
+    "code": "7",
+    "ja": "休養",
+    "en": "Rest"
+   },
+   {
+    "code": "8",
+    "ja": "その他",
+    "en": "Other"
+   },
+   {
+    "code": "none",
+    "ja": "該当なし",
+    "en": "None of these"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX01",
+  "question": {
+   "ja": "今日は外出しましたか？",
+   "en": "Did you go out today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "outside",
+  "entry": false
+ },
+ {
+  "id": "EX02",
+  "question": {
+   "ja": "今日、運動した時間は合計何分ですか？",
+   "en": "How many minutes in total did you exercise today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "EX03",
+  "question": {
+   "ja": "今日、屋外で過ごした時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend outdoors today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX04",
+  "question": {
+   "ja": "今日の歩数は何歩でしたか？",
+   "en": "How many steps did you take today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・歩",
+   "en": "0 or more (steps)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX05",
+  "question": {
+   "ja": "今日、歩いた時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend walking today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX06",
+  "question": {
+   "ja": "今日、どんな運動をしましたか？",
+   "en": "What kinds of exercise did you do today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "複数選択",
+   "en": "Choose all that apply"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "散歩／ランニング／自転車／筋力運動／ストレッチ／スポーツ／その他／該当なし",
+   "en": "Walking／Running／Cycling／Strength training／Stretching／Sports／Other／None of these"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "散歩",
+    "en": "Walking"
+   },
+   {
+    "code": "2",
+    "ja": "ランニング",
+    "en": "Running"
+   },
+   {
+    "code": "3",
+    "ja": "自転車",
+    "en": "Cycling"
+   },
+   {
+    "code": "4",
+    "ja": "筋力運動",
+    "en": "Strength training"
+   },
+   {
+    "code": "5",
+    "ja": "ストレッチ",
+    "en": "Stretching"
+   },
+   {
+    "code": "6",
+    "ja": "スポーツ",
+    "en": "Sports"
+   },
+   {
+    "code": "7",
+    "ja": "その他",
+    "en": "Other"
+   },
+   {
+    "code": "none",
+    "ja": "該当なし",
+    "en": "None of these"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX07",
+  "question": {
+   "ja": "今日、運動が最もきついとき、どのくらい負担を感じましたか？",
+   "en": "How hard did today's exercise feel at its most intense?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX09",
+  "question": {
+   "ja": "今日、作業の合間に休憩を何回取りましたか？",
+   "en": "How many breaks did you take between tasks today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・回",
+   "en": "0 or more (times)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX10",
+  "question": {
+   "ja": "今日、休みたいときに休めましたか？",
+   "en": "Were you able to rest when you wanted to today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX11",
+  "question": {
+   "ja": "今日、外出したかったのに外出できなかったことがありましたか？",
+   "en": "Was there a time today when you wanted to go out but couldn't?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP01",
+  "question": {
+   "ja": "今日、話した量は普段と比べてどうでしたか？",
+   "en": "How much did you talk today compared with usual?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり少ない／やや少ない／普段どおり／やや多い／かなり多い",
+   "en": "Much less／A little less／About the same／A little more／Much more"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり少ない",
+    "en": "Much less"
+   },
+   {
+    "code": "2",
+    "ja": "やや少ない",
+    "en": "A little less"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや多い",
+    "en": "A little more"
+   },
+   {
+    "code": "5",
+    "ja": "かなり多い",
+    "en": "Much more"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP02",
+  "question": {
+   "ja": "今日、話す速さは普段と比べてどうでしたか？",
+   "en": "How fast did you speak today compared with usual?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり遅い／やや遅い／普段どおり／やや速い／かなり速い",
+   "en": "Much slower／A little slower／About the same／A little faster／Much faster"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり遅い",
+    "en": "Much slower"
+   },
+   {
+    "code": "2",
+    "ja": "やや遅い",
+    "en": "A little slower"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや速い",
+    "en": "A little faster"
+   },
+   {
+    "code": "5",
+    "ja": "かなり速い",
+    "en": "Much faster"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP03",
+  "question": {
+   "ja": "今日、話し始めると止めにくいことがありましたか？",
+   "en": "Did you find it hard to stop once you started talking today?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP04",
+  "question": {
+   "ja": "今日、相手が話し終える前に話し始めることがどのくらいありましたか？",
+   "en": "How often did you start speaking before the other person finished today?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "全くない／まれに／ときどき／よく／ほぼ常に",
+   "en": "Never／Rarely／Sometimes／Often／Almost always"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "全くない",
+    "en": "Never"
+   },
+   {
+    "code": "2",
+    "ja": "まれに",
+    "en": "Rarely"
+   },
+   {
+    "code": "3",
+    "ja": "ときどき",
+    "en": "Sometimes"
+   },
+   {
+    "code": "4",
+    "ja": "よく",
+    "en": "Often"
+   },
+   {
+    "code": "5",
+    "ja": "ほぼ常に",
+    "en": "Almost always"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP05",
+  "question": {
+   "ja": "今日、声が普段より大きいと感じましたか？",
+   "en": "Did you feel your voice was louder than usual today?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP06",
+  "question": {
+   "ja": "今日、自分から誰かに話しかけましたか？",
+   "en": "Did you start a conversation with someone today?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP07",
+  "question": {
+   "ja": "今日、連絡を返すことをどのくらい負担に感じましたか？",
+   "en": "How burdensome did it feel to reply to people today?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP08",
+  "question": {
+   "ja": "今日、話したいのに言葉が出ない場面がありましたか？",
+   "en": "Was there a time today when you wanted to speak but couldn't find the words?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP09",
+  "question": {
+   "ja": "今日、周りから話し方の変化を指摘されましたか？",
+   "en": "Did anyone comment on a change in the way you spoke today?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SP10",
+  "question": {
+   "ja": "今回の会話で、自分の話し方にどんな変化を感じましたか？",
+   "en": "What changes did you notice in your speech during this conversation?"
+  },
+  "category": {
+   "ja": "会話・コミュニケーション",
+   "en": "Speech and communication"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO01",
+  "question": {
+   "ja": "今日、人と会う約束を変更しましたか？",
+   "en": "Did you change plans to meet someone today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO02",
+  "question": {
+   "ja": "今日、誰かと直接会って過ごした時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend with others in person today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO03",
+  "question": {
+   "ja": "今日、孤独をどのくらい感じましたか？",
+   "en": "How lonely did you feel today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO04",
+  "question": {
+   "ja": "今日、人とのつながりをどのくらい感じましたか？",
+   "en": "How connected did you feel to other people today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO05",
+  "question": {
+   "ja": "今日、誰かと言い合いになりましたか？",
+   "en": "Did you have an argument with anyone today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO06",
+  "question": {
+   "ja": "今日、会いたい人に会えましたか？",
+   "en": "Did you get to see someone you wanted to see today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO07",
+  "question": {
+   "ja": "今日、自分から助けを求めましたか？",
+   "en": "Did you ask someone for help today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO08",
+  "question": {
+   "ja": "今日、必要な助けを受けられましたか？",
+   "en": "Did you get the help you needed today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO09",
+  "question": {
+   "ja": "今日、ひとりで過ごす時間を確保できましたか？",
+   "en": "Were you able to make time for yourself alone today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO10",
+  "question": {
+   "ja": "今日、負担に感じる誘いを断れましたか？",
+   "en": "Were you able to say no to an invitation that felt like too much today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO11",
+  "question": {
+   "ja": "今日、身近な人から自分の様子の変化を伝えられましたか？",
+   "en": "Did someone close to you mention a change they noticed in you today?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "SO12",
+  "question": {
+   "ja": "この7日間、人と過ごす時間とひとりで過ごす時間のバランスにどのくらい満足しましたか？",
+   "en": "Over the past 7 days, how satisfied were you with the balance between time with others and time alone?"
+  },
+  "category": {
+   "ja": "人間関係と支え",
+   "en": "Relationships and support"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK01",
+  "question": {
+   "ja": "今日、仕事や学業に取りかかるのはどのくらい容易でしたか？",
+   "en": "How easy was it to get started on work or study today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "とても難しい／難しい／どちらともいえない／容易／とても容易",
+   "en": "Very difficult／Difficult／Neither easy nor difficult／Easy／Very easy"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても難しい",
+    "en": "Very difficult"
+   },
+   {
+    "code": "2",
+    "ja": "難しい",
+    "en": "Difficult"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither easy nor difficult"
+   },
+   {
+    "code": "4",
+    "ja": "容易",
+    "en": "Easy"
+   },
+   {
+    "code": "5",
+    "ja": "とても容易",
+    "en": "Very easy"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK02",
+  "question": {
+   "ja": "今日、仕事や学業に合計何時間取り組みましたか？",
+   "en": "How many hours in total did you spend working or studying today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜24時間・小数可",
+   "en": "0–24 hours, decimals allowed"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK03",
+  "question": {
+   "ja": "今日、予定を超えて働いた時間は何分ですか？",
+   "en": "How many minutes did you work beyond your scheduled hours today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK04",
+  "question": {
+   "ja": "今日、予定していた仕事や授業を一日中休みましたか？",
+   "en": "Did you miss a full day of scheduled work or classes today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK05",
+  "question": {
+   "ja": "今日、仕事や授業の途中で帰りましたか？",
+   "en": "Did you leave work or class early today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK06",
+  "question": {
+   "ja": "今日、予定した時間に仕事や授業を始められましたか？",
+   "en": "Were you able to start work or class at the planned time today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK07",
+  "question": {
+   "ja": "今日、仕事や学業の負担をどのくらい感じましたか？",
+   "en": "How much strain did you feel from work or study today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK08",
+  "question": {
+   "ja": "今日、ミスに気づいて作業をやり直しましたか？",
+   "en": "Did you redo any work today after noticing a mistake?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK09",
+  "question": {
+   "ja": "今日、締め切りを変更しましたか？",
+   "en": "Did you change a deadline today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK10",
+  "question": {
+   "ja": "今日、新たな役割を引き受けましたか？",
+   "en": "Did you take on a new role today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK11",
+  "question": {
+   "ja": "今日、必要な配慮を職場や学校に相談できましたか？",
+   "en": "Were you able to discuss the accommodations you needed at work or school today?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "WK12",
+  "question": {
+   "ja": "この7日間、仕事や学業と休息のバランスにどのくらい満足しましたか？",
+   "en": "Over the past 7 days, how satisfied were you with the balance between work or study and rest?"
+  },
+  "category": {
+   "ja": "仕事・学業",
+   "en": "Work and study"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL01",
+  "question": {
+   "ja": "今日、自分で食事を準備しましたか？",
+   "en": "Did you prepare a meal for yourself today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL02",
+  "question": {
+   "ja": "今日、入浴またはシャワーをしましたか？",
+   "en": "Did you take a bath or shower today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL03",
+  "question": {
+   "ja": "今日、身の回りの片付けをしましたか？",
+   "en": "Did you tidy up your surroundings today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL04",
+  "question": {
+   "ja": "今日、着替えましたか？",
+   "en": "Did you change clothes today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL05",
+  "question": {
+   "ja": "今日、歯を磨きましたか？",
+   "en": "Did you brush your teeth today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL06",
+  "question": {
+   "ja": "今日、洗濯をしましたか？",
+   "en": "Did you do laundry today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL07",
+  "question": {
+   "ja": "今日、必要な日用品を用意できましたか？",
+   "en": "Were you able to get the everyday supplies you needed today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL08",
+  "question": {
+   "ja": "今日、必要な支払いを済ませられましたか？",
+   "en": "Were you able to make the payments you needed to make today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL09",
+  "question": {
+   "ja": "今日、必要な家事を進めるのはどのくらい容易でしたか？",
+   "en": "How easy was it to do the household tasks you needed to do today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "とても難しい／難しい／どちらともいえない／容易／とても容易",
+   "en": "Very difficult／Difficult／Neither easy nor difficult／Easy／Very easy"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても難しい",
+    "en": "Very difficult"
+   },
+   {
+    "code": "2",
+    "ja": "難しい",
+    "en": "Difficult"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither easy nor difficult"
+   },
+   {
+    "code": "4",
+    "ja": "容易",
+    "en": "Easy"
+   },
+   {
+    "code": "5",
+    "ja": "とても容易",
+    "en": "Very easy"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL10",
+  "question": {
+   "ja": "今日、子育てや介護など、人の世話をすることを全体としてどのくらい負担に感じましたか？",
+   "en": "How demanding did you find your caregiving responsibilities today, including caring for children?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL11",
+  "question": {
+   "ja": "今日、家のことを誰かに頼みましたか？",
+   "en": "Did you ask someone to help with things at home today?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DL12",
+  "question": {
+   "ja": "この7日間、暮らしについて自分で決められる範囲にどのくらい満足しましたか？",
+   "en": "Over the past 7 days, how satisfied were you with how much say you had in your daily life?"
+  },
+  "category": {
+   "ja": "身の回りのこと・家事",
+   "en": "Personal care and household tasks"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM01",
+  "question": {
+   "ja": "今、思い立ったことをすぐ実行したい気持ちはどのくらい強いですか？",
+   "en": "Right now, how strong is the urge to act on an idea as soon as it comes to you?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM02",
+  "question": {
+   "ja": "今日、大きな決断をその場でしましたか？",
+   "en": "Did you make a major decision on the spot today?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM03",
+  "question": {
+   "ja": "今日、普段ならためらうことを勢いでしましたか？",
+   "en": "Did you do something on impulse today that you would usually hesitate to do?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM04",
+  "question": {
+   "ja": "今日、先のことを考えずに約束をしたと感じましたか？",
+   "en": "Did you feel you made a commitment today without thinking it through?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM05",
+  "question": {
+   "ja": "今日、行動する前にいったん立ち止まれましたか？",
+   "en": "Were you able to pause before acting today?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM06",
+  "question": {
+   "ja": "今日、大事な決断の前に誰かに相談しましたか？",
+   "en": "Did you talk with anyone before making an important decision today?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM07",
+  "question": {
+   "ja": "今日、運転中にいつもより急いでいると感じましたか？",
+   "en": "Did you feel more rushed than usual while driving today?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM08",
+  "question": {
+   "ja": "今日、賭け事をしましたか？",
+   "en": "Did you gamble today?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM09",
+  "question": {
+   "ja": "今日、性的な関心は普段と比べてどうでしたか？",
+   "en": "How strong was your interest in sex today compared with usual?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり弱い／やや弱い／普段どおり／やや強い／かなり強い",
+   "en": "Much weaker／A little weaker／About the same／A little stronger／Much stronger"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり弱い",
+    "en": "Much weaker"
+   },
+   {
+    "code": "2",
+    "ja": "やや弱い",
+    "en": "A little weaker"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや強い",
+    "en": "A little stronger"
+   },
+   {
+    "code": "5",
+    "ja": "かなり強い",
+    "en": "Much stronger"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "IM11",
+  "question": {
+   "ja": "もう一度考えてから決めたいことは何ですか？",
+   "en": "What would you like to think over before making a decision?"
+  },
+  "category": {
+   "ja": "衝動と意思決定",
+   "en": "Impulses and decisions"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI01",
+  "question": {
+   "ja": "今日、予定になかった買い物をしましたか？",
+   "en": "Did you buy anything you hadn't planned to buy today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI02",
+  "question": {
+   "ja": "今日の予定外の買い物の合計額はいくらですか？",
+   "en": "How much did you spend in total on unplanned purchases today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・円",
+   "en": "0 or more (JPY)"
+  },
+  "options": [],
+  "condition": {
+   "parent": "FI01",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI03",
+  "question": {
+   "ja": "今日、予定外に買ったものは何点ですか？",
+   "en": "How many individual items did you buy today that you hadn't planned to buy?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "1以上・点",
+   "en": "1 or more items"
+  },
+  "options": [],
+  "condition": {
+   "parent": "FI01",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI04",
+  "question": {
+   "ja": "今日、買い物をしたい気持ちは最も強いときでどのくらいでしたか？",
+   "en": "At its strongest, how intense was your urge to buy something today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI05",
+  "question": {
+   "ja": "今日、買おうと思ったものの購入をいったん見送りましたか？",
+   "en": "Did you put off buying something you were considering today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI06",
+  "question": {
+   "ja": "今日、予算を超える支出がありましたか？",
+   "en": "Did you spend more than you had budgeted for today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI07",
+  "question": {
+   "ja": "今日、新たに定期的な支払いが発生する契約をしましたか？",
+   "en": "Did you sign up for any new recurring payments today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI08",
+  "question": {
+   "ja": "今日、必要な支出をためらいましたか？",
+   "en": "Did you hesitate to spend money on something you needed today?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI09",
+  "question": {
+   "ja": "この7日間、お金の心配はどのくらい大きかったですか？",
+   "en": "How worried were you about money over the past 7 days?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FI10",
+  "question": {
+   "ja": "この7日間、お金の使い方にどのくらい満足しましたか？",
+   "en": "How satisfied were you with how you spent your money over the past 7 days?"
+  },
+  "category": {
+   "ja": "買い物・お金",
+   "en": "Shopping and money"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG01",
+  "question": {
+   "ja": "今日、スマートフォンの画面を見ていた時間は合計何分ですか？",
+   "en": "How many minutes of smartphone screen time did you have today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG02",
+  "question": {
+   "ja": "今日、SNSを利用した時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend on social media today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG03",
+  "question": {
+   "ja": "今日、個人的なメッセージを送った件数は普段と比べてどうでしたか？",
+   "en": "Compared with usual, how many personal messages did you send today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり少ない／やや少ない／普段どおり／やや多い／かなり多い",
+   "en": "Much less／A little less／About the same／A little more／Much more"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり少ない",
+    "en": "Much less"
+   },
+   {
+    "code": "2",
+    "ja": "やや少ない",
+    "en": "A little less"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや多い",
+    "en": "A little more"
+   },
+   {
+    "code": "5",
+    "ja": "かなり多い",
+    "en": "Much more"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG04",
+  "question": {
+   "ja": "今日、SNSに何件投稿しましたか？",
+   "en": "How many times did you post on social media today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・件",
+   "en": "0 or more (items)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG05",
+  "question": {
+   "ja": "今日、通話した時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend on calls today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG06",
+  "question": {
+   "ja": "今日、投稿や送信をした後に気になったことがありましたか？",
+   "en": "Did anything worry you after you posted or sent a message today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG07",
+  "question": {
+   "ja": "今日、通知が気になって作業を中断しましたか？",
+   "en": "Did a notification interrupt a task you were doing today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG08",
+  "question": {
+   "ja": "今日、予定した時間にネットの利用を終えられましたか？",
+   "en": "Were you able to go offline at the time you planned today?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG09",
+  "question": {
+   "ja": "昨夜、寝床に入った後にスマートフォンを使いましたか？",
+   "en": "Did you use your smartphone after going to bed last night?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "DG10",
+  "question": {
+   "ja": "昨夜、通知で目が覚めましたか？",
+   "en": "Did a notification wake you up last night?"
+  },
+  "category": {
+   "ja": "スマートフォンとネット",
+   "en": "Phone and internet use"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD01",
+  "question": {
+   "ja": "今、食欲は普段と比べてどうですか？",
+   "en": "How strong is your appetite right now compared with usual?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "かなり弱い／やや弱い／普段どおり／やや強い／かなり強い",
+   "en": "Much weaker／A little weaker／About the same／A little stronger／Much stronger"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり弱い",
+    "en": "Much weaker"
+   },
+   {
+    "code": "2",
+    "ja": "やや弱い",
+    "en": "A little weaker"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや強い",
+    "en": "A little stronger"
+   },
+   {
+    "code": "5",
+    "ja": "かなり強い",
+    "en": "Much stronger"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD02",
+  "question": {
+   "ja": "今日、食事を何回取りましたか？",
+   "en": "How many meals did you have today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・回",
+   "en": "0 or more (times)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD03",
+  "question": {
+   "ja": "今日、食べようと思っていた食事を抜きましたか？",
+   "en": "Did you skip a meal you had planned to eat today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD04",
+  "question": {
+   "ja": "今日、食べた量は普段と比べてどうでしたか？",
+   "en": "How much did you eat today compared with usual?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり少ない／やや少ない／普段どおり／やや多い／かなり多い",
+   "en": "Much less／A little less／About the same／A little more／Much more"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり少ない",
+    "en": "Much less"
+   },
+   {
+    "code": "2",
+    "ja": "やや少ない",
+    "en": "A little less"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや多い",
+    "en": "A little more"
+   },
+   {
+    "code": "5",
+    "ja": "かなり多い",
+    "en": "Much more"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD05",
+  "question": {
+   "ja": "今日、空腹を感じていないときに食べたことがありましたか？",
+   "en": "Did you eat when you weren't hungry at any point today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD06",
+  "question": {
+   "ja": "今日、カフェインを含む飲み物を何杯飲みましたか？",
+   "en": "How many cups of caffeinated drinks did you have today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "整数",
+   "en": "Whole number"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0以上・杯",
+   "en": "0 or more (cups)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD07",
+  "question": {
+   "ja": "今日、最後にカフェインを含む飲み物を飲んだのは何時ですか？",
+   "en": "What time did you last have a caffeinated drink today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": {
+   "parent": "FD06",
+   "operator": "gte",
+   "value": 1
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD08",
+  "question": {
+   "ja": "今日、お酒を飲みましたか？",
+   "en": "Did you drink alcohol today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD09",
+  "question": {
+   "ja": "今日飲んだお酒の種類と、それぞれの量を教えてください。",
+   "en": "What kinds of alcohol did you drink today, and how much of each?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": {
+   "parent": "FD08",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD10",
+  "question": {
+   "ja": "今日、たばこを吸った量は普段と比べてどうでしたか？",
+   "en": "How much did you smoke today compared with usual?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "かなり少ない／やや少ない／普段どおり／やや多い／かなり多い",
+   "en": "Much less／A little less／About the same／A little more／Much more"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "かなり少ない",
+    "en": "Much less"
+   },
+   {
+    "code": "2",
+    "ja": "やや少ない",
+    "en": "A little less"
+   },
+   {
+    "code": "3",
+    "ja": "普段どおり",
+    "en": "About the same"
+   },
+   {
+    "code": "4",
+    "ja": "やや多い",
+    "en": "A little more"
+   },
+   {
+    "code": "5",
+    "ja": "かなり多い",
+    "en": "Much more"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD11",
+  "question": {
+   "ja": "今日、のどが渇いたときに水分を取れましたか？",
+   "en": "Were you able to have something to drink when you felt thirsty today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "FD12",
+  "question": {
+   "ja": "今日の食事にどのくらい満足していますか？",
+   "en": "How satisfied were you with your meals today?"
+  },
+  "category": {
+   "ja": "食事・飲み物・嗜好品",
+   "en": "Eating, drinking and tobacco"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH01",
+  "question": {
+   "ja": "今、体の重さをどのくらい感じますか？",
+   "en": "How heavy does your body feel right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH02",
+  "question": {
+   "ja": "今、体の痛みはどのくらい強いですか？",
+   "en": "How much physical pain do you feel right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH03",
+  "question": {
+   "ja": "今、頭痛はどのくらい強いですか？",
+   "en": "How much does your head hurt right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH04",
+  "question": {
+   "ja": "今、おなかの不快感はどのくらいありますか？",
+   "en": "How much abdominal discomfort do you feel right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH05",
+  "question": {
+   "ja": "今、吐き気はどのくらいありますか？",
+   "en": "How nauseated do you feel right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH06",
+  "question": {
+   "ja": "今、口の渇きはどのくらいありますか？",
+   "en": "How dry does your mouth feel right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH07",
+  "question": {
+   "ja": "今、めまいはどのくらいありますか？",
+   "en": "How dizzy do you feel right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH08",
+  "question": {
+   "ja": "今、手の震えはどのくらいありますか？",
+   "en": "How much are your hands shaking right now?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH09",
+  "question": {
+   "ja": "今日、体調のために予定を変えましたか？",
+   "en": "Did you change any plans today because of how you felt physically?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH10",
+  "question": {
+   "ja": "今日、月経による出血はありましたか？",
+   "en": "Did you have any menstrual bleeding today?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH11",
+  "question": {
+   "ja": "今日、月経に伴う不調をどのくらい感じましたか？",
+   "en": "How much discomfort related to your period did you feel today?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH12",
+  "question": {
+   "ja": "今回測った体重は何kgですか？",
+   "en": "What was your weight in kilograms at this weigh-in?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "数値",
+   "en": "Number"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "kg・正の小数可",
+   "en": "Weight in kg, greater than 0, decimals allowed"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH13",
+  "question": {
+   "ja": "今日、記録しておきたい体調の変化は何ですか？",
+   "en": "What change in your physical health would you like to note today?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST01",
+  "question": {
+   "ja": "今日のストレスは、最も強いときでどのくらいでしたか？",
+   "en": "How intense was your stress at its peak today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "ST02",
+  "question": {
+   "ja": "今日、負担を感じたのはどの場面ですか？",
+   "en": "Which situations felt stressful today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "複数選択",
+   "en": "Choose all that apply"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "仕事・学業／家庭／人間関係／お金／健康／移動／その他／該当なし",
+   "en": "Work or study／Home life／Relationships／Money／Health／Travel or commuting／Other／None of these"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "仕事・学業",
+    "en": "Work or study"
+   },
+   {
+    "code": "2",
+    "ja": "家庭",
+    "en": "Home life"
+   },
+   {
+    "code": "3",
+    "ja": "人間関係",
+    "en": "Relationships"
+   },
+   {
+    "code": "4",
+    "ja": "お金",
+    "en": "Money"
+   },
+   {
+    "code": "5",
+    "ja": "健康",
+    "en": "Health"
+   },
+   {
+    "code": "6",
+    "ja": "移動",
+    "en": "Travel or commuting"
+   },
+   {
+    "code": "7",
+    "ja": "その他",
+    "en": "Other"
+   },
+   {
+    "code": "none",
+    "ja": "該当なし",
+    "en": "None of these"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST03",
+  "question": {
+   "ja": "今日、予想外の出来事がありましたか？",
+   "en": "Did anything unexpected happen today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST04",
+  "question": {
+   "ja": "今日、楽しみにしていた出来事がありましたか？",
+   "en": "Did something you had been looking forward to happen today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST05",
+  "question": {
+   "ja": "今日、いつも以上に忙しい時間帯がありましたか？",
+   "en": "Was there a time today when you were busier than usual?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST06",
+  "question": {
+   "ja": "今日、周囲の音がどのくらい気になりましたか？",
+   "en": "How much did the sounds around you bother you today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST07",
+  "question": {
+   "ja": "今日、人混みをどのくらい負担に感じましたか？",
+   "en": "How stressful did you find being in a crowd today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST08",
+  "question": {
+   "ja": "今日、気になる出来事が頭から離れない時間がありましたか？",
+   "en": "Was there a time today when you couldn't stop thinking about something that had happened?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST09",
+  "question": {
+   "ja": "今日、自分のペースを保てましたか？",
+   "en": "Were you able to go at your own pace today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST10",
+  "question": {
+   "ja": "この7日間、生活環境に大きな変化がありましたか？",
+   "en": "Has there been a major change in your living situation over the past 7 days?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "ST11",
+  "question": {
+   "ja": "今日、特に印象に残った出来事は何ですか？",
+   "en": "What stood out to you most today?"
+  },
+  "category": {
+   "ja": "ストレスと出来事",
+   "en": "Stress and life events"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP01",
+  "question": {
+   "ja": "今日、自分の調子を整えるために何かしましたか？",
+   "en": "Did you do anything to help yourself feel more balanced today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": true
+ },
+ {
+  "id": "CP02",
+  "question": {
+   "ja": "今日、どんなことを試しましたか？",
+   "en": "What did you try today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "複数選択",
+   "en": "Choose all that apply"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "休息／人に話す／体を動かす／予定を減らす／環境を変える／趣味／その他／該当なし",
+   "en": "Resting／Talking to someone／Physical activity／Cutting back on plans／Changing surroundings／Hobbies／Other／None of these"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "休息",
+    "en": "Resting"
+   },
+   {
+    "code": "2",
+    "ja": "人に話す",
+    "en": "Talking to someone"
+   },
+   {
+    "code": "3",
+    "ja": "体を動かす",
+    "en": "Physical activity"
+   },
+   {
+    "code": "4",
+    "ja": "予定を減らす",
+    "en": "Cutting back on plans"
+   },
+   {
+    "code": "5",
+    "ja": "環境を変える",
+    "en": "Changing surroundings"
+   },
+   {
+    "code": "6",
+    "ja": "趣味",
+    "en": "Hobbies"
+   },
+   {
+    "code": "7",
+    "ja": "その他",
+    "en": "Other"
+   },
+   {
+    "code": "none",
+    "ja": "該当なし",
+    "en": "None of these"
+   }
+  ],
+  "condition": {
+   "parent": "CP01",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP03",
+  "question": {
+   "ja": "今日試したことは、全体としてどのくらい役に立ちましたか？",
+   "en": "Overall, how helpful did you find what you tried today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "全く役立たなかった／少し役立った／ある程度役立った／かなり役立った／とても役立った",
+   "en": "Not at all helpful／Slightly helpful／Moderately helpful／Very helpful／Extremely helpful"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "全く役立たなかった",
+    "en": "Not at all helpful"
+   },
+   {
+    "code": "2",
+    "ja": "少し役立った",
+    "en": "Slightly helpful"
+   },
+   {
+    "code": "3",
+    "ja": "ある程度役立った",
+    "en": "Moderately helpful"
+   },
+   {
+    "code": "4",
+    "ja": "かなり役立った",
+    "en": "Very helpful"
+   },
+   {
+    "code": "5",
+    "ja": "とても役立った",
+    "en": "Extremely helpful"
+   }
+  ],
+  "condition": {
+   "parent": "CP01",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP04",
+  "question": {
+   "ja": "今日、意識して静かな場所など刺激の少ない環境で過ごしましたか？",
+   "en": "Did you deliberately spend time somewhere less stimulating, such as a quiet place, today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP05",
+  "question": {
+   "ja": "今日、余裕を持つために予定を減らしましたか？",
+   "en": "Did you cut back on plans today to give yourself more breathing room?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP06",
+  "question": {
+   "ja": "今日、取り組むことを小さな手順に分けましたか？",
+   "en": "Did you break a task down into smaller steps today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP07",
+  "question": {
+   "ja": "今日、気分を切り替えるために場所を変えましたか？",
+   "en": "Did you change your surroundings to shift your mood today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP08",
+  "question": {
+   "ja": "今日、自分で決めていた対処法を使えましたか？",
+   "en": "Were you able to use a coping strategy you had planned for today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP09",
+  "question": {
+   "ja": "今日、明日の負担を軽くする準備をしましたか？",
+   "en": "Did you prepare anything today to make tomorrow easier?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP10",
+  "question": {
+   "ja": "今日、自分のために使えた時間は合計何分ですか？",
+   "en": "How many minutes in total did you have for yourself today?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP11",
+  "question": {
+   "ja": "今日、少しでも楽になったきっかけがあれば教えてください。",
+   "en": "What helped you feel even a little better today, if anything?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP12",
+  "question": {
+   "ja": "今日試して、自分には合わなかったことがあれば教えてください。",
+   "en": "What did you try today that didn't work for you, if anything?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "CP13",
+  "question": {
+   "ja": "この7日間で、これからも続けたいと思った工夫は何ですか？",
+   "en": "Which strategies from the past 7 days would you like to keep using?"
+  },
+  "category": {
+   "ja": "対処・セルフケア",
+   "en": "Coping and self-care"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL01",
+  "question": {
+   "ja": "今日、楽しめたことはありましたか？",
+   "en": "Was there anything you enjoyed today?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL02",
+  "question": {
+   "ja": "今日、趣味に使った時間は合計何分ですか？",
+   "en": "How many minutes in total did you spend on hobbies today?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "0〜1440分・整数",
+   "en": "0–1,440 minutes, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL03",
+  "question": {
+   "ja": "今日、どのくらい達成感がありましたか？",
+   "en": "How strong was your sense of accomplishment today?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL04",
+  "question": {
+   "ja": "今日、自分の大切にしたいことに時間を使えましたか？",
+   "en": "Did you spend time on something that matters to you today?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL05",
+  "question": {
+   "ja": "今日、自分らしくいられたと感じる時間はありましたか？",
+   "en": "Were there times today when you felt like yourself?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL06",
+  "question": {
+   "ja": "今日、自分ができたことを認められましたか？",
+   "en": "Were you able to give yourself credit for what you did today?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL07",
+  "question": {
+   "ja": "今日、明日を楽しみに思う気持ちはどのくらいありましたか？",
+   "en": "Today, how much did you look forward to tomorrow?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL08",
+  "question": {
+   "ja": "今日、心に残ったよいことがあれば、ひとつ教えてください。",
+   "en": "What is one good thing that stood out today, if anything?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL09",
+  "question": {
+   "ja": "この7日間、余暇の過ごし方にどのくらい満足しましたか？",
+   "en": "How satisfied were you with how you spent your free time over the past 7 days?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL10",
+  "question": {
+   "ja": "この7日間、暮らし全体にどのくらい満足しましたか？",
+   "en": "How satisfied were you with your life overall over the past 7 days?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "とても不満／不満／どちらともいえない／満足／とても満足",
+   "en": "Very dissatisfied／Dissatisfied／Neither satisfied nor dissatisfied／Satisfied／Very satisfied"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても不満",
+    "en": "Very dissatisfied"
+   },
+   {
+    "code": "2",
+    "ja": "不満",
+    "en": "Dissatisfied"
+   },
+   {
+    "code": "3",
+    "ja": "どちらともいえない",
+    "en": "Neither satisfied nor dissatisfied"
+   },
+   {
+    "code": "4",
+    "ja": "満足",
+    "en": "Satisfied"
+   },
+   {
+    "code": "5",
+    "ja": "とても満足",
+    "en": "Very satisfied"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL11",
+  "question": {
+   "ja": "この7日間、自分が大切にしている価値観に沿って過ごせましたか？",
+   "en": "Were you able to live in line with your values over the past 7 days?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "QL12",
+  "question": {
+   "ja": "この7日間、自分らしさを感じられたのはどんなときでしたか？",
+   "en": "When did you feel like yourself over the past 7 days?"
+  },
+  "category": {
+   "ja": "楽しみ・価値観・生活の満足",
+   "en": "Enjoyment, values and quality of life"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD01",
+  "question": {
+   "ja": "今日の定期薬をすべて合わせると、服用状況はどれに当てはまりますか？",
+   "en": "Which option best describes how you took your scheduled medication today?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "単一選択",
+   "en": "Choose one"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "服用予定なし／すべて予定どおり／予定分を一つも服用しなかった／1回以上服用し、予定と違う点があった",
+   "en": "No doses scheduled／All doses taken as planned／None of the scheduled doses taken／Took at least one dose, with some difference from the plan"
+  },
+  "options": [
+   {
+    "code": "not_scheduled",
+    "ja": "服用予定なし",
+    "en": "No doses scheduled"
+   },
+   {
+    "code": "as_planned",
+    "ja": "すべて予定どおり",
+    "en": "All doses taken as planned"
+   },
+   {
+    "code": "none_taken",
+    "ja": "予定分を一つも服用しなかった",
+    "en": "None of the scheduled doses taken"
+   },
+   {
+    "code": "other_pattern",
+    "ja": "1回以上服用し、予定と違う点があった",
+    "en": "Took at least one dose, with some difference from the plan"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD02",
+  "question": {
+   "ja": "今日の定期薬を飲み忘れたことに気づきましたか？",
+   "en": "Did you realize you had missed a scheduled dose today?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD03",
+  "question": {
+   "ja": "今日、頓服薬を使いましたか？",
+   "en": "Did you take any as-needed medication today?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD04",
+  "question": {
+   "ja": "今回、頓服薬を使ったのは何時ですか？",
+   "en": "What time did you take this dose of as-needed medication?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "時刻",
+   "en": "Date and time"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "日付と時刻 HH:mm",
+   "en": "Date and local time (HH:mm)"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD05",
+  "question": {
+   "ja": "今日、薬を飲んだか思い出せないことがありましたか？",
+   "en": "Was there a time today when you couldn't remember whether you had taken your medication?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD06",
+  "question": {
+   "ja": "今日の服薬について記録しておきたいことは何ですか？",
+   "en": "What would you like to note about your medication today?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD07",
+  "question": {
+   "ja": "この7日間、薬の管理をどのくらい負担に感じましたか？",
+   "en": "How burdensome was it to manage your medication over the past 7 days?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD08",
+  "question": {
+   "ja": "この7日間、処方内容に変更がありましたか？",
+   "en": "Did your prescription change at any point over the past 7 days?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD09",
+  "question": {
+   "ja": "次の受診までの薬の残りについて心配がありますか？",
+   "en": "Are you concerned about having enough medication until your next appointment?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD10",
+  "question": {
+   "ja": "今日、通院しましたか？",
+   "en": "Did you see a healthcare provider today?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD11",
+  "question": {
+   "ja": "次の診察で相談したいことは何ですか？",
+   "en": "What would you like to discuss at your next appointment?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD12",
+  "question": {
+   "ja": "今回の診察で決まったことのうち、覚えておきたいことは何ですか？",
+   "en": "What would you like to remember about what was agreed at this appointment?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "MD13",
+  "question": {
+   "ja": "医療者に伝えたい日常生活の困りごとは何ですか？",
+   "en": "What difficulties in daily life would you like to discuss with your care team?"
+  },
+  "category": {
+   "ja": "服薬・通院・相談",
+   "en": "Medication and appointments"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS01",
+  "question": {
+   "ja": "今日、自分で目安にしている変化に気づきましたか？",
+   "en": "Today, did you notice any of the changes you personally watch for?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS02",
+  "question": {
+   "ja": "今日はどんな変化に気づきましたか？",
+   "en": "What changes did you notice today?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": {
+   "parent": "PS01",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS03",
+  "question": {
+   "ja": "今日、そうした変化に最初に気づいたのはいつですか？",
+   "en": "When did you first notice any of these changes today?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "単一選択",
+   "en": "Choose one"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "朝／昼／夕方／夜",
+   "en": "Morning／Midday or afternoon／Evening／Night"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "朝",
+    "en": "Morning"
+   },
+   {
+    "code": "2",
+    "ja": "昼",
+    "en": "Midday or afternoon"
+   },
+   {
+    "code": "3",
+    "ja": "夕方",
+    "en": "Evening"
+   },
+   {
+    "code": "4",
+    "ja": "夜",
+    "en": "Night"
+   }
+  ],
+  "condition": {
+   "parent": "PS01",
+   "operator": "eq",
+   "value": "yes"
+  },
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS04",
+  "question": {
+   "ja": "今日、調子が戻ってきたと感じる場面はありましたか？",
+   "en": "Was there a time today when you felt you were getting back to your usual self?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS05",
+  "question": {
+   "ja": "今日、自分の感覚と周囲からの指摘が違うと感じましたか？",
+   "en": "Did your own sense of how you were doing today differ from what others told you?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS06",
+  "question": {
+   "ja": "今回、周りの人からあなたの様子についてどんなことを伝えられましたか？",
+   "en": "What did others tell you they noticed about you this time?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS07",
+  "question": {
+   "ja": "前に同じような変化があったとき、何が助けになりましたか？",
+   "en": "What helped you the last time you noticed a similar change?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS08",
+  "question": {
+   "ja": "しばらく気に留めておきたい自分の変化は何ですか？",
+   "en": "What change in yourself would you like to keep an eye on for a while?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "随時",
+   "en": "As needed"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PS09",
+  "question": {
+   "ja": "この7日間に、自分で気づいたいつもと違う習慣は何ですか？",
+   "en": "What changes in your usual habits did you notice over the past 7 days?"
+  },
+  "category": {
+   "ja": "自分や周囲が気づいた変化",
+   "en": "Changes noticed by you or others"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV01",
+  "question": {
+   "ja": "この7日間、気分の落ち込みを感じたのは何日だと思いますか？",
+   "en": "On how many of the past 7 days do you think you felt low?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "日数",
+   "en": "Days"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "0〜7日・整数",
+   "en": "0–7 days, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV02",
+  "question": {
+   "ja": "この7日間、気分の高ぶりを感じたのは何日だと思いますか？",
+   "en": "On how many of the past 7 days do you think your mood felt elevated?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "日数",
+   "en": "Days"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "0〜7日・整数",
+   "en": "0–7 days, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV03",
+  "question": {
+   "ja": "この7日間、外出したのは何日だと思いますか？",
+   "en": "On how many of the past 7 days do you think you went out?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "日数",
+   "en": "Days"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "0〜7日・整数",
+   "en": "0–7 days, whole numbers"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV04",
+  "question": {
+   "ja": "この7日間、夜の睡眠は平均で何時間だったと思いますか？",
+   "en": "Over the past 7 days, how many hours do you think you slept per night on average?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "時間",
+   "en": "Duration"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "0〜24時間・小数可",
+   "en": "0–24 hours, decimals allowed"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV05",
+  "question": {
+   "ja": "この7日間、記録することをどのくらい負担に感じましたか？",
+   "en": "How burdensome was it to track your experiences over the past 7 days?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "なし／少し／中程度／かなり／非常に",
+   "en": "Not at all／Slightly／Moderately／Very／Extremely"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "なし",
+    "en": "Not at all"
+   },
+   {
+    "code": "2",
+    "ja": "少し",
+    "en": "Slightly"
+   },
+   {
+    "code": "3",
+    "ja": "中程度",
+    "en": "Moderately"
+   },
+   {
+    "code": "4",
+    "ja": "かなり",
+    "en": "Very"
+   },
+   {
+    "code": "5",
+    "ja": "非常に",
+    "en": "Extremely"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV06",
+  "question": {
+   "ja": "この7日間、記録した後に気持ちがつらくなったことがありましたか？",
+   "en": "Did you feel distressed after logging an entry at any point over the past 7 days?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV07",
+  "question": {
+   "ja": "この7日間、通知のタイミングが合わないことはありましたか？",
+   "en": "Were there times over the past 7 days when reminders came at an inconvenient time?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV08",
+  "question": {
+   "ja": "この7日間、答えにくい質問がありましたか？",
+   "en": "Were there any questions you found hard to answer over the past 7 days?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV09",
+  "question": {
+   "ja": "この7日間で、特に残してよかった質問はどれですか？",
+   "en": "Which questions were you particularly glad you tracked over the past 7 days?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV10",
+  "question": {
+   "ja": "この7日間を振り返って、回答の頻度を減らしたい質問があれば教えてください。",
+   "en": "Which questions, if any, would you like to answer less often?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV11",
+  "question": {
+   "ja": "この7日間を振り返って、記録に加えたい項目があれば教えてください。",
+   "en": "What would you like to add to your tracking, if anything?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "RV12",
+  "question": {
+   "ja": "この7日間の記録で、次の診察で見せたいものはどれですか？",
+   "en": "Which entries from the past 7 days would you like to show at your next appointment?"
+  },
+  "category": {
+   "ja": "週の振り返りと記録負担",
+   "en": "Weekly reflection and tracking burden"
+  },
+  "answer": {
+   "ja": "自由記述",
+   "en": "Free text"
+  },
+  "timing": {
+   "ja": "週1回",
+   "en": "Weekly"
+  },
+  "values": {
+   "ja": "任意・端末内",
+   "en": "Optional, stored on device"
+  },
+  "options": [],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ }
+]

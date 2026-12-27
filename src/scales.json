@@ -1,0 +1,237 @@
+{
+  "sources": {
+    "ja": "https://inform-iadr.com/wp-content/uploads/2024/03/DC-TMD-Japanese-Assessment-Instruments_2021_08_16.pdf",
+    "en": "https://inform-iadr.com/wp-content/uploads/2024/01/DC-TMD-English-Assessment-Instruments_2020_02_06_secured.pdf",
+    "manual": "https://inform-iadr.com/wp-content/uploads/2024/01/DC-TMD-Self-report-Instrument-Scoring-Manual_2021_03_30.pdf"
+  },
+  "rights": {
+    "ja": "著作権：ファイザー株式会社．複製，翻訳，公開，および配布に際して許可は不要．",
+    "en": "Copyright Pfizer Inc. No permission required to reproduce, translate, display, or distribute."
+  },
+  "original": "12May2013",
+  "translation": "2016-06-10",
+  "forms": {
+    "phq4": {
+      "name": "PHQ-4",
+      "days": 14,
+      "ja": {
+        "page": 56,
+        "prompt": "過去２週間に，次の問題でどのくらいの頻度で困りましたか？",
+        "items": [
+          "神経質になる，不安になる，イライラする",
+          "心配するのを止められない，または抑えることができない",
+          "ものごとに対してほとんど興味がわかない，あるいは楽しくない．",
+          "落ち込んだり，憂うつになったり，絶望感をもったりする．"
+        ],
+        "choices": [
+          "１日もなかった",
+          "数日あった",
+          "半分以上の日にあった",
+          "ほとんど毎日あった"
+        ],
+        "extra": "どれか１つでもチェックした場合，それらの問題によって仕事，家事，あるいは他人とのつきあいがどのくらい難しくなりましたか？",
+        "impact": [
+          "まったく難しくなかった",
+          "少し難しくなった",
+          "大変に難しくなった",
+          "きわめて難しくなった"
+        ]
+      },
+      "en": {
+        "page": 42,
+        "prompt": "Over the last 2 weeks, how often have you been bothered by the following problems?",
+        "items": [
+          "Feeling nervous, anxious or on edge",
+          "Not being able to stop or control worrying",
+          "Little interest or pleasure in doing things",
+          "Feeling down, depressed, or hopeless"
+        ],
+        "choices": [
+          "Not at all",
+          "Several days",
+          "More than half the days",
+          "Nearly every day"
+        ],
+        "extra": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+        "impact": [
+          "Not difficult at all",
+          "Somewhat difficult",
+          "Very difficult",
+          "Extremely difficult"
+        ]
+      }
+    },
+    "phq9": {
+      "name": "PHQ-9",
+      "days": 14,
+      "ja": {
+        "page": 58,
+        "prompt": "過去２週間に，次の問題でどのくらいの頻度で困りましたか？",
+        "items": [
+          "ものごとに対してほとんど興味がわかない，あるいは楽しくない．",
+          "落ち込んだり，憂うつになったり，絶望感をもったりする．",
+          "寝つきが悪い，眠りが続かない，あるいは寝過ぎる．",
+          "疲れていると感じるあるいは気力がほとんどない．",
+          "食欲がないあるいは食べ過ぎる．",
+          "自分のことを悪いと感じる，自分が敗北者であると感じる，あるいは自分自身に失望した，家族をがっかりさせたと感じる．",
+          "ものごと，たとえば，新聞を読んだり，テレビを観たりといったことに集中しにくい．",
+          "他人が気づくくらい動きや話し方が遅かった．または反対に，大変そわそわしたり，落ち着きがなかったりして普段よりも動き回っていた．",
+          "死んだ方がましとか，何らかの方法で自分を傷つけたいと考える．"
+        ],
+        "choices": [
+          "１日もなかった",
+          "数日あった",
+          "半分以上の日にあった",
+          "ほとんど毎日あった"
+        ],
+        "extra": "どれか１つでもチェックした場合，それらの問題によって仕事，家事，他人とのつきあいがどのくらい難しくなりましたか？",
+        "impact": [
+          "まったく難しくなかった",
+          "少し難しくなった",
+          "大変に難しくなった",
+          "きわめて難しくなった"
+        ]
+      },
+      "en": {
+        "page": 44,
+        "prompt": "Over the last 2 weeks, how often have you been bothered by the following problems?",
+        "items": [
+          "Little interest or pleasure in doing things",
+          "Feeling down, depressed, or hopeless",
+          "Trouble falling or staying asleep, or sleeping too much",
+          "Feeling tired or having little energy",
+          "Poor appetite or overeating",
+          "Feeling bad about yourself – or that you are a failure or have let yourself or your family down",
+          "Trouble concentrating on things, such as reading the newspaper or watching television",
+          "Moving or speaking so slowly that other people could have noticed? Or the opposite – being so fidgety or restless that you have been moving around a lot more than usual",
+          "Thinking that you would be better off dead or of hurting yourself in some way"
+        ],
+        "choices": [
+          "Not at all",
+          "Several days",
+          "More than half the days",
+          "Nearly every day"
+        ],
+        "extra": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+        "impact": [
+          "Not difficult at all",
+          "Somewhat difficult",
+          "Very Difficult",
+          "Extremely difficult"
+        ]
+      }
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "days": 14,
+      "ja": {
+        "page": 60,
+        "prompt": "過去２週間に，以下に示す問題にどの程度悩まされていますか？",
+        "items": [
+          "神経質になる，不安になる，イライラする",
+          "心配するのを止められない，または抑えることができない",
+          "いろいろなことが必要以上に心配になる",
+          "リラックスするのが難しい",
+          "落ち着かず，じっと座っているのが難しい",
+          "すぐに怒ったりイライラしたりする",
+          "まるで何か恐ろしいことが起こるかのように心配な気持ちになる"
+        ],
+        "choices": [
+          "一日もなかった",
+          "数日あった",
+          "半分以上の日にあった",
+          "ほとんど毎日あった"
+        ],
+        "extra": "どれか１つでもチェックした場合，それらの問題によって仕事，家事，あるいは他人とのつきあいがどのくらい難しくなりましたか？",
+        "impact": [
+          "まったく難しくなかった",
+          "少し難しくなった",
+          "大変に難しくなった",
+          "きわめて難しくなった"
+        ]
+      },
+      "en": {
+        "page": 46,
+        "prompt": "Over the last 2 weeks, how often have you been bothered by the following problems?",
+        "items": [
+          "Feeling nervous, anxious or on edge",
+          "Not being able to stop or control worrying",
+          "Worrying too much about different things",
+          "Trouble relaxing",
+          "Being so restless that it is hard to sit still",
+          "Becoming easily annoyed or irritable",
+          "Feeling afraid as if something awful might happen"
+        ],
+        "choices": [
+          "Not at all",
+          "Several days",
+          "More than half the days",
+          "Nearly every day"
+        ],
+        "extra": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+        "impact": [
+          "Not difficult at all",
+          "Somewhat difficult",
+          "Very difficult",
+          "Extremely difficult"
+        ]
+      }
+    },
+    "phq15": {
+      "name": "PHQ-15",
+      "days": 28,
+      "ja": {
+        "page": 62,
+        "prompt": "過去４週間に，以下に示す問題にどの程度悩まされていますか？",
+        "items": [
+          "腹痛",
+          "腰痛・背部痛",
+          "腕，足あるいは関節（膝関節，股関節など）の痛み",
+          "生理痛や月経に伴う他の問題［女性のみ］",
+          "頭痛",
+          "胸痛",
+          "めまい",
+          "一時的に気を失う",
+          "心臓がドキドキする，あるいは動悸",
+          "息切れ",
+          "性交中の痛みや問題",
+          "便秘，お腹がゆるい，あるいは下痢",
+          "吐き気，ガスがたまる，あるいは消化不良",
+          "疲労感や気力の低下",
+          "睡眠障害"
+        ],
+        "choices": [
+          "まったく悩まされなかった",
+          "少し悩まされた",
+          "大変に悩まされた"
+        ]
+      },
+      "en": {
+        "page": 48,
+        "prompt": "During the last 4 weeks, how much have you have been bothered by any of the following problems?",
+        "items": [
+          "Stomach pain",
+          "Back pain",
+          "Pain in your arms, legs, or joints (knees, hips, etc)",
+          "Menstrual cramps or other problems with your periods [women only]",
+          "Headaches",
+          "Chest pain",
+          "Dizziness",
+          "Fainting spells",
+          "Feeling your heart pound or race",
+          "Shortness of breath",
+          "Pain or problems during sexual intercourse",
+          "Constipation, loose bowels, or diarrhea",
+          "Nausea, gas, or indigestion",
+          "Feeling tired or having low energy",
+          "Trouble sleeping"
+        ],
+        "choices": [
+          "Not bothered",
+          "Bothered a little",
+          "Bothered a lot"
+        ]
+      }
+    }
+  }
+}

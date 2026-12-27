@@ -1,0 +1,125 @@
+[
+  {
+    "key":"sleep", "icon":"moon",
+    "title":["睡眠と日中の調子","Sleep and daytime energy"],
+    "hint":["眠りの質・眠気・活力","Rest, sleepiness and energy"],
+    "reason":"睡眠時間と翌日の実感を見比べる。短い睡眠での充足感と、眠れない時間や予定による制約をそれぞれ記録できる。",
+    "groups":[
+      ["昨夜の眠りと今日の調子","Last night and today","SL01 SL11 SL12 SL20 EN01"],
+      ["寝つきと夜中の目覚め","Falling and staying asleep","SL06 SL07 SL08 SL10 DG10"],
+      ["睡眠の長さと眠れなかった理由","Sleep duration and limitations","SL13 SL14 SL15 SL16"],
+      ["昼寝・就寝前の行動・カフェイン","Naps, bedtime habits and caffeine","SL19 DG09 SL17 FD06 FD07"],
+      ["疲れと夕方の活力","Fatigue and evening energy","EN02 EN09 EN12"]
+    ]
+  },
+  {
+    "key":"mood", "icon":"heart",
+    "title":["気分の波を追う","Mood over time"],
+    "hint":["落ち込み・高ぶり・一日の変動","Lows, highs and daily swings"],
+    "reason":"落ち込みと高ぶりを別々に記録し、一日の中での変動や同時に感じたことも選べるようにする。",
+    "groups":[
+      ["気分の強さと一日の振れ幅","Mood and daily swings","MO01 MO02 MO10 MO03 EN01"],
+      ["同時に感じたこと・直前の行動","Overlapping feelings and context","MO11 MO12 MO14"],
+      ["気持ちの変化","Feelings","MO04 MO05 MO07 MO08"],
+      ["意欲と楽しみ","Motivation and enjoyment","EN03 EN08 QL01"],
+      ["一週間を振り返る","Looking back over a week","RV01 RV02"]
+    ]
+  },
+  {
+    "key":"rhythm", "icon":"sun",
+    "title":["生活リズムを知る","Daily routines"],
+    "hint":["起床・食事・活動の時刻","Waking, meals and daily timing"],
+    "reason":"起床や食事など一日の節目と予定のずれを並べる。睡眠の満足感よりも時刻とタイミングを中心にする。",
+    "groups":[
+      ["一日の始まりと終わり","Daily anchors","SL01 RY03 RY02 RY05 RY04"],
+      ["寝つく時刻と朝の目覚め","Sleep and wake times","SL05 SL09 RY12"],
+      ["朝の光と人との交流","Morning light and social contact","RY06 RY07 RY01"],
+      ["食事と飲み物のタイミング","Meals and caffeine","FD02 FD03 FD06 FD07"],
+      ["予定と実際のずれ","Changes to the routine","RY08 RY09 DG08 SL17"]
+    ]
+  },
+  {
+    "key":"activity", "icon":"walk",
+    "title":["活動と休息のバランス","Activity and rest"],
+    "hint":["外出・仕事・家事・疲れ","Outings, work, chores and fatigue"],
+    "reason":"活動の量、仕事や家事の進めやすさ、休息を取れたかを比較する。作業量だけで負担を判断しない。",
+    "groups":[
+      ["活動量と休めた実感","Activity and rest","AC02 AC12 EN02 EX10 EN09"],
+      ["外出と運動","Going out and exercise","EX01 EX03 EX02 EX04 EX06 EX07"],
+      ["仕事・学業と家事","Work, study and chores","WK02 WK03 WK01 DL09 DL01 WK12"],
+      ["予定の詰まり具合と休憩","Plans and breaks","AC06 AC08 EN10 EX09 EN11"]
+    ]
+  },
+  {
+    "key":"stress", "icon":"bolt",
+    "title":["不安や負担を振り返る","Anxiety and stress"],
+    "hint":["緊張・出来事・人間関係","Tension, events and relationships"],
+    "reason":"不安やストレスの強さと、どんな場面で負担を感じたかを分ける。体の緊張や対人場面も含める。",
+    "groups":[
+      ["不安の強さと負担を感じた場面","Intensity and situations","AX01 ST01 ST02 AX11"],
+      ["心配・緊張・落ち着かなさ","Worry, tension and restlessness","AX03 AX05 AX02 AX04 AX07"],
+      ["人とのやりとり","Social situations","AX09 SP07 SO05 SO03 SO10"],
+      ["予定や生活への影響","Plans and daily pressures","AX08 WK07 DL10 ST05 ST08"]
+    ]
+  },
+  {
+    "key":"coping", "icon":"leaf",
+    "title":["自分に合う対処を探す","What helps me"],
+    "hint":["試したこと・役立ち方・支え","What helped and support received"],
+    "reason":"試した対処と本人が感じた役立ち方を組にする。助けを求めたかと、実際に受けられたかも別々に確認できる。",
+    "groups":[
+      ["試した方法と役立ち方","What you tried and how it helped","CP02 CP03 CP08 CP11"],
+      ["休息と自分の時間","Rest and personal time","EX10 CP10 QL02 ST09"],
+      ["周りの人の支え","Support from others","SO07 SO08 DL11 SO09"],
+      ["次に生かしたいこと","What to take forward","CP12 CP13 PS07"],
+      ["記録の負担を見直す","Making tracking manageable","RV05 RV09 RV10"]
+    ]
+  },
+  {
+    "key":"changes", "icon":"trend",
+    "title":["普段との違いに気づく","Changes from usual"],
+    "hint":["睡眠・考え・話し方・行動","Sleep, thoughts, speech and actions"],
+    "reason":"本人が気づいた変化と周囲から伝えられた変化を分け、具体的な行動を選べるようにする。変化の記録から病相を判定しない。",
+    "groups":[
+      ["自分や周囲の気づき","What you and others noticed","PS03 PS02 SO11 PS05"],
+      ["睡眠と活動の変化","Sleep and activity changes","SL13 SL14 EN12 AC02 AC09"],
+      ["考え方と話し方","Thinking and speech","CO01 CO04 CO02 SP01 SP02 CO07"],
+      ["連絡や行動の変化","Messages and actions","DG03 IM03 FI03"],
+      ["周囲の言葉とその後の調子","Feedback and changes to watch","PS06 PS04 PS08 PS09"]
+    ]
+  },
+  {
+    "key":"visit", "icon":"doc",
+    "title":["診察の準備と振り返り","Preparing for a visit"],
+    "hint":["相談したいこと・見せたい記録","Questions and records to discuss"],
+    "reason":"相談したい内容、診察で見せたい記録、診察後に覚えておきたいことを分ける。選択してもレポートには自動で含めない。",
+    "groups":[
+      ["次の診察で伝えたいこと","What to discuss next time","MD11 MD13 RV12"],
+      ["前回からの変化と薬の相談","Changes and medication questions","PH13 PS08 MD06 MD09"],
+      ["受診した日のメモ","After a visit","MD10 MD12 MD08"]
+    ]
+  },
+  {
+    "key":"spending", "icon":"wallet",
+    "title":["衝動と買い物を振り返る","Impulses and spending"],
+    "hint":["決断・予定外の出費・予算","Decisions, purchases and budget"],
+    "reason":"買いたい気持ち、実際に買った点数と金額、予算との差を分ける。予定外の買い物が衝動によるものとは決めつけない。",
+    "groups":[
+      ["買いたい気持ちと購入の記録","Urges and purchases","FI04 FI03 FI02 FI05"],
+      ["決める前に立ち止まれたか","Pausing before decisions","IM01 IM02 IM03 IM05 IM06"],
+      ["支払いと予算","Payments and budget","FI06 FI07 DL08 FI09 FI10"]
+    ]
+  },
+  {
+    "key":"medication", "icon":"pill",
+    "title":["服薬と体調を記録する","Medication and health"],
+    "hint":["定期薬・頓服・体調の変化","Regular doses, as-needed use and health"],
+    "reason":"服用の事実、管理の負担、体調を分けて記録する。体調の変化を薬の影響と推定せず、服用方法も提案しない。",
+    "groups":[
+      ["定期薬と頓服の記録","Regular and as-needed medication","MD01 MD03 MD06"],
+      ["飲み忘れと管理の負担","Remembering and managing doses","MD02 MD05 MD07 MD09"],
+      ["気になる体調","How you feel physically","PH13 PH01 PH02 PH07 PH05 SL20"],
+      ["処方の変更と次の相談","Prescription changes and questions","MD08 MD11"]
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "name": "DMX-12",
+  "days": 7,
+  "edition": "2020",
+  "article": "https://doi.org/10.3390/brainsci10100678",
+  "pdf": "https://mdpi-res.com/d_attachment/brainsci/brainsci-10-00678/article_deploy/brainsci-10-00678.pdf#page=7",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "© 2020 Hotaka Shinzato, Yu Zamami & Tsuyoshi Kondo. Brain Sciences 10(10), 678.",
+  "prior": "Shinzato et al., Neuropsychiatr Dis Treat. 2019;15:1983–1991.",
+  "ja": {
+    "figure": "A1",
+    "prompt": "ここ１週間のあなたの気持ちの状態がどうであったかを評価してください",
+    "items": [
+      "ささいなことに対して、いつもと違って過剰に反応してしまう。",
+      "気持ちがピンと張りつめていてリラックスできない。",
+      "頭の中で急かされるように色々な考えが空回りする。",
+      "あとさきを考えずにいきなり行動に出てしまいそうになる。",
+      "なぜかイライラしてかっとなりやすい。",
+      "他人と意見が合わないと、すぐに口論したり、手が出そうになる。",
+      "わざわざ危険をおかすような行動を選んでしまう。",
+      "不愉快で不機嫌な気分におそわれる。",
+      "いつもよりも人の言葉や態度に敏感で傷付きやすい。",
+      "気が散りやすく、ひとつのことにじっくり取り組めない。",
+      "短時間で気分がめまぐるしく変わりやすい。",
+      "そわそわした気分でじっとしていられず落ち着かない。"
+    ],
+    "choices": [
+      "まったくない",
+      "ときにそうなる",
+      "しばしばそうなる",
+      "いつもそうである"
+    ]
+  },
+  "en": {
+    "figure": "A2",
+    "prompt": "Please evaluate your mental state during the latest 1 week.",
+    "items": [
+      "I tend to overreact to trivial things more than usual",
+      "I feel so tense that I am unable to relax",
+      "Many different thoughts run through my head rapidly and fruitlessly",
+      "I feel like acting impulsively with no regard for consequences",
+      "I get easily irritated for no reason",
+      "When someone disagrees with me, I feel like quarrelling with or hitting that person",
+      "I tend to deliberately take risks",
+      "I get overwhelmed by unpleasant and displeasing feelings",
+      "I am more sensitive and vulnerable than usual to others’ comments and attitudes",
+      "I am easily distracted and unable to focus completely on a task",
+      "My mood changes rapidly in a short time",
+      "I feel restless and unable to stay still"
+    ],
+    "choices": [
+      "never",
+      "only occasionally",
+      "often",
+      "almost always"
+    ]
+  }
+}

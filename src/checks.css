@@ -1,0 +1,25 @@
+#checkProgress{display:block;margin-top:4px}
+#deviceChecks .case{border-top:1px solid var(--line);padding-top:14px}
+#deviceChecks .case label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#deviceChecks .case select{width:auto;max-width:100%;min-height:44px;margin:0}
+#deviceChecks .case p{line-height:1.7;margin:10px 0 0}
+#deviceChecks summary{cursor:pointer}
+#deviceChecks textarea{font-family:monospace;line-height:1.5}
+@media screen {
+ .trialIntro{max-width:540px;margin:clamp(5px,5vh,60px) auto;padding:clamp(18px,4vw,32px);gap:18px}
+ .trialIntro .pill{align-self:flex-start;justify-self:start}
+ .trialIntro h1{font-size:clamp(1.28rem,4vw,1.72rem);line-height:1.45;margin:0}
+ .trialIntro p,#deviceChecks p{margin:0;line-height:1.7}
+ .trialIntro button,.trialStart button{width:100%}
+ .trialBar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:0 8px 0 14px;border-radius:14px;background:#e2efea;color:#175c56;font-size:.875rem;margin-bottom:10px}
+ .trialBar button{min-height:44px;padding:6px 4px}
+ #deviceChecks label{line-height:1.6}
+ #deviceChecks>label select,#deviceChecks>label textarea{margin-top:6px}
+ .trialStart{border-left:3px solid #22736b;padding-left:14px}
+}
+@media screen{
+ .trialTimes{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:6px}
+ .trialTimes b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums;color:#134d48}
+ #deviceChecks>label select{display:block;width:100%;min-height:46px}
+ #deviceChecks>label textarea{width:100%}
+}

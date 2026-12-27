@@ -1,0 +1,51 @@
+{
+  "name": "BDSx",
+  "edition": "2016",
+  "translation": "0.1",
+  "article": "https://doi.org/10.1186/s40345-016-0048-2",
+  "table": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4771673/#Tab2",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "© 2016 O’Rourke et al. & BADAS Study Team. Int J Bipolar Disord 4, 8, Table 2.",
+  "domains": [
+    {"ja":"抑うつ・認知面","en":"Cognitive (depression)","items":[1,7,11,13,17,19]},
+    {"ja":"抑うつ・身体面","en":"Somatic (depression)","items":[3,9,12,15]},
+    {"ja":"敵意・対立傾向","en":"Affrontive","items":[4,5,8,18,20]},
+    {"ja":"高揚感・病識の低下","en":"Elation / loss of insight","items":[2,6,10,14,16]}
+  ],
+  "ja": {
+    "prompt": "今この瞬間の自分の状態に、次の言葉がどのくらい当てはまりますか。",
+    "items": [
+      "みじめな気持ちだ",
+      "おしゃべりだ",
+      "疲れている",
+      "敵意を感じる",
+      "嫌悪感がある",
+      "衝動的だ",
+      "自分には価値がないと感じる",
+      "激しい怒りを感じる",
+      "眠い",
+      "何があっても自分は傷つかないと感じる",
+      "心もとない気持ちだ",
+      "疲労感がある",
+      "気分が沈んでいる",
+      "自分は無敵だと感じる",
+      "疲れきっている",
+      "幸福感で気分が高揚している",
+      "孤独を感じる",
+      "疑い深い",
+      "希望が持てない",
+      "言い争いがちだ"
+    ],
+    "choices": ["全くない","少し","とても"]
+  },
+  "en": {
+    "prompt": "How closely does each word describe the way you feel at this very moment?",
+    "items": [
+      "miserable","talkative","tired","hostile","disgusted",
+      "impulsive","worthless","furious","sleepy","indestructible",
+      "insecure","fatigued","gloomy","invincible","exhausted",
+      "euphoric","lonely","suspicious","hopeless","argumentative"
+    ],
+    "choices": ["Not at all","A little","A lot"]
+  }
+}
