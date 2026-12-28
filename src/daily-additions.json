@@ -1,0 +1,134 @@
+[
+ {
+  "id": "SL22",
+  "question": {
+   "ja": "昨夜の睡眠の質はどうでしたか？",
+   "en": "How would you rate the quality of your sleep last night?"
+  },
+  "category": {
+   "ja": "睡眠の長さと質",
+   "en": "Sleep duration and quality"
+  },
+  "answer": {
+   "ja": "5段階",
+   "en": "5-point scale"
+  },
+  "timing": {
+   "ja": "起床後",
+   "en": "After waking"
+  },
+  "values": {
+   "ja": "とても悪い／悪い／ふつう／良い／とても良い",
+   "en": "Very poor／Poor／Fair／Good／Very good"
+  },
+  "options": [
+   {
+    "code": "1",
+    "ja": "とても悪い",
+    "en": "Very poor"
+   },
+   {
+    "code": "2",
+    "ja": "悪い",
+    "en": "Poor"
+   },
+   {
+    "code": "3",
+    "ja": "ふつう",
+    "en": "Fair"
+   },
+   {
+    "code": "4",
+    "ja": "良い",
+    "en": "Good"
+   },
+   {
+    "code": "5",
+    "ja": "とても良い",
+    "en": "Very good"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "EX12",
+  "question": {
+   "ja": "今日、運動をしましたか？",
+   "en": "Did you exercise today?"
+  },
+  "category": {
+   "ja": "外出・運動・休息",
+   "en": "Going out, exercise and rest"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
+ },
+ {
+  "id": "PH14",
+  "question": {
+   "ja": "今日、排便はありましたか？",
+   "en": "Did you have a bowel movement today?"
+  },
+  "category": {
+   "ja": "身体の状態",
+   "en": "Physical health"
+  },
+  "answer": {
+   "ja": "二択",
+   "en": "Yes or no"
+  },
+  "timing": {
+   "ja": "一日の終わり",
+   "en": "End of day"
+  },
+  "values": {
+   "ja": "いいえ／はい",
+   "en": "No／Yes"
+  },
+  "options": [
+   {
+    "code": "no",
+    "ja": "いいえ",
+    "en": "No"
+   },
+   {
+    "code": "yes",
+    "ja": "はい",
+    "en": "Yes"
+   }
+  ],
+  "condition": null,
+  "confirm_export": true,
+  "s02_id": "",
+  "entry": false
+ }
+]

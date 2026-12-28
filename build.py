@@ -7,8 +7,12 @@ if len(sys.argv)>1:
  d=json.loads(re.search(r'const D=(.*);',raw.decode())[1])
  a=[{k:x[k] for k in ['id','question','category','answer','timing','values','options','condition','confirm_export','s02_id','entry']} for x in d['questions'] if x['decision']!='保留']
  p.write_text(json.dumps(a,ensure_ascii=False,indent=1)+'\n')
-a=json.loads(p.read_text());ids={x['id'] for x in a}
-assert len(ids)==len(a)==273 and sum(bool(q['condition']) for q in a)==12
+# Keep the original S03-B import reproducible and append new IDs independently.
+a=json.loads(p.read_text())
+assert len(a)==273
+a.extend(json.loads(Path('src/daily-additions.json').read_text()))
+ids={x['id'] for x in a}
+assert len(ids)==len(a)==276 and sum(bool(q['condition']) for q in a)==12
 assert all(not q['condition'] or q['condition']['parent'] in ids for q in a)
 # Single-level conditions only. A parent depending on a child or another
 # parent would require transitive invalidation and a different counting rule.

@@ -21,7 +21,7 @@ function clearScope(){
  includeNote=false
  $('print').innerHTML=''
 }
-function reportIds(){return recorded(reportEnd,reportDays)}
+function reportIds(){return inQuestionOrder(recorded(reportEnd,reportDays))}
 function selectedReport(){return reportIds().filter(id=>reportSet.has(id))}
 // The report summarizes the whole period. Keep ordinary review captions independent.
 function reportStats(id,ds,kind,scheduled){
@@ -76,8 +76,8 @@ function setReportPeriod(end,n){
 }
 function changeReport(i){setReportPeriod(reportEnd,reviewRanges[i])}
 function reportChoices(ids){
- const ds=days(reportEnd,reportDays),active=reviewIds().filter(id=>ids.includes(id))
- const other=ids.filter(id=>!active.includes(id))
+ const ds=days(reportEnd,reportDays),current=new Set(reviewIds())
+ const active=ids.filter(id=>current.has(id)),other=ids.filter(id=>!current.has(id))
  const choice=id=>{
   const count=ds.filter(d=>done(id,d)).length
   return `<label class="check diaryPick"><input type="checkbox" onchange="toggleReport(this,'${id}')" ${reportSet.has(id)?'checked':''}>

@@ -28,13 +28,13 @@ function pdfImage(view,i){
 function pdfViewer(expanded=false){
  const {index:i,doc}=pdfView,n=doc.count
  const name=L('ページ','Page'),position=(i+1)+' / '+n
- const pager=n===1?'<span class="paperCount" role="status" aria-atomic="true">A4 · '+position+'</span>':
+ const pager=n===1?'<span class="paperCount" role="status" aria-atomic="true">A4</span>':
   btn(I('back',18),'changePdfPage(-1)','ic','aria-label="'+L('前のページ','Previous page')+'" '+(!i?'disabled':''))+
   '<span class="paperCount" aria-live="polite">'+position+'</span>'+
   btn(I('next',18),'changePdfPage(1)','ic','aria-label="'+L('次のページ','Next page')+'" '+(i===n-1?'disabled':''))
  const expand=expanded?btn(L('拡大','Zoom in'),'zoomPdf()','link','id="pdfZoom" aria-pressed="false"'):
   btn(I('search',17)+L('拡大表示','Expand'),'expandPdf()','link','aria-haspopup="dialog"')
- const label=name+' '+position,body=E(doc.reading(i))
+ const label=n===1?L('診察用レポート','Appointment report'):name+' '+position,body=E(doc.reading(i))
  const picture='<img width="1588" height="2246" src="'+E(pdfImage(pdfView,i))+'" alt="'+label+'" onerror="pdfImageError(this)">'
  const transcript='<details class="paperText"><summary>'+L('このページをテキストで読む','Read this page as text')+'</summary><div>'+body+'</div></details>'
  return '<div class="paperBar"><div class="paperNav">'+pager+'</div>'+expand+'</div>'+

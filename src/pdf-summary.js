@@ -6,7 +6,7 @@ function summaryPageCount(r){
  return drawReportSummary(r,{...pdfColors,...pdfTools(c),c})
 }
 function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,scorePlot}){
- const left=44,right=750,top=102,bottom=1039,width=right-left
+ const left=34,right=760,top=67,bottom=1089,width=right-left
  const edge='#d2dfdc',purple='#45588a',pale='#eaf4f1'
  const sections=[]
  const memo=wrap(r.note,width-30,16)
@@ -25,18 +25,19 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
   const height=pdfSleepHeight(g)+Math.max(t.sleepBands?.length===2?276:92,content+18,(t.lanes?.length||0)*20+33)
   return {height,draw(y,h){
    let at=y+(h-pdfSleepHeight(g)-content)/2
-   for(const v of label){text(v,50,at+17,17,ink,true);at+=21}
+   for(const v of label){text(v,40,at+17,17,ink,true);at+=21}
    at+=6
-   for(const v of stat){text(v,50,at+14,14,green,true);at+=18}
+   for(const v of stat){text(v,40,at+14,14,green,true);at+=18}
    at+=4
-   for(const v of detail){text(v,50,at+13,13,muted);at+=17}
-   diaryPlot(g,330,726,y+(s.ds.length<=7&&(t.bars||t.clock)?26:17),y+h-34)
+   for(const v of detail){text(v,40,at+13,13,muted);at+=17}
+   diaryPlot(g,327,743,y+(s.ds.length<=7&&(t.bars||t.clock)?26:17),y+h-34)
   }}
  }
- const daily=L('日々の記録','Daily entries'),scalesTitle=L('評価尺度','Rating scales')
- if(r.groups.length)sections.push({title:daily,color:green,rows:r.groups.map(diary),
-  hint:L('灰色の帯はグラフに示す値がない日','Grey bands show days without plotted values'),
-  columns:[[L('項目・期間内の集計','Item and summary'),50],[L('日別の記録','Daily observations'),528]]})
+ const scalesTitle=L('評価尺度','Rating scales')
+ const gaps=r.groups.some(g=>g.trend.a.some(v=>v==null)||g.sleepClock?.spans.some(v=>!v)||g.trend.sleepBands?.length===2)
+ if(r.groups.length)sections.push({color:green,rows:r.groups.map(diary),
+  hint:gaps?L('灰色の帯はグラフに示す値がない日','Grey bands show days without plotted values'):''
+ })
  const scores=[]
  for(const t of r.scaleTrends){
   const multi=t.plots.length>1,n=t.dates.length,last=t.dates.at(-1)
@@ -63,7 +64,7 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
     line(n,306,mid+5,15,ink)
     line(latest,369,mid-3,16,purple,true)
     line(L('前回 ','Prior ')+prev,369,mid+17,13,muted)
-    scorePlot(p,t.dates,445,725,y+(n===1?14:26),y+h-foot,purple,{showDates,clock:!!last.clock})
+    scorePlot(p,t.dates,445,733,y+(n===1?14:26),y+h-foot,purple,{showDates,clock:!!last.clock})
    }})
   }
  }
@@ -71,7 +72,7 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
  if(scores.length)sections.push({title:scalesTitle,color:purple,rows:scores,
   hint:L('横軸は回答順、縦軸は0〜満点','Response order · Range from 0 to maximum')+(estimated?L('　○・* は按分値','  ○ / * Prorated'):''),
   columns:[[L('尺度・領域','Scale / domain'),50],[L('回数','N'),306],[L('直近 / 満点','Last / max'),369],[L('得点の推移','Score history'),585]]})
- const pages=[[]],headerH=62,capacity=bottom-top
+ const pages=[[]],capacity=bottom-top
  let page=pages[0],used=0
  function next(){page=[];pages.push(page);used=0}
  function push(height,draw){page.push({height,draw});used+=height}
@@ -90,8 +91,9 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
  // Each selected section starts a new sheet. The note stays with the first one.
  for(const [sectionIndex,s] of sections.entries()){
   if(sectionIndex)next()
+  const headerH=s.columns?60:s.hint?22:0
   const total=headerH+s.rows.reduce((n,row)=>n+row.height+(row.groupStart?row.heading:0),0)
-  const extra=Math.max(0,Math.min(s.color===green?88:51,Math.floor((capacity-used-total)/s.rows.length)))
+  const extra=Math.max(0,Math.min(s.color===green?148:60,Math.floor((capacity-used-total)/s.rows.length)))
   for(const [i,row] of s.rows.entries()){
    const h=row.height+extra
    // Keep the four domains beside their common date axis, including on continuation pages.
@@ -100,10 +102,14 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
     h+(row.groupStart?row.heading:0)
    if(used&&used+required+(i===0?headerH:0)>capacity)next()
    const header=!used||i===0
-   if(header)push(headerH,y=>{
+   if(header&&headerH)push(headerH,y=>{
+    if(!s.columns){
+     text(s.hint,right,y+15,13,muted,false,'right')
+     return
+    }
     text(s.title+(i?L('（続き）',' (continued)'):''),left,y+23,19,s.color,true)
     text(s.hint,right,y+23,13,muted,false,'right')
-    rect(left,y+33,width,28,s.color===green?pale:'#e9edf6')
+    rect(left,y+32,width,28,'#e9edf6')
     s.columns.forEach(([title,x],k)=>text(title,x,y+52,13,s.color,true,k?'center':'left'))
    })
    const showHeading=header||row.groupStart
@@ -114,19 +120,11 @@ function drawReportSummary(r,{text,rect,wrap,finish,ink,muted,green,diaryPlot,sc
   }
  }
  if(!finish)return pages.length
- pages.forEach((blocks,index)=>{
+ pages.forEach(blocks=>{
   rect(0,0,794,1123,'white')
-  rect(left,34,5,48,green)
-  text('Bipolar Q-Log',left+16,47,15,green,true)
-  text(L('診察用レポート','Appointment report'),left+15,81,26,ink,true)
-  text(L('要約  /  ','Summary  /  ')+r.ds.length+L('日間',' days'),right,48,15,green,true,'right')
-  text(r.period,right,80,19,ink,true,'right')
+  pdfReportHeading(r,{rect,text,ink,green},left,right)
   let y=top
   for(const block of blocks){block.draw(y,block.height);y+=block.height}
-  rect(left,1050,width,1,edge)
-  text(L('体験版  ·  架空の記録','Demo  ·  Fictional entries'),left,1079,14,green,true)
-  text(L('自己記録の要約です。診断や重症度の判定は行いません。','Self-reported data. No diagnostic assessment.'),410,1079,12.5,muted,false,'center')
-  text((index+1)+' / '+pages.length,right,1079,14,ink,true,'right')
   finish()
  })
 }

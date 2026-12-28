@@ -22,8 +22,7 @@ function updateCompareButton(){
 }
 function applyComparison(){
  if(!compareDraft.size)return
- const available=new Set([...reviewIds(),...compareDraft])
- comparison.ids=[...available].filter(id=>compareDraft.has(id))
+ comparison.ids=inQuestionOrder(compareDraft)
  comparison.highlight=null
  closeSheet();render();$('compareEdit')?.focus?.({preventScroll:true})
 }
@@ -333,13 +332,18 @@ const relatedTrends=[
  ['生活の満足度','Life satisfaction','QL09 QL10']
 ]
 function matchingGroups(ds){
- const selected=new Map(comparison.ids.map((id,i)=>[id,i]))
+ // Never pull a related series across another prompt, including an unanswered one.
+ const families=new Map()
+ for(const family of relatedTrends)for(const id of family[2].split(' '))families.set(id,family)
  const groups=[]
- for(const [ja,en,members] of relatedTrends){
-  const ids=members.split(' ').filter(id=>selected.has(id)&&ds.some(d=>ans(id,d)!=null))
-  if(ids.length<2)continue
-  ids.sort((a,b)=>selected.get(a)-selected.get(b))
-  groups.push({title:L(ja,en),ids})
+ let previous=null,run
+ for(const id of comparison.ids){
+  const family=families.get(id)
+  if(!family||!ds.some(d=>ans(id,d)!=null)){previous=null;continue}
+  if(family!==previous)run={title:L(family[0],family[1]),ids:[]}
+  run.ids.push(id)
+  if(run.ids.length===2)groups.push(run)
+  previous=family
  }
  return groups
 }

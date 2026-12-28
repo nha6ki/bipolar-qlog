@@ -31,8 +31,8 @@ function checks(){
       }
     }
   }
-  assert.equal(bank.length,260)
-  assert.equal(bank.filter(q=>q.confirm_export).length,49)
+  assert.equal(bank.length,263)
+  assert.equal(bank.filter(q=>q.confirm_export).length,50)
   assert(!['AX10','EX08','IM10'].some(get))
   assert.equal(new Set(bank.map(q=>q.category.ja)).size,23)
   for(lang of ['ja','en']){
@@ -168,8 +168,8 @@ vm.runInNewContext(source+'\n;('+midnightCheck.toString()+')()',{
 function recommendationChecks(){
  let cases=0
  const ids=new Set(goals.flatMap(g=>g[2]))
- assert.equal(ids.size,157)
- assert.deepEqual(goals.map(g=>g[2].length),[22,17,19,22,19,18,22,10,14,15])
+ assert.equal(ids.size,160)
+ assert.deepEqual(goals.map(g=>g[2].length),[23,17,19,23,19,18,22,10,14,16])
  for(const id of ids)assert(get(id)&&!custom[id])
  for(const language of ['ja','en']){
   lang=language;reset();log={};tab=1
@@ -368,19 +368,19 @@ function reviewChecks(){
    box.checked=false;toggleReport(box,q.id)
    assert(!reportSnapshot().rows)
   }
-  assert.equal(calls,98);confirm=oldConfirm
+  assert.equal(calls,100);confirm=oldConfirm
  }
- console.log('PASS JA/EN trends 7/14, gaps, correction, print preview, note scope, free text and 49 confirmations')
+ console.log('PASS JA/EN trends 7/14, gaps, correction, print preview, note scope, free text and 50 confirmations')
 }
 vm.runInNewContext('('+reviewChecks.toString()+')()',context)
 
-// W5.69. An intentional change must update version, expected digest and handoff notes.
+// W5.76. An intentional change must update version, expected digest and handoff notes.
 const {createHash}=await import('node:crypto')
 const spec=vm.runInNewContext('questionContract()',context)
-assert.equal(spec.version,'W5.69')
+assert.equal(spec.version,'W5.76')
 assert.equal(createHash('sha256').update(JSON.stringify(spec)).digest('hex'),
- '3ce5ae265351a72c9bb461680f390224f3fb8fe713c151b4fa1b14a562f52c45')
-const expectedBank=JSON.parse(fs.readFileSync('src/questions.json','utf8'))
+ 'cbf09e0ac3cf4f55323d9c31fa87a986c959fbc0db7eb0fbac96f61bcf86d354')
+const expectedBank=['questions','daily-additions'].flatMap(file=>JSON.parse(fs.readFileSync('src/'+file+'.json','utf8')))
 const webLabels={
  AC12:['主な活動は特になかった','I had no main activity today'],
  EX06:['運動はしなかった','I didn’t exercise'],
@@ -458,10 +458,14 @@ function handoffChecks(){
    expected.set(id,value);total++
   }
   comparison={ids:bank.map(q=>q.id)}
-  const overlay=compareGraphs(days(today,7),6)
+  const natural=compareGraphs(days(today,7),6)
+  assert.deepEqual([...natural.matchAll(/data-series="([^"]+)"/g)].map(m=>m[1]),comparison.ids)
   const activeGroups=relatedTrends.filter(([, ,members])=>members.split(' ').every(id=>comparison.ids.includes(id)))
   const ids=activeGroups.flatMap(([, ,members])=>members.split(' '))
   assert.equal(new Set(ids).size,ids.length)
+  // Place each family together to test every supported overlay independently of bank order.
+  comparison.ids=[...new Set([...ids,...comparison.ids])]
+  const overlay=compareGraphs(days(today,7),6)
   assert.deepEqual([...overlay.matchAll(/data-line="([^"]+)"/g)].map(m=>m[1]).sort(),ids.sort())
   assert.equal((overlay.match(/class="overlayGraph"/g)||[]).length,activeGroups.length)
   for(const [,,members] of relatedTrends){
@@ -472,15 +476,15 @@ function handoffChecks(){
   const tracks=[...overlay.matchAll(/id="scrub([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(tracks).size,tracks.length)
   assert.equal(tracks.length,bank.length-ids.length+activeGroups.length)
-  assert.deepEqual([...overlay.matchAll(/data-series="([^"]+)"/g)].map(m=>m[1]).sort(),[...comparison.ids].sort())
+  assert.deepEqual([...overlay.matchAll(/data-series="([^"]+)"/g)].map(m=>m[1]),comparison.ids)
   for(const id of comparison.ids)if(!ids.includes(id))assert(tracks.includes(id),id)
   assert(!/compareEmpty|NaN|Infinity|undefined|<A>/.test(overlay))
   comparison=null
   tab=3
   for(const q of bank) toggleReport({checked:true},q.id)
   const snap=reportSnapshot()
-  assert.equal(snap.rows,260)
-  assert.equal(snap.groups.length,260)
+  assert.equal(snap.rows,263)
+  assert.equal(snap.groups.length,263)
   assert(snap.groups.every(g=>g.rows.length===1))
   for(const k of ['ja','en']){
    lang=k
@@ -1032,7 +1036,7 @@ function managementTests(){
   reset();openPlan()
   const daily=todayPage(),entries=JSON.stringify(log)
   const view=()=>$('app').innerHTML
-  assert(view().includes('class="catalog"')&&view().includes('260')&&view().includes('23'))
+  assert(view().includes('class="catalog"')&&view().includes('263')&&view().includes('23'))
   assert(!view().includes('chapter')&&!view().includes('dayProgress')&&!view().includes('7.5'))
   assert(view().includes('newQ()')&&view().includes('changeMode(2)'))
   assert(view().includes(question('SL01'))&&view().includes(txt(get('MO01').answer)))
@@ -1155,7 +1159,7 @@ function expandedTests(){
   previewTopic(0)
   const body=()=>$('pickerBody').innerHTML
   assert(!/1日の上限|Daily limit|setLimit|pickShort|id="limit"/.test(body()))
-  assert.equal((body().match(/data-candidate=/g)||[]).length,22)
+  assert.equal((body().match(/data-candidate=/g)||[]).length,23)
   assert.equal(quickPicks.size,0)
   assert(matchesCandidate('SL20','sl20 眠気'))
   assert(matchesCandidate('SL01','sleep'))
@@ -1164,9 +1168,9 @@ function expandedTests(){
   chooseQuick('EN12',true);filterCandidates('')
   assert(quickPicks.has('SL20')&&quickPicks.has('EN12'))
   for(const id of goalQueue())if(!findPlan(id))chooseQuick(id,true)
-  assert.equal(quickPicks.size,21)
+  assert.equal(quickPicks.size,22)
   applyQuick()
-  assert.equal(plan.length,24);assert(!picker&&!$('sheet').open)
+  assert.equal(plan.length,25);assert(!picker&&!$('sheet').open)
   assert.equal(JSON.stringify(log),before)
   reset();openPlan();previewTopic(6)
   assert.equal(quickPicks.size,0)
@@ -1176,7 +1180,7 @@ function expandedTests(){
   assert(!quickPicks.has('PS03')&&quickPicks.has('PS02'))
   requestClose()
  }
- console.log('PASS W5.14 JA/EN uncapped 21-prompt addition, search, no bulk enrollment, dependencies and deselection')
+ console.log('PASS W5.14 JA/EN uncapped 22-prompt addition, search, no bulk enrollment, dependencies and deselection')
 }
 vm.runInNewContext('('+expandedTests.toString()+')()',context)
 
@@ -1366,13 +1370,51 @@ function activeReviewTests(){
   assert(page().includes('id="scrubUQ1"')&&!page().includes('<Self>'))
   assert.equal($('readingUQ1').textContent,'Example')
   reset();log={};plan=bank.map(q=>item(q.id));openReview()
-  assert.equal(shown().length,260);assert.equal(new Set(shown()).size,260)
+  assert.equal(shown().length,263);assert.equal(new Set(shown()).size,263)
   assert(bank.every(q=>trendName(q.id)&&page().includes(trendName(q.id))))
-  trendPicker();assert.equal((sheet().match(/data-prompt="/g)||[]).length,260);closeSheet()
+  trendPicker();assert.equal((sheet().match(/data-prompt="/g)||[]).length,263);closeSheet()
  }
- console.log('PASS W5.27 JA/EN automatic full comparison, ordering, add/pause/resume, past entries, conditional, weekly, custom, empty and all 260')
+ console.log('PASS W5.27 JA/EN automatic full comparison, ordering, add/pause/resume, past entries, conditional, weekly, custom, empty and all 263')
 }
 vm.runInNewContext('('+activeReviewTests.toString()+')()',context)
+
+function myQuestionOrderTests(){
+ for(lang of ['ja','en']){
+  reset();log={};reportDays=7;reportEnd=today
+  plan=['MO01','SL01','MO02','SL07','EX12','PH14','EN01'].map(item)
+  const old=shift(today,-2)
+  savedPlans.set(old,structuredClone(plan))
+  for(const [id,v] of [['PH14','no'],['MO02','3'],['MO01','2'],['EX12','yes'],['SL07',0],['SL01',7]]){
+   log[old+'_'+id]=[{state:'answered',v}]
+  }
+  const before=JSON.stringify([log,savedPlans.get(old)])
+  reportSet=new Set(['PH14','MO02','SL07','EX12','MO01','SL01'])
+  openPlan();move('SL07',-1);move('EX12',-1)
+  const order=['SL07','SL01','MO01','EX12','MO02','PH14','EN01']
+  const app=()=>$('app').innerHTML
+  const ids=key=>Array.from(app().matchAll(new RegExp('data-'+key+'="([^"]+)"','g')),m=>m[1])
+  assert.deepEqual(ids('plan'),order)
+  openReview()
+  assert.deepEqual(ids('series'),order)
+  assert(!app().includes('overlayGraph'))
+  setCompareView('table');assert.deepEqual(comparison.ids,order)
+  changeReview(1);assert.deepEqual(ids('rate'),order)
+  go(3)
+  assert.deepEqual(reportIds(),order.slice(0,-1))
+  assert.deepEqual(reportSnapshot().groups.map(g=>g.id),order.slice(0,-1))
+  reportSet.delete('MO02')
+  openPlan();move('SL01',-1);toggleQ('EX12');go(3)
+  assert.deepEqual(reportSnapshot().groups.map(g=>g.id),['SL01','SL07','MO01','PH14','EX12'])
+  assert.deepEqual([...reportSet],['PH14','SL07','EX12','MO01','SL01'])
+  assert.equal(JSON.stringify([log,savedPlans.get(old)]),before)
+  openReview();assert(app().includes('overlayGraph'))
+  trendPicker();selectComparison('all');applyComparison()
+  assert.deepEqual(ids('series'),['SL01','SL07','MO01','MO02','PH14','EN01','EX12'])
+ }
+ reset()
+ console.log('PASS JA/EN My questions order, mixed slots, overlays, tables, rates, past responses and stable report selection')
+}
+vm.runInNewContext('('+myQuestionOrderTests.toString()+')()',context)
 
 function comparisonTests(){
  const page=()=>$('app').innerHTML,sheet=()=>$('sheet').innerHTML
@@ -1507,7 +1549,7 @@ function allChartTests(){
   assert.equal(clockLabel(constant.hi),'00:30')
   reset()
  }
- console.log('PASS W5.28 JA/EN all 260 answered prompts, midnight, single and multiple choices, explicit none, text, gaps, empty periods and synchronized dates')
+ console.log('PASS W5.28 JA/EN all 263 answered prompts, midnight, single and multiple choices, explicit none, text, gaps, empty periods and synchronized dates')
 }
 vm.runInNewContext('('+allChartTests.toString()+')()',context)
 
@@ -1654,7 +1696,7 @@ function automaticChartTests(){
   assert.equal((page().match(/data-series="/g)||[]).length,4)
   reset()
  }
- console.log('PASS W5.34 JA/EN automatic charts, related overlays, individual bar and dot plots, all 260 prompts, shared and mixed scales, midnight, focus, dates, gaps, text, one day and table')
+ console.log('PASS W5.34 JA/EN automatic charts, related overlays, individual bar and dot plots, all 263 prompts, shared and mixed scales, midnight, focus, dates, gaps, text, one day and table')
 }
 vm.runInNewContext('('+automaticChartTests.toString()+')()',context)
 
@@ -2105,7 +2147,7 @@ function reportTrendTests(){
   const draw=[],points=[],segments=[],create=document.createElement
   const canvas={scale(){},fillRect(){},measureText(t){return {width:t.length*8}},
    fillText(t,x,y){draw.push(t);assert(y>=0&&y<1123)},beginPath(){},fill(){},stroke(){},moveTo(){},
-   lineTo(x,y){segments.push([x,y])},arc(x,y){assert(x>=342&&x<=720&&y>=142&&y<=1040);points.push([x,y])}}
+   lineTo(x,y){segments.push([x,y])},arc(x,y){assert(x>=335&&x<=732&&y>=96&&y<=1089);points.push([x,y])}}
   document.createElement=()=>({getContext:()=>canvas,toDataURL:()=>'data:image/jpeg;base64,/9j/2Q=='})
   try{
    assert.equal(pdfBlob(snap,true).type,'application/pdf')
@@ -2230,10 +2272,18 @@ function reportSectionPageTests(){
   document.createElement=tag=>tag!=='canvas'?create(tag):{getContext:()=>canvas,toDataURL:()=>{
    pages.push(output);output=[];return 'data:image/jpeg;base64,/9j/2Q=='
   }}
+  function checkHeadings(snap){
+   for(const page of pages){
+    assert(page.includes(L('診察用レポート','Appointment report'))&&page.includes(snap.period))
+    assert(!page.includes('Bipolar Q-Log'))
+    assert(!page.some(v=>v.startsWith(L('日々の記録','Daily entries'))||/^(要約|Summary) *\//.test(v)))
+   }
+  }
   function generate(snap){
    pages.length=points.length=segments.length=0
    assert.equal(pdfBlob(snap).type,'application/pdf')
    assert.equal(pages.length,summaryPageCount(snap))
+   checkHeadings(snap)
    const text=pages.flat().join(' ')
    assert(!/NaN|undefined|Infinity/.test(text))
    return text
@@ -2244,7 +2294,12 @@ function reportSectionPageTests(){
    assert.equal($('pdfMode').value,'summary')
    const scalesOnly=reportSnapshot()
    let shown=generate(scalesOnly)
-   assert.equal(pages.length,1);assert.equal(points.length,43);assert.equal(segments.length,34)
+   assert.equal(pages.length,1)
+   const demoLabel=L('体験版  ·  架空の記録','Demo  ·  Fictional entries')
+   assert(pages[0].includes(demoLabel))
+   assert(!pages[0].includes('1 / 1')&&!pdfViewer().includes('1 / 1'))
+   assert(!shown.includes(L('自己記録の要約です。','Self-reported data.')))
+   assert.equal(points.length,43);assert.equal(segments.length,34)
    assert(!shown.includes(L('日々の記録','Daily entries')))
    for(const t of scalesOnly.scaleTrends){
     assert(shown.includes(scales[t.id].name))
@@ -2258,7 +2313,8 @@ function reportSectionPageTests(){
    shown=generate(full)
    const diary=L('日々の記録','Daily entries'),scores=L('評価尺度','Rating scales')
    assert.equal(pages.length,2)
-   assert(pages[0].includes('DEMO NOTE')&&pages[0].includes(diary)&&!pages[0].includes(scores))
+   for(let i=0;i<2;i++)assert(pages[i].includes(demoLabel+'   ·   '+(i+1)+' / 2'))
+   assert(pages[0].includes('DEMO NOTE')&&!pages[0].includes(diary)&&!pages[0].includes(scores))
    assert(!pages[1].includes('DEMO NOTE')&&!pages[1].includes(diary)&&pages[1].includes(scores))
    assert(!pages[0].includes(L('直近の回答','Latest'))&&!shown.includes('07:45')&&shown.includes('20:30'))
    assert(!pdfView.doc.description(0).includes(L('直近の回答','Latest response')))
@@ -2267,11 +2323,13 @@ function reportSectionPageTests(){
    assert.equal(pdfView.doc.count,2);assert.equal(pdfView.urls.size,1)
    pages.length=0;savePdf();assert.equal(pages.length,1) // first JPEG already belongs to preview
    generate({...full,scaleTrends:[],supplements:[]})
-   assert.equal(pages.length,1);assert(pages[0].includes(diary))
+   assert.equal(pages.length,1);assert(pages[0].includes(L(...trendNames.SL01)))
+   assert(pages[0].includes(L('灰色の帯はグラフに示す値がない日','Grey bands show days without plotted values')))
    generate({...full,groups:full.groups.concat(full.groups,full.groups,full.groups)})
    assert(pages.length>2&&pages.at(-1).includes(scores))
    assert(pages.slice(0,-1).every(p=>!p.includes(scores)))
    pages.length=0;pdfBlob(full,true)
+   checkHeadings(full)
    const firstScale=pages.findIndex(p=>p.includes(full.scaleTrends[0].title))
    assert(firstScale>0&&pages[0].includes(full.groups[0].label))
    assert(!pages.flat().includes(L('直近の回答','Latest response')))
@@ -2282,7 +2340,7 @@ function reportSectionPageTests(){
    reportedNote='line\n'.repeat(90)+'end memo';includeNote=true;reportPreview()
    shown=generate(reportSnapshot());assert(pages.length>1&&shown.includes('end memo'))
    assert.equal(pdfView.doc.count,pages.length)
-   assert(pages.every((page,i)=>page.includes((i+1)+' / '+pages.length)))
+   assert(pages.every((page,i)=>page.includes(demoLabel+'   ·   '+(i+1)+' / '+pages.length)))
    clearScope();reportPreview();assert($('pdfFormat').hidden)
    reportedNote='memo only';includeNote=true
    shown=generate(reportSnapshot());assert(shown.includes('memo only')&&!shown.includes('PHQ-'))
@@ -2290,6 +2348,21 @@ function reportSectionPageTests(){
    $('pdfMode').value='detail';pages.length=0;reportPreview();savePdf()
    assert(pages.flat().includes(reportSnapshot().scaleTrends[0].details[0]))
    const g=full.groups[0]
+   // Odd row counts, long answers, page breaks and both table widths.
+   const rows=Array.from({length:7},(_,i)=>({d:g.stats.ds[i],text:'ROW_'+i}))
+   const detailedRows=rows=>{
+    pages.length=0
+    pdfBlob({...full,note:'',scaleTrends:[],supplements:[],groups:[{...g,rows}]},true)
+    return pages.flat()
+   }
+   const two=detailedRows(rows)
+   assert.equal(two.filter(v=>v===L('日付','Date')).length,2)
+   assert(!two.some(v=>v.includes('1 / 1')))
+   assert.deepEqual(two.filter(v=>v.startsWith('ROW_')),rows.map(r=>r.text))
+   const wide=detailedRows([...rows,{d:g.stats.ds[7],text:'BEGIN_LINE\n'+'content\n'.repeat(75)+'END_LINE'}])
+   assert(pages.length>1&&wide.includes('BEGIN_LINE')&&wide.includes('END_LINE'))
+   assert.equal(wide.filter(v=>v==='content').length,75)
+   assert.equal(wide.filter(v=>v===L('日付','Date')).length,pages.length)
    const trend={a:g.stats.ds.map((_,i)=>i===89?'private text':null),lanes:[]}
    shown=generate({...full,groups:[{...g,kind:'text',trend,rows:[{d:g.stats.ds.at(-1),text:'private text'}]}]})
    assert(!shown.includes('private text'))
@@ -2474,17 +2547,27 @@ function sleepChecks(){
 vm.runInNewContext('('+sleepChecks.toString()+')()',context)
 
 function diaryAudit(){
+ for(const [id,slot,kind,codes] of [['SL07',0,'number'],['SL22',0,'ordinal','12345'],['EX12',1,'binary','noyes'],['PH14',1,'binary','noyes']]){
+  const q=get(id),spec=inputSpec(q)
+  assert(!starterIds.includes(id)&&!q.condition,id)
+  assert.equal(baseTime(q),slot,id)
+  assert.equal(spec.kind,kind,id)
+  if(codes)assert.equal(spec.codes.join(''),codes,id)
+  else assert.equal(spec.min,0)
+ }
+ assert(get('PH14').confirm_export)
+
  for(lang of ['ja','en']){
   bootDemo('?view=questions');assert.equal(tab,1);assert.equal(mode,0)
   assert.equal(new Set(goals.flatMap(g=>g[2]).map(i=>get(i).primary_category)).size,23)
-  for(const [query,id] of [['中途覚醒 回数','SL07'],['とんぷく','MD03'],['スマホ','DG01'],['ＤＧ０１','DG01'],['いらいら','MO03'],['就寝 起床','SL01'],['残業','WK03'],['朝日','RY07'],['ランニング','EX06']]){
+  for(const [query,id] of [['中途覚醒の回数','SL07'],['中途覚醒 回数','SL07'],['睡眠の質','SL22'],['運動の有無','EX12'],['排便の有無','PH14'],['お通じ','PH14'],['sleep quality','SL22'],['bowel movement','PH14'],['とんぷく','MD03'],['スマホ','DG01'],['ＤＧ０１','DG01'],['いらいら','MO03'],['就寝 起床','SL01'],['残業','WK03'],['朝日','RY07'],['ランニング','EX06']]){
    assert(matchesCandidate(id,query),id)
    search=query;listQs(true);assert($('rows').innerHTML.includes('data-info="'+id+'"'),query)
   }
   const bound=bank.filter(q=>inputSpec(q).sameDay)
   assert.equal(bound.length,8)
   const ordinal=bank.filter(q=>inputSpec(q).kind==='ordinal')
-  assert.equal(ordinal.length,79)
+  assert.equal(ordinal.length,80)
   for(const q of ordinal){
    const html=field(q,null)
    for(const o of q.options)assert(html.includes('<span>'+txt(o)+'</span>'),q.id)
@@ -2506,7 +2589,7 @@ function diaryAudit(){
   assert.equal(display('SL21',last('SL21',date)),sleepDisplay(pair))
   assert(!done('SL01',date))
   assert(!availableQuestions().some(q=>q.merged_into))
-  assert.equal(availableQuestions().length,260)
+  assert.equal(availableQuestions().length,263)
   assert(legacyBank.every(q=>matchesCandidate(q.merged_into,q.id)))
   assert(!goalPool(new Set(goals.keys())).some(id=>get(id).merged_into))
   log[date+'_CP01']=[{v:'yes',state:'answered'}]
@@ -2519,7 +2602,7 @@ function diaryAudit(){
 }
 vm.runInNewContext('('+diaryAudit.toString()+')()',context)
 const reviewDocument=fs.readFileSync('.dev/questions.html','utf8')
-assert.equal((reviewDocument.match(/<article id=/g)||[]).length,260)
+assert.equal((reviewDocument.match(/<article id=/g)||[]).length,263)
 assert.equal((reviewDocument.match(/<section id=/g)||[]).length,23)
 for(const q of spec.prompts)assert(reviewDocument.includes('<article id="'+q.id+'"'))
 new Function(reviewDocument.split('<script>')[1].split('</script>')[0])
@@ -2586,7 +2669,7 @@ function categoryAudit(){
  const visible=()=>[...$('rows').innerHTML.matchAll(/data-info="([^"]+)"/g)].map(m=>m[1])
  for(lang of ['ja','en']){
   bootDemo('?view=questions')
-  assert.deepEqual([0,1,2].map(n=>bank.filter(q=>q.related_categories.length===n).length),[62,148,50])
+  assert.deepEqual([0,1,2].map(n=>bank.filter(q=>q.related_categories.length===n).length),[65,148,50])
   for(const q of bank){
    const codes=[q.primary_category,...q.related_categories]
    assert.equal(new Set(codes).size,codes.length)
@@ -2628,7 +2711,7 @@ function categoryAudit(){
   custom.UQ1={...get('EX01'),id:'UQ1',primary_category:undefined,related_categories:undefined,category:{ja:'自作',en:'Custom'}}
   category='UQ';listQs(true);assert.deepEqual(visible(),['UQ1'])
  }
- console.log('PASS W5.59 JA/EN 260 classifications, 23 filters, search, favorites, plans, merged IDs, custom, review and report')
+ console.log('PASS W5.59 JA/EN 263 classifications, 23 filters, search, favorites, plans, merged IDs, custom, review and report')
 }
 vm.runInNewContext('('+categoryAudit.toString()+')()',context)
 
@@ -2672,7 +2755,7 @@ function topicAudit(){
  console.log('PASS W5.60 bilingual goal links, group order, shared prerequisites, answer independence and report consent')
 }
 vm.runInNewContext('('+topicAudit.toString()+')()',context)
-assert.equal((reviewDocument.match(/data-rec="1"/g)||[]).length,157)
+assert.equal((reviewDocument.match(/data-rec="1"/g)||[]).length,160)
 assert.equal((reviewDocument.match(/view=goals&amp;topic=/g)||[]).length,10)
 
 function independentChecks(){
@@ -2762,7 +2845,7 @@ function independentChecks(){
   edit('SL13');choose('SL13','yes');saveAnswer('SL13','answered')
   assert(visible('SL14'));edit('SL14');assert(!sheet().includes('id="absenceChoice"'));closeSheet()
  }
- console.log('PASS W5.61 JA/EN all 260 standalone, seven selection paths, isolated timing, skips, explicit answers, edits, counts and PDF summaries')
+ console.log('PASS W5.61 JA/EN all 263 standalone, seven selection paths, isolated timing, skips, explicit answers, edits, counts and PDF summaries')
 }
 vm.runInNewContext('('+independentChecks.toString()+')()',context)
 
@@ -3518,7 +3601,7 @@ function journalIconTests(){
    assert(!menu.includes('undefined'))
   }
  }
- console.log('PASS Journal icons for all 260 prompts, 23 categories, custom fallback and four JA/EN destinations')
+ console.log('PASS Journal icons for all 263 prompts, 23 categories, custom fallback and four JA/EN destinations')
 }
 vm.runInNewContext(releaseCode+'\n;('+journalIconTests.toString()+')()',{
  ...context,document:{...document,documentElement:{}},Date:Clock,window:{addEventListener(){}}

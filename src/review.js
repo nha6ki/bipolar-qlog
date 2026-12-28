@@ -195,8 +195,15 @@ function drawReviewCalendar(focus){
  if(focus)$(focus)?.focus?.({preventScroll:true})
 }
 // Follow the same order as My questions, independent of today's due dates.
-function reviewIds(){
- return plan.filter(x=>!x.paused).sort((a,b)=>a.slot-b.slot).map(x=>x.id)
+function myQuestionRows(){
+ return plan.filter(x=>!x.paused).sort((a,b)=>a.slot-b.slot)
+}
+function reviewIds(){return myQuestionRows().map(x=>x.id)}
+// Order only the supplied subset. Historical prompts stay after the current plan.
+function inQuestionOrder(ids){
+ const remaining=new Set(ids)
+ const active=reviewIds().filter(id=>remaining.delete(id))
+ return [...active,...remaining]
 }
 function reviewItems(){
  const ids=reviewIds(),inUse=new Set(ids)
@@ -315,7 +322,7 @@ function rateRow(id,s){
 }
 function checkInReview(ds){
  const scheduled=scheduledIds(ds)
- const items=plan.filter(x=>!x.paused).map(x=>({id:x.id,stats:responseStats(x.id,ds,scheduled)}))
+ const items=reviewIds().map(id=>({id,stats:responseStats(id,ds,scheduled)}))
  if(!items.length)return `<section class="card emptyRates"><p>${L('使用中の質問はありません。','No active prompts.')}</p>
  ${btn(L('質問を選ぶ','Choose prompts'),'openPlan()','primary space')}</section>`
  return `<section class="card rates">${rangeTabs()}

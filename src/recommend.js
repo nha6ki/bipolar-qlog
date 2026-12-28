@@ -81,7 +81,7 @@ function questionHeader(heading,action,sorting=false){
 }
 function planPage(){
  const sorting=mode===5
- const rows=plan.filter(x=>!x.paused).sort((a,b)=>a.slot-b.slot)
+ const rows=myQuestionRows()
  const paused=plan.filter(x=>x.paused)
  const reorder=rows.some((x,i)=>rows[i-1]?.slot===x.slot)
  const count=rows.length+L('問',rows.length===1?' prompt':' prompts')

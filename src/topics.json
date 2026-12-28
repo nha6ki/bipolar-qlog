@@ -5,7 +5,7 @@
     "hint":["眠りの質・眠気・活力","Rest, sleepiness and energy"],
     "reason":"睡眠時間と翌日の実感を見比べる。短い睡眠での充足感と、眠れない時間や予定による制約をそれぞれ記録できる。",
     "groups":[
-      ["昨夜の眠りと今日の調子","Last night and today","SL01 SL11 SL12 SL20 EN01"],
+      ["昨夜の眠りと今日の調子","Last night and today","SL01 SL11 SL12 SL22 SL20 EN01"],
       ["寝つきと夜中の目覚め","Falling and staying asleep","SL06 SL07 SL08 SL10 DG10"],
       ["睡眠の長さと眠れなかった理由","Sleep duration and limitations","SL13 SL14 SL15 SL16"],
       ["昼寝・就寝前の行動・カフェイン","Naps, bedtime habits and caffeine","SL19 DG09 SL17 FD06 FD07"],
@@ -45,7 +45,7 @@
     "reason":"活動の量、仕事や家事の進めやすさ、休息を取れたかを比較する。作業量だけで負担を判断しない。",
     "groups":[
       ["活動量と休めた実感","Activity and rest","AC02 AC12 EN02 EX10 EN09"],
-      ["外出と運動","Going out and exercise","EX01 EX03 EX02 EX04 EX06 EX07"],
+      ["外出と運動","Going out and exercise","EX01 EX03 EX12 EX02 EX04 EX06 EX07"],
       ["仕事・学業と家事","Work, study and chores","WK02 WK03 WK01 DL09 DL01 WK12"],
       ["予定の詰まり具合と休憩","Plans and breaks","AC06 AC08 EN10 EX09 EN11"]
     ]
@@ -118,7 +118,7 @@
     "groups":[
       ["定期薬と頓服の記録","Regular and as-needed medication","MD01 MD03 MD06"],
       ["飲み忘れと管理の負担","Remembering and managing doses","MD02 MD05 MD07 MD09"],
-      ["気になる体調","How you feel physically","PH13 PH01 PH02 PH07 PH05 SL20"],
+      ["気になる体調","How you feel physically","PH13 PH01 PH02 PH07 PH05 PH14 SL20"],
       ["処方の変更と次の相談","Prescription changes and questions","MD08 MD11"]
     ]
   }

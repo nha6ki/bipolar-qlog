@@ -199,7 +199,7 @@ def revise(bank):
   if q['answer']['ja']=='自由記述':q['values']={'ja':'1,000文字まで','en':'Up to 1,000 characters'}
   if q['answer']['ja']=='時刻' and i not in ('SL04','SL05'):
    q['values']={'ja':'記録日の時刻（時・分）','en':'Time on entry date (HH:mm)'}
- assert len(bank)==len(by_id)==274
+ assert len(bank)==len(by_id)==277
  for lang in ('ja','en'):
   assert len({q['question'][lang] for q in bank})==len(bank)
 
@@ -272,7 +272,7 @@ def consolidate(bank):
   ('PS02','no_change','変化に気づかなかった','I noticed no change')]:
   d[key]['absence']=dict(code=code,**both(ja,en))
  active={q['id'] for q in bank}
- assert len(bank)==len(active)==260 and len(old)==14
+ assert len(bank)==len(active)==263 and len(old)==14
  assert all(not q['condition'] or q['condition']['parent'] in active for q in bank)
  reasons['AX']='強い恐怖を感じた回数を0回から記録。心配や焦りとは別に扱う。'
  reasons['CP']='試した方法を一度に選択。役立ち方だけでも記録できる。'
@@ -379,8 +379,8 @@ p.why{color:#193f3a;margin-bottom:6px}article small{display:block;color:#805823;
 form{flex-wrap:wrap;z-index:1}select{max-width:31%}input{min-width:100px}
 @media(max-width:760px){form a{display:none}input{flex:1 0 70%}output{order:1}select{order:2;max-width:100%;width:40%;flex:auto}section,article{scroll-margin:128px}}
 </style>
-<header id="top"><small>BIPOLAR Q-LOG　 /　 W5.69</small><h1>日々の質問の分類とおすすめ</h1>
-<p>23カテゴリ・全260問　｜　関連カテゴリあり """+str(cross)+"""問　｜　主カテゴリ変更 """+str(moved)+"""問</p></header>
+<header id="top"><small>BIPOLAR Q-LOG　 /　 W5.76</small><h1>日々の質問の分類とおすすめ</h1>
+<p>23カテゴリ・全263問　｜　関連カテゴリあり """+str(cross)+"""問　｜　主カテゴリ変更 """+str(moved)+"""問</p></header>
 <p>各質問を、回答する内容に最も近い主カテゴリに一度だけ掲載しています。関連カテゴリは一緒に探したいテーマを最大2つ選びました。絞り込みではどちらも対象です。関連づけは医学的な因果関係や診断を示しません。定期評価と自作質問は対象外です。</p>
 """+guide+"""<details id="independent"><summary>1問ずつ選ぶときの表示条件</summary>
 <p>追加・休止・再開・時間帯の変更は、選んだ1問だけに適用します。「眠れない時間があったか」と「予定で睡眠が限られたか」は、睡眠の長さを問わず回答できます。</p>
@@ -388,7 +388,7 @@ form{flex-wrap:wrap;z-index:1}select{max-width:31%}input{min-width:100px}
 <ul><li>普段より短く眠った日 → 睡眠の充足感</li><li>予定外の購入が1点以上 → 購入額</li><li>カフェイン飲料が1杯以上 → 最後に飲んだ時刻</li><li>対処法を試した日 → 役立ち方</li><li>変化に気づいた日 → 変化の内容</li></ul>
 <p>「飲まなかった」などは回答として数えます。時刻や点数の集計には含めません。購入額の0円は数値として集計します。</p></details>
 <details><summary>過去の統合内容を見る（274問から260問へ）</summary>"""+merger_index(old)+"""</details><details><summary>主カテゴリ別の目次</summary><nav>"""+''.join(links)+"""</nav></details>
-<form onsubmit="return false"><input type="search" placeholder="質問文・分類・ID" aria-label="質問を検索"><select aria-label="カテゴリ"><option value="">全カテゴリ</option>"""+options+"""</select><select aria-label="表示範囲"><option value="all">全項目</option><option value="rec">おすすめの質問</option><option value="cross">関連カテゴリあり</option><option value="moved">主カテゴリ変更</option><option value="merge">統合した質問</option><option value="words">質問文を改訂</option><option value="cond">組み合わせで分岐</option></select><output aria-live="polite">260問</output><a href="#top">先頭へ</a></form>
+<form onsubmit="return false"><input type="search" placeholder="質問文・分類・ID" aria-label="質問を検索"><select aria-label="カテゴリ"><option value="">全カテゴリ</option>"""+options+"""</select><select aria-label="表示範囲"><option value="all">全項目</option><option value="rec">おすすめの質問</option><option value="cross">関連カテゴリあり</option><option value="moved">主カテゴリ変更</option><option value="merge">統合した質問</option><option value="words">質問文を改訂</option><option value="cond">組み合わせで分岐</option></select><output aria-live="polite">263問</output><a href="#top">先頭へ</a></form>
 <main>"""+''.join(sections)+"""</main>
 <script>
 const form=document.querySelector('form'),[term,cat,mode,total]=form.elements

@@ -75,7 +75,7 @@ function openChecks(){
   <label>${L('確認結果（日英）','Results in both languages')}<textarea id="checkResult" rows="5" readonly></textarea></label>
   <small>${L('記号の「—」は未確認です。日誌の回答やメモは含みません。機種・OS・ブラウザーの版と気づいた点は別途添えてください。','A dash means untested. No entries or notes are included. Add the device, OS, browser version and comments separately.')}</small>
   ${btn(L('結果のテキストを選択','Select results for copying'),"selectCheckText()",'secondary')}
-  <details><summary>${L('開発用の質問仕様','Question specification for development')}</summary><p class="sub">${L('組み込み260問のID・型・単位・選択肢・条件を収録。回答と自作質問は含みません。','IDs, types, units, choices and conditions for 260 built-ins. No answers or custom prompts.')}</p>${btn('JSON · '+contractVersion,'downloadContract()','outline')}</details>
+  <details><summary>${L('開発用の質問仕様','Question specification for development')}</summary><p class="sub">${L('組み込み263問のID・型・単位・選択肢・条件を収録。回答と自作質問は含みません。','IDs, types, units, choices and conditions for 263 built-ins. No answers or custom prompts.')}</p>${btn('JSON · '+contractVersion,'downloadContract()','outline')}</details>
   ${btn(L('閉じて試す','Close and test'),'closeSheet()','primary')}</div>`)
  refreshChecks()
 }

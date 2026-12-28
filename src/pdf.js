@@ -29,12 +29,19 @@ function pdfTools(c){
  }
  return {text,rect,wrap}
 }
+// Leave the middle of the line clear for the demo notice and page number.
+function pdfReportHeading(r,{rect,text,ink,green},left,right){
+ rect(left,28,5,25,green)
+ text(L('診察用レポート','Appointment report'),left+14,48,21,ink,true)
+ text(r.period,right,47,17,ink,true,'right')
+ rect(left,61,right-left,1,'#b6cec8')
+}
 function pdfBlob(r,detailed=false){
  return pdfDocument(r,detailed).blob()
 }
 // Plan page breaks once. The viewer only paints opened pages. Saving uses their exact JPEGs.
 function pdfDocument(r,detailed=false){
- const paper=document.createElement('canvas'),W=794,H=1123,edge=50,end=1040
+ const paper=document.createElement('canvas'),W=794,H=1123,edge=34,startY=91,end=H-34
  paper.width=W*2;paper.height=H*2
  const c=paper.getContext('2d',{alpha:false})
  c.scale(2,2)
@@ -65,7 +72,7 @@ function pdfDocument(r,detailed=false){
   if(g.sleepClock){
    words.push(L('就寝・起床時刻（起床日ごと）','Bedtime and wake time (by wake date)'))
    words.push(g.sleepClock.spans.map((p,i)=>g.stats.ds[i]+'  '+(p?sleepDisplay(p.v):'—')).join('\n'))
-   commands.push(()=>pdfSleepPlot(g,tools,detailed?68:50,left,right,chartEnd+52,bottom))
+   commands.push(()=>pdfSleepPlot(g,tools,detailed?48:40,left,right,chartEnd+52,bottom))
   }
  }
  const scorePlot=(p,dates,...args)=>{
@@ -76,16 +83,9 @@ function pdfDocument(r,detailed=false){
  let y
  function start(){
   rect(0,0,W,H,'white')
-  rect(edge,44,10,28,green)
-  text('Bipolar Q-Log',edge+22,66,23,ink,true)
-  text(L('診察用レポート','Appointment report'),W-edge,65,18,green,true,'right')
-  text(r.period,edge,100,16,muted)
-  text(reportCounts(r,true),W-edge,100,15,muted,false,'right')
-  rule(117)
-  rule(1061)
-  text(L('体験版  ·  架空の記録','Demo  ·  Fictional entries'),edge,1089,14,muted)
-  text(String(pages.length+1),W-edge,1089,14,muted,true,'right')
-  y=142
+  pdfReportHeading(r,{rect,text,ink,green},edge,W-edge)
+  text(reportCounts(r,true),edge,80,14,muted)
+  y=startY
  }
  function finish(){
   if(pages.length>=120)throw new RangeError('Report exceeds 120 pages')
@@ -107,6 +107,15 @@ function pdfDocument(r,detailed=false){
   return page.bytes
  }
  function result(){
+  // Page count is final here. Use the existing header, without reserving footer space.
+  const sample=L('体験版  ·  架空の記録','Demo  ·  Fictional entries')
+  pages.forEach((page,i)=>{
+   const position=pages.length>1?(i+1)+' / '+pages.length:''
+   const mark=[sample,position].filter(Boolean).join('   ·   ')
+   if(!mark)return
+   page.words.unshift(mark)
+   page.commands.push(()=>tools.text(mark,W/2,46,13,muted,false,'center'))
+  })
   return {
    count:pages.length,
    description:i=>pages[i].words.join(' · '),
@@ -116,35 +125,53 @@ function pdfDocument(r,detailed=false){
   }
  }
  function next(){finish();start()}
- function section(g,continued=false){
-  const s=g.stats,hasPlot=!continued&&(s.n||g.rows.length),info=pdfDiaryInfo(g)
-  const title=wrap(g.label+(continued?L('（続き）',' (continued)'):''),674,18,true)
-  const value=hasPlot?pdfStatLines(g,info.value,wrap,199,18):[]
-  const block=hasPlot?pdfSleepHeight(g)+Math.max(g.trend.sleepBands?.length===2?292:155,105+value.length*26+(s.extraCoverage?22:0),(g.trend.lanes?.length||0)*20+45):0
-  // Keep short tables with the plot when they fit on a fresh page.
-  const header=title.length*27+block+(hasPlot?48:39)
-  const rows=!continued&&g.rows.length<=14?g.rows.reduce((n,row)=>n+10+24*wrap(row.text,524).length,0):0
-  const need=header+(rows&&header+rows<=end-142?rows:34)
-  if(y+need>end)next()
-  title.forEach(line=>{text(line,edge,y+19,18,ink,true);y+=27})
-  y+=6
-  if(hasPlot){
-   rect(edge,y,694,block,'#eff7f4')
-   text(info.head,68,y+34,15,muted)
-   value.forEach((line,i)=>text(line,68,y+68+i*26,18,green,true))
-   text(s.coverage,68,y+75+value.length*26,14,muted)
-   if(s.extraCoverage)text(s.extraCoverage,68,y+97+value.length*26,14,muted)
-   diaryPlot(g,388,719,y+18,y+block-34)
-   y+=block+9
+ // Lay out short answers in pairs, keeping full dates and the original reading order.
+ // A single long answer or explicit line break switches the whole group to full width.
+ const contentW=W-edge*2,half=contentW/2,datePad=11,answerPad=121,lineH=29
+ function tableRows(g){
+  const paired=g.rows.length>=4&&g.rows.every(row=>
+   wrap(row.d,answerPad-datePad-6,15).length===1&&wrap(row.text,half-answerPad-10).length===1)
+  const rows=[]
+  if(paired){
+   for(let i=0;i<g.rows.length;i+=2)rows.push(g.rows.slice(i,i+2))
+  }else{
+   for(const row of g.rows){
+    const lines=wrap(row.text,contentW-answerPad-12)
+    lines.forEach((line,i)=>rows.push([{d:row.d,text:line,first:i===0,more:i<lines.length-1}]))
+   }
   }
-  rect(edge,y,694,33,'#e1efea')
-  text(L('日付','Date'),62,y+22,14,ink,true)
-  text(L('記録','Entry'),208,y+22,14,ink,true)
-  y+=33
+  return {paired,rows}
+ }
+ function section(g,table,continued=false){
+  const s=g.stats,hasPlot=!continued&&(s.n||g.rows.length),info=pdfDiaryInfo(g)
+  const title=wrap(g.label+(continued?L('（続き）',' (continued)'):''),contentW-8,18,true)
+  const value=hasPlot?pdfStatLines(g,info.value,wrap,199,18):[]
+  const block=hasPlot?pdfSleepHeight(g)+Math.max(g.trend.sleepBands?.length===2?292:136,105+value.length*26+(s.extraCoverage?22:0),(g.trend.lanes?.length||0)*20+45):0
+  const head=title.length*26+4+block+(hasPlot?6:0)+lineH
+  const tableH=table.rows.length*lineH
+  const stay=!continued&&g.rows.length<=14&&head+tableH<=end-startY
+  if(y>startY&&y+head+(stay?tableH:lineH)>end)next()
+  title.forEach(line=>{text(line,edge,y+19,18,ink,true);y+=26})
+  y+=4
+  if(hasPlot){
+   rect(edge,y,contentW,block,'#eff7f4')
+   text(info.head,48,y+28,15,muted)
+   value.forEach((line,i)=>text(line,48,y+60+i*26,18,green,true))
+   text(s.coverage,48,y+72+value.length*26,14,muted)
+   if(s.extraCoverage)text(s.extraCoverage,48,y+94+value.length*26,14,muted)
+   diaryPlot(g,368,738,y+22,y+block-32)
+   y+=block+6
+  }
+  rect(edge,y,contentW,lineH,'#e1efea')
+  for(const x of table.paired?[edge,edge+half]:[edge]){
+   text(L('日付','Date'),x+datePad,y+20,14,ink,true)
+   text(L('記録','Entry'),x+answerPad,y+20,14,ink,true)
+  }
+  y+=lineH
  }
  function drawScaleTrend(t){
   const n=t.dates.length,bds=t.id==='bdsx',colors=[green,'#41689d','#89538b','#9d5a20']
-  const heading=wrap(t.label,680,15),estimated=t.dates.some(d=>d.estimated)
+  const heading=wrap(t.label,contentW-10,15),estimated=t.dates.some(d=>d.estimated)
   const band=bds?92:130
   const header=(continued=false)=>{
    text(t.title+(continued?L('（続き）',' (continued)'):''),edge,y+19,18,ink,true)
@@ -159,28 +186,28 @@ function pdfDocument(r,detailed=false){
   const tableHead=bds?12+18*Math.max(...columns.map(lines=>lines.length)):0
   const col=k=>288+k*128
   function tableHeader(){
-   rect(edge,y,694,tableHead,'#e8f1ee')
+   rect(edge,y,contentW,tableHead,'#e8f1ee')
    text(L('回答日時','Recorded at'),60,y+tableHead/2+5,14,ink,true)
    columns.forEach((lines,k)=>lines.forEach((line,j)=>
     text(line,col(k),y+tableHead/2+5+18*(j-(lines.length-1)/2),13,colors[k],true,'center')))
    y+=tableHead
   }
-  const details=bds?[]:t.details.map(d=>wrap(d,674,15))
+  const details=bds?[]:t.details.map(d=>wrap(d,contentW-10,15))
   const height=28+heading.length*22+38+t.plots.length*band+(bds?48:32)+tableHead+(estimated?23:0)
   const blocks=bds?Array(n).fill(35):details.map(lines=>lines.length*22+14)
   const full=height+blocks.reduce((sum,h)=>sum+h,0)
-  if(y+(full<=end-142?full:height+blocks[0])>end)next()
+  if(y+(full<=end-startY?full:height+blocks[0])>end)next()
   header()
   text(n===1?L('得点','Score'):L('得点の推移','Score trend'),edge,y+23,16,green,true)
   text(reportChartCaption(t),W-edge,y+23,14,muted,false,'right')
   y+=38
   t.plots.forEach((p,k)=>{
    const color=colors[k]
-   rect(edge,y,694,band-2,'#f2f7f6')
+   rect(edge,y,contentW,band-2,'#f2f7f6')
    const lines=wrap(p.name,235,15,true)
    lines.forEach((line,j)=>text(line,64,y+band/2-8+(j-lines.length+1)*19,15,ink,true))
    text(plotNumber(t.dates.at(-1),p.values.at(-1))+' / '+p.max,64,y+band/2+21,18,color,true)
-   scorePlot(p,t.dates,342,720,y+26,y+band-10,color,
+   scorePlot(p,t.dates,335,732,y+26,y+band-10,color,
     {showDates:k===t.plots.length-1,clock:bds,background:'#f2f7f6'})
    y+=band
   })
@@ -198,7 +225,7 @@ function pdfDocument(r,detailed=false){
   details.forEach((lines,i)=>{
    if(y+blocks[i]>end){next();header(true)}
    rule(y);y+=6
-   for(const line of lines){text(line,60,y+16,15);y+=22}
+   for(const line of lines){text(line,edge+5,y+16,15);y+=22}
    y+=8
   })
   y+=18
@@ -210,7 +237,7 @@ function pdfDocument(r,detailed=false){
  start()
  if(r.note){
   let first=true
-  const lines=wrap(r.note,668)
+  const lines=wrap(r.note,contentW-8)
   for(let n=0;n<lines.length;){
    if(!first)next()
    text(L('相談メモ','Discussion note')+(first?'':L('（続き）',' (continued)')),edge,y+18,18,green,true)
@@ -220,17 +247,22 @@ function pdfDocument(r,detailed=false){
   }
  }
  for(const g of r.groups){
-  section(g)
-  for(const row of g.rows){
-   const lines=wrap(row.text,524)
-   for(let i=0;i<lines.length;){
-    if(y+34>end){next();section(g,true)}
-    text(row.d,62,y+23,15,muted)
-    while(i<lines.length&&y+34<=end){text(lines[i++],208,y+23);y+=24}
-    y+=10;rule(y)
-   }
+  const table=tableRows(g)
+  section(g,table)
+  for(const row of table.rows){
+   const h=row[0].more?24:lineH
+   const newPage=y+h>end
+   if(newPage){next();section(g,table,true)}
+   if(table.paired)rect(edge+half,y,1,h,'#d7e5e0')
+   row.forEach(({d,text:answer,first},i)=>{
+    const x=edge+half*i
+    if(table.paired||first||newPage)text(d,x+datePad,y+20,15,muted)
+    text(answer,x+answerPad,y+20)
+   })
+   y+=h
+   if(!row[0].more)rule(y)
   }
-  y+=23
+  y+=14
  }
  if(r.groups.length&&r.scaleTrends.length)next()
  for(const t of r.scaleTrends)drawScaleTrend(t)

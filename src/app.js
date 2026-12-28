@@ -647,6 +647,11 @@ function listQs(resetPage=false){
  const results=items.filter(q=>!q.retired&&(mode!==2||favs.has(q.id))&&(!category||inCategory(q,category))&&
   (!key||diaryMatch(q,key)))
  const viaRelated=q=>!!category&&primaryCategory(q)!==category
+ // Surface a specific prompt before pages of category-only matches.
+ if(key&&mode!==1){
+  const direct=q=>[...(trendNames[q.id]||[]),...Object.values(q.question),diaryTerms[q.id]||''].some(s=>s.toLowerCase().includes(key))
+  results.sort((a,b)=>Number(direct(b))-Number(direct(a)))
+ }
  const nRelated=results.filter(viaRelated).length
  if(nRelated&&mode!==1)results.sort((a,b)=>Number(viaRelated(a))-Number(viaRelated(b)))
  $('matches').textContent=results.length+L('件',results.length===1?' result':' results')+
