@@ -49,7 +49,7 @@ function compareReading(id,d,scheduled){
   return (!diaryStart||d>=diaryStart)&&scheduled.has(id)?L('未回答','Unanswered'):L('対象外','Not scheduled')
  }
  const text=display(id,answer)
- if(answer.absence||answer.state!=='answered'||inputSpec(get(id)).kind!=='ordinal'||text===String(answer.v))return text
+ if(id==='MO15'||answer.absence||answer.state!=='answered'||inputSpec(get(id)).kind!=='ordinal'||text===String(answer.v))return text
  return answer.v+' · '+text
 }
 // Start on the most recent day with the greatest overlap, unless a date was already chosen.
@@ -195,6 +195,7 @@ function comparePlot(s,left,index,reading,right=25,track=s.id,caption=compareNam
    if(s.bars&&get(id).answer.ja==='日数'&&!Number.isInteger(t.v))continue
    const label=bin?(t.v?L('はい','Yes'):L('いいえ','No')):s.clock?clockLabel(t.v):t.text
    marks+=guide(y(t.v),label)
+   if(id==='MO15'&&t.v===0)marks+='<path d="M'+left+' '+y(0)+'H'+(356-right)+'" stroke="currentColor" opacity=".4"/>'
   }
   let line='',points=''
   a.forEach((v,i)=>{
@@ -291,7 +292,7 @@ function sleepClockPlot(ds,index,left){
 }
 function compareRow(s,ds,index,scheduled,left){
  const {id,i}=s,reading=compareReading(id,ds[index],scheduled),q=get(id)
- const scale=q.answer.ja.includes('段階')?'1–'+q.options.length:
+ const scale=id==='MO15'?signedMood(s.lo)+L(' 〜 ',' to ')+signedMood(s.hi):q.answer.ja.includes('段階')?'1–'+q.options.length:
   ['SL21','SL01'].includes(id)||compareName(id).endsWith(E(unit(q)))?'':unit(q)
  const absent=q.absence?ds.filter(d=>answeredOn(id,d)&&last(id,d).absence).length:0
  const note=absent?'<small>'+absenceSummary(q,absent)+'</small>':''

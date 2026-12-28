@@ -1,5 +1,5 @@
 // Standard questionnaires are fixed, optional and independent of the daily bank.
-const webVersion='W5.76'
+const webVersion='W5.78'
 const instruments=@SCALES@
 const scales=instruments.forms
 const moodForms=['phq4','phq9','gad7']
@@ -407,7 +407,7 @@ function appendixOptions(counts=reportScaleCounts()){
   <span>${E(scaleTitle(id))}</span><small>${count+L('件',count===1?' result':' results')}</small></label>`
  }).join('')
  return `<section id="reportScales" aria-labelledby="reportScalesTitle">
- <h2 id="reportScalesTitle" class="flex">${I('chart',21)}${L('評価尺度','Assessment scales')}</h2>
+ ${reportBulkHeader(true)}
  <div class="diaryPicks">${choices}</div></section>`
 }
 function setScaleSelection(id,checked){

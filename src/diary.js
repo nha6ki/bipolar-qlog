@@ -1,6 +1,6 @@
 // Search terms describe the prompts. Answers are never searched.
 const diaryTerms={
- MO01:'気分の落ち込み 抑うつ ゆううつ 憂うつ',MO02:'気分の高まり 高揚感',MO03:'いらいら いら立ち 苛立ち',
+ MO15:'気分 ± プラスマイナス 気分の波 気分の上下 mood mood rating bipolar mood',MO01:'気分の落ち込み 抑うつ ゆううつ 憂うつ',MO02:'気分の高まり 高揚感',MO03:'いらいら いら立ち 苛立ち',
  AX02:'そわそわ',AX04:'焦燥感',EN01:'元気 エネルギー',EN02:'疲労感',EN03:'やる気',
  CO01:'頭の回転',CO04:'考えが止まらない',CO05:'反すう 反芻 同じ考え',CO09:'物忘れ',
  SL01:'睡眠時間 手入力 実睡眠 自動計算 automatic sleep',SL21:'就寝時刻 起床時刻 就床 離床 寝た時間 起きた時間 bedtime wake time',
@@ -36,7 +36,13 @@ function inputLabel(q){
 }
 function diaryContext(q){
  const tips=[]
+ if(date!==today&&!custom[q.id]&&q.timing.ja!=='週1回'){
+  if(q.question.ja.startsWith('昨夜'))tips.push(L(fmt(date)+'に起きる前の夜について答えてください。','“Last night” refers to the sleep ending on '+fmt(date)+'.'))
+  else if(q.question.ja.startsWith('今朝'))tips.push(L('「今朝」は'+fmt(date)+'の朝です。','“This morning” refers to the morning of '+fmt(date)+'.'))
+  else if(q.question.ja.startsWith('今日'))tips.push(L(fmt(date)+'の一日を振り返ってください。','Answer for '+fmt(date)+'.'))
+ }
  if(q.timing.ja==='週1回'&&q.id!=='MD09'&&!custom[q.id])tips.push(fmt(shift(date,-6))+' – '+fmt(date))
+ if(q.id==='MO15')tips.push(L('− は落ち込み、＋ は高ぶり、0 はいつもどおりです。','− means lower, + means higher and 0 means your usual mood.'))
  if(q.hint)tips.push(txt(q.hint))
  return tips.length?'<small class="diaryContext">'+tips.join('<br>')+'</small>':''
 }
@@ -46,7 +52,7 @@ function diaryChoices(q){
  return '<div class="diaryChoices'+(q.id==='CP02'?' copingChoices':'')+'">'+q.options.map(o=>{
   const wording=q.id==='SL14'&&standalone(q,date)?
    (o.code==='yes'?L('短かったが、十分眠れた','Less sleep, but enough'):L('短く、十分には眠れなかった','Less sleep, and not enough')):txt(o)
-  const label=(ordinal?'<b class="choiceNumber">'+E(o.code)+'</b>':'')+'<span>'+wording+'</span>'
+  const label=(ordinal?'<b class="choiceNumber">'+E(q.id==='MO15'?signedMood(o.code):o.code)+'</b>':'')+'<span>'+wording+'</span>'
   return btn(label+'<span class="spacer"></span><span class="tick"></span>',"choose('"+q.id+"','"+o.code+"')",'option','data-opt="'+o.code+'"')
  }).join('')+'</div>'
 }

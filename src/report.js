@@ -15,7 +15,12 @@ function editReportMemo(value){
  }
  $('includeMemo').disabled=!value.trim()
 }
-function clearScope(){
+// Initialize each new range once. An explicit clear must survive navigation.
+let reportDefaultPending=true
+const approvedReportIds=new Set()
+function clearScope(defaultAll=false){
+ reportDefaultPending=defaultAll
+ approvedReportIds.clear()
  releasePdf()
  reportSet.clear();reportScaleIds.clear();reportMode='summary'
  includeNote=false
@@ -32,7 +37,7 @@ function reportStats(id,ds,kind,scheduled){
  if(additional>0)stats.extraCoverage=L('予定外の記録 '+additional+'日','Unscheduled: '+additional+(additional===1?' day':' days'))
  if(kind==='ordinal'&&stats.n){
   const values=stats.a.filter(v=>v!=null)
-  if(values.length)return {...stats,head:L('最小 – 最大','Min – max'),value:Math.min(...values)+' – '+Math.max(...values)+' / '+stats.hi}
+  if(values.length)return {...stats,head:L('最小 – 最大','Min – max'),value:id==='MO15'?signedMood(Math.min(...values))+L(' 〜 ',' to ')+signedMood(Math.max(...values)):Math.min(...values)+' – '+Math.max(...values)+' / '+stats.hi}
  }
  return stats
 }
@@ -70,8 +75,8 @@ function reportPeriod(){
 function setReportPeriod(end,n){
  if(!Number.isInteger(n)||n<1||n>90||end>today||end<shift(today,-89)||reportEnd===end&&n===reportDays)return
  const changed=reportSet.size||reportScaleIds.size||includeNote
- if(changed&&!confirm(L('期間を変更すると掲載の選択が解除されます。メモは下書きに残ります。変更しますか？','Changing the date range will clear your selections and keep your note as a draft. Continue?')))return
- reportDays=n;reportEnd=end;clearScope();render()
+ if(changed&&!confirm(L('期間を変更すると、日々の記録は全選択、評価尺度は全解除になります。メモは下書きに戻ります。変更しますか？','Change the date range? All daily entries will be selected, all assessment scales cleared and your note kept as a draft.')))return
+ reportDays=n;reportEnd=end;clearScope(true);render()
  $('reportPeriod')?.focus?.({preventScroll:true})
 }
 function changeReport(i){setReportPeriod(reportEnd,reviewRanges[i])}
@@ -90,14 +95,51 @@ function reportChoices(ids){
   `<details class="pastPicks" ${other.some(id=>reportSet.has(id))?'open':''}>
   <summary>${L('現在使っていない質問','Inactive prompts')}<small id="pastCount"></small>${I('down',16)}</summary>${past}</details>`:past)
 }
+function selectDailyEntries(ids){
+ reportDefaultPending=false
+ for(const id of ids)reportSet.add(id)
+}
+function bulkReport(all){
+ if(all)selectDailyEntries(reportIds())
+ else{
+  reportDefaultPending=false
+  reportSet.clear()
+  approvedReportIds.clear()
+ }
+ render()
+ $(all?'allReport':'clearReport')?.focus?.({preventScroll:true})
+}
+function bulkScales(all){
+ reportScaleIds.clear()
+ if(all)for(const id of reportScaleCounts().keys())reportScaleIds.add(id)
+ render()
+ $(all?'allScales':'clearScales')?.focus?.({preventScroll:true})
+}
+function reportBulkHeader(isScale,empty=false){
+ const title=isScale?L('評価尺度','Assessment scales'):L('日々の記録','Daily entries')
+ const labelId=isScale?'reportScalesTitle':'reportDailyTitle'
+ const action=isScale?'bulkScales':'bulkReport',suffix=isScale?'Scales':'Report'
+ const control=(all,label)=>btn(label,action+'('+all+')','link','id="'+(all?'all':'clear')+suffix+'"'+(empty?' disabled':''))
+ return `<div class="between reportBulk">
+ <h2 id="${labelId}" class="flex">${I(isScale?'chart':'list',21)}${title}</h2>
+ <div role="group" aria-labelledby="${labelId}">
+ ${control(true,L('全選択','Select all'))}
+ ${control(false,L('全解除','Clear all'))}</div></div>`
+}
+function approveReportItem(id){
+ if(!get(id).confirm_export||approvedReportIds.has(id))return true
+ if(!confirm(L('この項目の内容を出力対象にしますか？','Include this sensitive item in the report?')+'\n'+name(id)+(get(id).detail?L('（任意の詳細を含む）',' (including optional details)'):'')))return false
+ approvedReportIds.add(id)
+ return true
+}
 function reportPage(){
  const ids=reportIds(),counts=reportScaleCounts()
+ if(reportDefaultPending&&ids.length)selectDailyEntries(ids)
  return title(L('診察用レポート','Appointment report'),L('診察で見せたい記録を選ぶと、プレビューが更新されます。','Select entries to update the report preview.'))+`
  <div id="reportEditor" role="region" aria-label="${L('掲載する記録の選択','Report selection')}" tabindex="-1">${reportPeriod()}</div>
  <div class="cols reportLayout">
  <section class="card reportSetup${ids.length+counts.size>9?' manyPicks':''}">
- <div class="between"><h2 class="flex">${I('list',21)}${L('日々の記録','Daily entries')}</h2>
- ${btn(L('すべて解除','Clear all'), "clearScope();render();document.getElementById('reportPeriod').focus()",'link','id="clearReport" hidden')}</div>
+ ${reportBulkHeader(false,!ids.length)}
  ${btn(I('doc',17)+L('プレビューを見る','View preview'),"jumpReport('previewCard')",'secondary reportJump','id="reportJump" hidden')}
  <div class="diaryPicks">${reportChoices(ids)}</div>
  ${appendixOptions(counts)}
@@ -124,11 +166,10 @@ function jumpReport(id){
  target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
 }
 function toggleReport(box,id){
- if(box.checked&&get(id).confirm_export&&!confirm(L('この項目の内容を出力対象にしますか？','Include this sensitive item in the report?')+'\n'+name(id)+(get(id).detail?L('（任意の詳細を含む）',' (including optional details)'):''))){
-  box.checked=false;reportSet.delete(id)
- }
+ reportDefaultPending=false
+ if(box.checked&&!approveReportItem(id))box.checked=false
  if(box.checked)reportSet.add(id)
- else reportSet.delete(id)
+ else{reportSet.delete(id);approvedReportIds.delete(id)}
  reportPreview()
 }
 function reportPreview(){
@@ -143,7 +184,8 @@ function reportPreview(){
   L('質問の自由記述や任意の詳細は掲載しません。','Written answers and optional details are omitted.')
  $('pdf').disabled=$('printButton').disabled=true
  $('exportButtons').hidden=$('exportHint').hidden=$('exportSummary').hidden=empty
- $('clearReport').hidden=empty&&!includeNote
+ $('clearReport').disabled=!r.groups.length
+ if($('clearScales'))$('clearScales').disabled=!r.supplements.length
  $('reportJump').hidden=empty
  $('print').innerHTML=''
  const active=new Set(reviewIds()),past=r.groups.filter(g=>!active.has(g.id)).length

@@ -12,7 +12,7 @@ a=json.loads(p.read_text())
 assert len(a)==273
 a.extend(json.loads(Path('src/daily-additions.json').read_text()))
 ids={x['id'] for x in a}
-assert len(ids)==len(a)==276 and sum(bool(q['condition']) for q in a)==12
+assert len(ids)==len(a)==277 and sum(bool(q['condition']) for q in a)==12
 assert all(not q['condition'] or q['condition']['parent'] in ids for q in a)
 # Single-level conditions only. A parent depending on a child or another
 # parent would require transitive invalidation and a different counting rule.
@@ -45,6 +45,8 @@ diary=runpy.run_path('src/diary.py')
 diary['revise'](a)
 previous=copy.deepcopy(a)
 legacy=diary['consolidate'](a)
+# Apply only to active diary prompts. Keep the import, retired items and scales intact.
+diary['apply_recall'](a,json.loads(read('recall.json')))
 # The original category labels form a bilingual dictionary. Never infer
 # current membership from the identifier or change it to move a prompt.
 labels={q['id'][:2]:q['category'] for q in previous}

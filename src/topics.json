@@ -16,9 +16,9 @@
     "key":"mood", "icon":"heart",
     "title":["気分の波を追う","Mood over time"],
     "hint":["落ち込み・高ぶり・一日の変動","Lows, highs and daily swings"],
-    "reason":"落ち込みと高ぶりを別々に記録し、一日の中での変動や同時に感じたことも選べるようにする。",
+    "reason":"気分を一問または個別に記録し、一日の中での変動や同時に感じたことも選べるようにする。",
     "groups":[
-      ["気分の強さと一日の振れ幅","Mood and daily swings","MO01 MO02 MO10 MO03 EN01"],
+      ["気分の強さと一日の振れ幅","Mood and daily swings","MO15 MO01 MO02 MO10 MO03 EN01"],
       ["同時に感じたこと・直前の行動","Overlapping feelings and context","MO11 MO12 MO14"],
       ["気持ちの変化","Feelings","MO04 MO05 MO07 MO08"],
       ["意欲と楽しみ","Motivation and enjoyment","EN03 EN08 QL01"],

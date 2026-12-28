@@ -130,5 +130,69 @@
   "confirm_export": true,
   "s02_id": "",
   "entry": false
+ },
+ {
+  "id": "MO15",
+  "question": {
+   "ja": "今の気分は、いつもと比べてどうですか？",
+   "en": "How is your mood right now compared with usual?"
+  },
+  "category": {
+   "ja": "気分と感情",
+   "en": "Mood and emotions"
+  },
+  "answer": {
+   "ja": "7段階",
+   "en": "7-point scale"
+  },
+  "timing": {
+   "ja": "今の状態",
+   "en": "Right now"
+  },
+  "values": {
+   "ja": "とても落ち込んでいる／落ち込んでいる／少し落ち込んでいる／いつもどおり／少し高ぶっている／高ぶっている／とても高ぶっている",
+   "en": "Much lower／Lower／A little lower／As usual／A little higher／Higher／Much higher"
+  },
+  "options": [
+   {
+    "code": "-3",
+    "ja": "とても落ち込んでいる",
+    "en": "Much lower"
+   },
+   {
+    "code": "-2",
+    "ja": "落ち込んでいる",
+    "en": "Lower"
+   },
+   {
+    "code": "-1",
+    "ja": "少し落ち込んでいる",
+    "en": "A little lower"
+   },
+   {
+    "code": "0",
+    "ja": "いつもどおり",
+    "en": "As usual"
+   },
+   {
+    "code": "1",
+    "ja": "少し高ぶっている",
+    "en": "A little higher"
+   },
+   {
+    "code": "2",
+    "ja": "高ぶっている",
+    "en": "Higher"
+   },
+   {
+    "code": "3",
+    "ja": "とても高ぶっている",
+    "en": "Much higher"
+   }
+  ],
+  "condition": null,
+  "confirm_export": false,
+  "s02_id": "",
+  "entry": false
  }
 ]

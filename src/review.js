@@ -1,6 +1,6 @@
 // A missing value has no point. Never draw a line across it.
 function chartSpec(values,ds,lo,hi){
- const ticks=[lo,...(hi-lo>1?[(hi+lo)/2]:[]),hi].map(v=>({v,text:number(v)}))
+ const ticks=[lo,...(hi-lo>1?[(hi+lo)/2]:[]),hi].map(v=>({v,text:lo<0&&hi===-lo?signedMood(v):number(v)}))
  const left=Math.max(31,Math.max(...ticks.map(t=>t.text.length))*7.6+10)
  const x=i=>left+(331-left)*(ds.length===1 ? .5 : i/(ds.length-1)),y=v=>124-98*(v-lo)/(hi-lo)
  const dates=ds.map((d,i)=>({i,label:ds.length<=7?dt(d).getDate():d.slice(5).replace('-','/')}))
@@ -37,8 +37,8 @@ function series(id,ds){
  let sleepBands
  const q=get(id),a=ds.map(d=>statValue(id,d)),b=a.filter(x=>x!==null)
  const bin=q.answer.ja==='二択',scale=q.answer.ja.includes('段階')
- const lo=bin||!b.length?0:scale?1:Math.max(0,Math.floor(Math.min(...b)-1))
- const hi=bin||!b.length?1:scale?q.options.length:Math.ceil(Math.max(...b)+1)
+ const lo=scale?Number(q.options[0].code):bin||!b.length?0:Math.max(0,Math.floor(Math.min(...b)-1))
+ const hi=scale?Number(q.options.at(-1).code):bin||!b.length?1:Math.ceil(Math.max(...b)+1)
  let head=bin?L('「はい」の日数','Days with Yes'):scale?L('直近の回答','Latest response'):L('平均','Average')
  let value=!b.length?'':bin?b.filter(Boolean).length+L('日',b.filter(Boolean).length===1?' day':' days'):scale?display(id,{state:'answered',v:String(b.at(-1))}):id==='SL21'?sleepDuration(Math.round(mean(b)*60)):(number(mean(b))+' '+unit(q)).trim()
  if(id==='SL01'&&b.length){

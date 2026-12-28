@@ -31,7 +31,7 @@ function checks(){
       }
     }
   }
-  assert.equal(bank.length,263)
+  assert.equal(bank.length,264)
   assert.equal(bank.filter(q=>q.confirm_export).length,50)
   assert(!['AX10','EX08','IM10'].some(get))
   assert.equal(new Set(bank.map(q=>q.category.ja)).size,23)
@@ -168,8 +168,8 @@ vm.runInNewContext(source+'\n;('+midnightCheck.toString()+')()',{
 function recommendationChecks(){
  let cases=0
  const ids=new Set(goals.flatMap(g=>g[2]))
- assert.equal(ids.size,160)
- assert.deepEqual(goals.map(g=>g[2].length),[23,17,19,23,19,18,22,10,14,16])
+ assert.equal(ids.size,161)
+ assert.deepEqual(goals.map(g=>g[2].length),[23,18,19,23,19,18,22,10,14,16])
  for(const id of ids)assert(get(id)&&!custom[id])
  for(const language of ['ja','en']){
   lang=language;reset();log={};tab=1
@@ -344,7 +344,7 @@ function reviewChecks(){
   toggleReport({checked:false},'SL01')
   assert(!$('pdf').disabled&&!$('printButton').disabled&&!$('preview').innerHTML.includes(question('SL01')))
   toggleReport(yes,'EX01');changeReport(1)
-  assert(!reportSet.size&&!includeNote&&$('pdf').disabled)
+  assert.deepEqual(selectedReport(),reportIds());assert(!includeNote&&!$('pdf').disabled);bulkReport(false)
   assert.equal(reportedNote,'<memo-private>')
   toggleReport(yes,'SL01');$('val').type='number';$('val').value='2.75'
   saveAnswer('SL01','answered');assert(!reportSet.size)
@@ -374,12 +374,12 @@ function reviewChecks(){
 }
 vm.runInNewContext('('+reviewChecks.toString()+')()',context)
 
-// W5.76. An intentional change must update version, expected digest and handoff notes.
+// W5.78. An intentional change must update version, expected digest and handoff notes.
 const {createHash}=await import('node:crypto')
 const spec=vm.runInNewContext('questionContract()',context)
-assert.equal(spec.version,'W5.76')
+assert.equal(spec.version,'W5.78')
 assert.equal(createHash('sha256').update(JSON.stringify(spec)).digest('hex'),
- 'cbf09e0ac3cf4f55323d9c31fa87a986c959fbc0db7eb0fbac96f61bcf86d354')
+ 'dc93fb1061372df68011dbf65d5a74afcd78bdf3c3013d42200ae44b06d239a0')
 const expectedBank=['questions','daily-additions'].flatMap(file=>JSON.parse(fs.readFileSync('src/'+file+'.json','utf8')))
 const webLabels={
  AC12:['主な活動は特になかった','I had no main activity today'],
@@ -394,6 +394,34 @@ for(const [id,[ja,en]] of Object.entries(webLabels)){
  q.values.ja=q.values.ja.replace('該当なし',ja)
  q.values.en=q.values.en.replace('None of these',en)
 }
+// The revised recall period has the same default slot. Codes and polarity stay fixed.
+const recallEdits=JSON.parse(fs.readFileSync('src/recall.json','utf8'))
+const dayIds=expectedBank.filter(q=>q.timing.ja==='今の状態').map(q=>q.id)
+assert.equal(dayIds.length,37)
+for(const id of dayIds){
+ const base=expectedBank.find(q=>q.id===id)
+ assert.deepEqual(Object.keys(recallEdits[id]),['ja','en'])
+ base.timing={ja:'一日の終わり',en:'End of day'}
+}
+const moodBase=expectedBank.find(q=>q.id==='MO15')
+for(const o of moodBase.options)o.ja=o.ja.replace(/いる$/,'いた')
+for(const q of spec.prompts){
+ const {ja,en}=q.question
+ if(q.timing.ja==='一日の終わり'){
+  assert(ja.startsWith(q.id==='RY07'?'今朝':'今日'),q.id)
+  assert(/today|this evening|this morning/i.test(en),q.id)
+  assert(!/right now/i.test(en),q.id)
+ }else if(q.timing.ja==='起床後'){
+  assert(/^(昨夜|今朝)/.test(ja),q.id)
+  assert(/last night|this morning|during the night/.test(en),q.id)
+ }else if(q.timing.ja==='週1回'&&q.id!=='MD09'){
+  assert(ja.startsWith('この7日間')&&en.includes('7 days'),q.id)
+ }
+ for(const [lang,label] of Object.entries(recallEdits[q.id]||{}))assert.equal(q.question[lang],label)
+}
+assert.equal(spec.prompts.filter(q=>q.timing.ja==='一日の終わり').length,199)
+assert.equal(spec.prompts.find(q=>q.id==='MO15').question.ja,'今日の気分は、いつもと比べてどうでしたか？')
+console.log('PASS JA/EN recall for 264 prompts, 37 evening revisions, waking and weekly periods')
 // Compare stable fields, types, schedules, privacy flags and every code against S03-B.
 const archived=vm.runInNewContext('legacyBank',context)
 const original=[...spec.prompts,...archived].filter(q=>q.id!=='SL21')
@@ -483,8 +511,8 @@ function handoffChecks(){
   tab=3
   for(const q of bank) toggleReport({checked:true},q.id)
   const snap=reportSnapshot()
-  assert.equal(snap.rows,263)
-  assert.equal(snap.groups.length,263)
+  assert.equal(snap.rows,264)
+  assert.equal(snap.groups.length,264)
   assert(snap.groups.every(g=>g.rows.length===1))
   for(const k of ['ja','en']){
    lang=k
@@ -493,7 +521,7 @@ function handoffChecks(){
     const {id,rows:[row]}=g,q=get(id),v=expected.get(id)
     const label=id==='SL01'?L('6時間15分（手入力）','6 h 15 min (manual)'):q.options.length?[v].flat().map(code=>q.options.find(o=>o.code===code)[k]).join(L('、',', ')):
      q.answer.ja==='時刻'?v.replace('T',' '):(v+' '+unit(q)).trim()
-    assert.equal(row.text,label,id);assert.equal(g.label,q.question[k],id)
+    assert.equal(row.text,id==='MO15'?signedMood(v)+' · '+label:label,id);assert.equal(g.label,q.question[k],id)
     assert.equal(row.a.state,'answered',id)
    }
   }
@@ -591,6 +619,7 @@ function periodicTests(){
   tab=3;render();assert.equal(eligibleForms(days(date,7)).length,0)
   assert.equal(reportSnapshot().supplements.length,0)
   changeReport(1);assert.equal(eligibleForms(days(date,14)).length,2)
+  assert.equal(reportSnapshot().supplements.length,0);bulkReport(false)
   const plain=reportSnapshot().groups
   setScaleSelection('phq15',true);setScaleSelection('phq9',true)
   assert.equal(reportSnapshot().supplements.length,1)
@@ -599,7 +628,7 @@ function periodicTests(){
   $('pdfMode').value='detail';reportPreview();window.onbeforeprint();assert($('print').innerHTML.includes('printPaper'));assert(pdfView.doc.description(0).includes('1 / 27'))
   assert(!pdfView.doc.description(0).includes(scales.phq9[lang].items[8]))
   setScaleSelection('phq9',false);window.onbeforeprint();assert(!$('print').innerHTML.includes('1 / 27'))
-  setScaleSelection('phq9',true);changeReport(2);assert.equal(reportScaleIds.size,0)
+  setScaleSelection('phq9',true);changeReport(2);assert.equal(reportScaleIds.size,0);bulkReport(false)
   setScaleSelection('phq9',true);setScaleSelection('phq15',true)
   const r=reportSnapshot();assert.equal(r.supplements.length,2)
   for(const a of r.supplements)assert.deepEqual(Object.keys(a),['label','detail'])
@@ -661,6 +690,7 @@ function dmxTests(){
   assert.equal(eligibleForms(days(end,6)).length,0)
   assert.equal(eligibleForms(days(shift(end,-1),7)).length,0)
   tab=3;render()
+  assert(!reportScaleIds.has(id));bulkReport(false)
   const dailyBefore=reportSnapshot().groups
   assert.equal(reportSnapshot().supplements.length,0)
   setScaleSelection(id,true)
@@ -745,6 +775,7 @@ function appearanceTests(){
     new Function(body)
    }
   }
+  assert.deepEqual(selectedReport(),reportIds());bulkReport(false)
   assert($('exportButtons').hidden&&$('exportHint').hidden&&$('exportSummary').hidden)
   assert($('preview').innerHTML.includes('previewPlaceholder'))
   reportSet.add('SL01');reportPreview()
@@ -1036,7 +1067,7 @@ function managementTests(){
   reset();openPlan()
   const daily=todayPage(),entries=JSON.stringify(log)
   const view=()=>$('app').innerHTML
-  assert(view().includes('class="catalog"')&&view().includes('263')&&view().includes('23'))
+  assert(view().includes('class="catalog"')&&view().includes('264')&&view().includes('23'))
   assert(!view().includes('chapter')&&!view().includes('dayProgress')&&!view().includes('7.5'))
   assert(view().includes('newQ()')&&view().includes('changeMode(2)'))
   assert(view().includes(question('SL01'))&&view().includes(txt(get('MO01').answer)))
@@ -1370,11 +1401,11 @@ function activeReviewTests(){
   assert(page().includes('id="scrubUQ1"')&&!page().includes('<Self>'))
   assert.equal($('readingUQ1').textContent,'Example')
   reset();log={};plan=bank.map(q=>item(q.id));openReview()
-  assert.equal(shown().length,263);assert.equal(new Set(shown()).size,263)
+  assert.equal(shown().length,264);assert.equal(new Set(shown()).size,264)
   assert(bank.every(q=>trendName(q.id)&&page().includes(trendName(q.id))))
-  trendPicker();assert.equal((sheet().match(/data-prompt="/g)||[]).length,263);closeSheet()
+  trendPicker();assert.equal((sheet().match(/data-prompt="/g)||[]).length,264);closeSheet()
  }
- console.log('PASS W5.27 JA/EN automatic full comparison, ordering, add/pause/resume, past entries, conditional, weekly, custom, empty and all 263')
+ console.log('PASS W5.27 JA/EN automatic full comparison, ordering, add/pause/resume, past entries, conditional, weekly, custom, empty and all 264')
 }
 vm.runInNewContext('('+activeReviewTests.toString()+')()',context)
 
@@ -1549,7 +1580,7 @@ function allChartTests(){
   assert.equal(clockLabel(constant.hi),'00:30')
   reset()
  }
- console.log('PASS W5.28 JA/EN all 263 answered prompts, midnight, single and multiple choices, explicit none, text, gaps, empty periods and synchronized dates')
+ console.log('PASS W5.28 JA/EN all 264 answered prompts, midnight, single and multiple choices, explicit none, text, gaps, empty periods and synchronized dates')
 }
 vm.runInNewContext('('+allChartTests.toString()+')()',context)
 
@@ -1696,7 +1727,7 @@ function automaticChartTests(){
   assert.equal((page().match(/data-series="/g)||[]).length,4)
   reset()
  }
- console.log('PASS W5.34 JA/EN automatic charts, related overlays, individual bar and dot plots, all 263 prompts, shared and mixed scales, midnight, focus, dates, gaps, text, one day and table')
+ console.log('PASS W5.34 JA/EN automatic charts, related overlays, individual bar and dot plots, all 264 prompts, shared and mixed scales, midnight, focus, dates, gaps, text, one day and table')
 }
 vm.runInNewContext('('+automaticChartTests.toString()+')()',context)
 
@@ -1753,6 +1784,7 @@ function momentTests(){
   assert.equal(eligibleForms([today]).length,2)
   assert.equal(eligibleForms([shift(today,-1)]).length,0)
   tab=3;render()
+  assert(!reportScaleIds.has(id));bulkReport(false)
   const dailyBefore=reportSnapshot().groups
   assert.equal(reportSnapshot().supplements.length,0)
   setScaleSelection(id,true)
@@ -2072,6 +2104,9 @@ function appointmentReportTests(){
  for(const l of ['ja','en']){
   lang=l;bootDemo('?check=all&view=report')
   assert.equal(tab,3)
+  assert.deepEqual(selectedReport(),reportIds())
+  assert.equal(reportScaleIds.size,0)
+  bulkReport(false)
   assert(!reportSet.size&&!reportScaleIds.size&&!includeNote)
   assert.equal(reportCounts(reportSnapshot()),'')
   assert($('exportButtons').hidden&&$('reportJump').hidden)
@@ -2100,10 +2135,10 @@ function appointmentReportTests(){
   applyReviewPeriod()
   assert.equal(range,14);assert.equal(reportDays,40)
   assert.equal(reportSnapshot().ds.length,40)
-  assert(/<\/h2>\s*<div class="diaryPicks">/.test(appendixOptions()))
+  assert(appendixOptions().includes('id="allScales"')&&appendixOptions().includes('id="clearScales"'))
   assert.equal((appendixOptions().match(/type="checkbox"/g)||[]).length,6)
   assert(!appendixOptions().includes('disabled'))
-  assert(!includeNote&&!reportScaleIds.size&&!reportSet.size&&$('pdf').disabled)
+  assert(!includeNote&&reportScaleIds.size===0&&reportSet.size===reportIds().length&&!$('pdf').disabled)
   assert.equal(reportedNote,'<draft>')
   reviewCalendar(true);pickReviewDate(shift(today,-1));closeSheet()
   assert.equal(reportDays,40);assert.equal(date,today)
@@ -2118,10 +2153,42 @@ function appointmentReportTests(){
  console.log('PASS W5.46 JA/EN report ranges, cancellation, selection reset, eligible scales, memo-only, score-only and demo link')
 }
 vm.runInNewContext('('+appointmentReportTests.toString()+')()',context)
+function signedReportTests(){
+ for(const l of ['ja','en']){
+  lang=l;reset();log={};plan=['MO15','PH14'].map(item);reportedNote='DRAFT'
+  date=shift(today,-3)
+  for(const id of ['MO15','MO01','SL02','SL07','RV01'])assert(diaryContext(get(id)).includes(fmt(date)),id)
+  assert(!diaryContext(get('MD09')).includes(fmt(date)))
+  date=today
+  const ds=days(today,7)
+  ds.forEach((d,i)=>log[d+'_MO15']=[{state:'answered',v:String(i-3),at:d+' 20:00'}])
+  log[today+'_PH14']=[{state:'answered',v:'no',at:today+' 20:00'}]
+  reportDays=7;go(3)
+  assert.deepEqual(selectedReport(),['MO15','PH14'])
+  assert.equal(reportSnapshot().note,'')
+  assert.deepEqual(series('MO15',ds).a,[-3,-2,-1,0,1,2,3])
+  assert.equal(reportSnapshot().groups[0].stats.value,L('−3 〜 +3','−3 to +3'))
+  const ask=confirm
+  try{
+   confirm=()=>false
+   assert(!readyPdf());assert(!prepareReportPrint());assert(!approvedReportIds.has('PH14'))
+   confirm=()=>true
+   assert(readyPdf());assert(approvedReportIds.has('PH14'))
+  }finally{confirm=ask}
+  bulkReport(false);go(0);go(3)
+  assert(!reportSet.size&&!reportScaleIds.size&&!readyPdf())
+  bulkReport(true)
+  assert(!approvedReportIds.size&&!includeNote&&reportSet.size===2)
+  reset()
+ }
+ console.log('PASS JA/EN signed endpoints, neutral, default all, clear across tabs, memo exclusion and export consent')
+}
+vm.runInNewContext('('+signedReportTests.toString()+')()',context)
 
 function reportTrendTests(){
  for(const l of ['ja','en']){
   lang=l;bootDemo('?check=all&view=report');changeReport(3)
+  bulkReport(false)
   const empty=reportSnapshot()
   assert.deepEqual(empty.scaleTrends,[])
   for(const id of Object.keys(scaleDisplay))setScaleSelection(id,true)
@@ -2177,7 +2244,7 @@ function reportTrendTests(){
   setScaleSelection('bdsx',true)
   const one=appendixHtml(reportSnapshot())
   assert(!one.includes('<polyline')&&one.includes('20:30')&&!one.includes('08:15'))
-  setReportPeriod(today,90);setScaleSelection('phq15',true)
+  setReportPeriod(today,90);bulkReport(false);setScaleSelection('phq15',true)
   const draft=newForm('phq15',today);draft.values=[2,...Array(13).fill(0),'skip']
   recordRevision(draft,scaleScore('phq15',draft.values),new Date().toISOString())
   assert(!reportScaleIds.has(draft.id))
@@ -2186,7 +2253,7 @@ function reportTrendTests(){
   assert.equal(split.scaleTrends.length,2)
   assert(appendixHtml(split).includes('2.1*'))
   assert.equal((appendixHtml(split).match(/<polyline /g)||[]).length,1)
-  changeReport(0);setScaleSelection('phq15',true)
+  changeReport(0);bulkReport(false);setScaleSelection('phq15',true)
   assert.equal(reportSnapshot().scaleTrends.length,0)
  }
  lang='ja';reset()
@@ -2200,10 +2267,11 @@ function reportScaleChoiceTests(){
   const boxes=()=>[...appendixOptions().matchAll(/<input type="checkbox" id="report-scale-([^"]+)"[^>]*>/g)]
   assert.deepEqual(boxes().map(x=>x[1]),['bdsx'])
   assert(!appendixOptions().includes('disabled'))
+  assert(boxes().every(x=>!x[0].includes(' checked')));bulkReport(false)
   assert(!boxes().some(x=>x[0].includes(' checked')))
   assert(!/setAppendix|<details|<summary|pickAllScale|20:30:00|12問合計/.test(appendixOptions()))
   setScaleSelection('phq9',true);assert(!reportScaleIds.size)
-  changeReport(3)
+  changeReport(3);bulkReport(false)
   for(const [id,count] of Object.entries({bdsx:6,dmx12:5,phq4:4,phq9:4,gad7:4,phq15:2})){
    setScaleSelection(id,true);setScaleSelection(id,true)
    const snap=reportSnapshot()
@@ -2250,7 +2318,8 @@ function reportVisibilityTests(){
   deleteForm(rows[0].key);assert.equal(reportScaleCounts().get('bdsx'),1)
   deleteForm(rows[1].key);assert.equal(appendixOptions(),'')
   changeReport(3);assert.deepEqual(ids(),Object.keys(scaleDisplay))
-  assert(!reportScaleIds.size)
+  assert.equal(reportScaleIds.size,0)
+  bulkScales(true);assert.equal(reportScaleIds.size,6)
   resetPeriodic();assert.equal(appendixOptions(),'')
  }
  lang='ja';reset()
@@ -2261,7 +2330,7 @@ vm.runInNewContext('('+reportVisibilityTests.toString()+')()',context)
 function reportSectionPageTests(){
  for(const l of ['ja','en']){
   lang=l;bootDemo('?check=all&view=report');changeReport(3)
-  assert($('pdfFormat').hidden)
+  bulkReport(false);assert($('pdfFormat').hidden)
   const pages=[],points=[],segments=[],create=document.createElement
   let output=[]
   const check=(x,y)=>assert(x>=0&&x<=794&&y>=0&&y<=1123)
@@ -2567,7 +2636,7 @@ function diaryAudit(){
   const bound=bank.filter(q=>inputSpec(q).sameDay)
   assert.equal(bound.length,8)
   const ordinal=bank.filter(q=>inputSpec(q).kind==='ordinal')
-  assert.equal(ordinal.length,80)
+  assert.equal(ordinal.length,81)
   for(const q of ordinal){
    const html=field(q,null)
    for(const o of q.options)assert(html.includes('<span>'+txt(o)+'</span>'),q.id)
@@ -2589,7 +2658,7 @@ function diaryAudit(){
   assert.equal(display('SL21',last('SL21',date)),sleepDisplay(pair))
   assert(!done('SL01',date))
   assert(!availableQuestions().some(q=>q.merged_into))
-  assert.equal(availableQuestions().length,263)
+  assert.equal(availableQuestions().length,264)
   assert(legacyBank.every(q=>matchesCandidate(q.merged_into,q.id)))
   assert(!goalPool(new Set(goals.keys())).some(id=>get(id).merged_into))
   log[date+'_CP01']=[{v:'yes',state:'answered'}]
@@ -2602,7 +2671,7 @@ function diaryAudit(){
 }
 vm.runInNewContext('('+diaryAudit.toString()+')()',context)
 const reviewDocument=fs.readFileSync('.dev/questions.html','utf8')
-assert.equal((reviewDocument.match(/<article id=/g)||[]).length,263)
+assert.equal((reviewDocument.match(/<article id=/g)||[]).length,264)
 assert.equal((reviewDocument.match(/<section id=/g)||[]).length,23)
 for(const q of spec.prompts)assert(reviewDocument.includes('<article id="'+q.id+'"'))
 new Function(reviewDocument.split('<script>')[1].split('</script>')[0])
@@ -2669,7 +2738,7 @@ function categoryAudit(){
  const visible=()=>[...$('rows').innerHTML.matchAll(/data-info="([^"]+)"/g)].map(m=>m[1])
  for(lang of ['ja','en']){
   bootDemo('?view=questions')
-  assert.deepEqual([0,1,2].map(n=>bank.filter(q=>q.related_categories.length===n).length),[65,148,50])
+  assert.deepEqual([0,1,2].map(n=>bank.filter(q=>q.related_categories.length===n).length),[66,148,50])
   for(const q of bank){
    const codes=[q.primary_category,...q.related_categories]
    assert.equal(new Set(codes).size,codes.length)
@@ -2711,7 +2780,7 @@ function categoryAudit(){
   custom.UQ1={...get('EX01'),id:'UQ1',primary_category:undefined,related_categories:undefined,category:{ja:'自作',en:'Custom'}}
   category='UQ';listQs(true);assert.deepEqual(visible(),['UQ1'])
  }
- console.log('PASS W5.59 JA/EN 263 classifications, 23 filters, search, favorites, plans, merged IDs, custom, review and report')
+ console.log('PASS W5.59 JA/EN 264 classifications, 23 filters, search, favorites, plans, merged IDs, custom, review and report')
 }
 vm.runInNewContext('('+categoryAudit.toString()+')()',context)
 
@@ -2755,7 +2824,7 @@ function topicAudit(){
  console.log('PASS W5.60 bilingual goal links, group order, shared prerequisites, answer independence and report consent')
 }
 vm.runInNewContext('('+topicAudit.toString()+')()',context)
-assert.equal((reviewDocument.match(/data-rec="1"/g)||[]).length,160)
+assert.equal((reviewDocument.match(/data-rec="1"/g)||[]).length,161)
 assert.equal((reviewDocument.match(/view=goals&amp;topic=/g)||[]).length,10)
 
 function independentChecks(){
@@ -2845,7 +2914,7 @@ function independentChecks(){
   edit('SL13');choose('SL13','yes');saveAnswer('SL13','answered')
   assert(visible('SL14'));edit('SL14');assert(!sheet().includes('id="absenceChoice"'));closeSheet()
  }
- console.log('PASS W5.61 JA/EN all 263 standalone, seven selection paths, isolated timing, skips, explicit answers, edits, counts and PDF summaries')
+ console.log('PASS W5.61 JA/EN all 264 standalone, seven selection paths, isolated timing, skips, explicit answers, edits, counts and PDF summaries')
 }
 vm.runInNewContext('('+independentChecks.toString()+')()',context)
 
@@ -3024,7 +3093,7 @@ vm.runInNewContext('('+historyChoiceTests.toString()+')()',context)
 
 function reportChoiceLabelTests(){
  for(const locale of ['ja','en']){
-  lang=locale;bootDemo('?view=report');changeReport(3)
+  lang=locale;bootDemo('?view=report');changeReport(3);bulkReport(false)
   const counts=reportScaleCounts()
   assert.equal(counts.size,6)
   for(const [id,n] of counts){
@@ -3047,9 +3116,9 @@ function walkthroughTests(){
  for(const locale of ['ja','en']){
   lang=locale;bootDemo('')
   assert(walkthrough&&tab===0&&!checkMode&&!invited)
-  assert.equal(active(today).length,5)
+  assert.equal(active(today).length,6)
   assert(active(today).every(({id})=>answeredOn(id,today)&&last(id,today).demo))
-  assert(todayPage().includes('demoGuide')&&todayPage().includes(L('入力例・5問','5 sample answers')))
+  assert(todayPage().includes('demoGuide')&&todayPage().includes(L('入力例・6問','6 sample answers')))
   assert.equal(new Set(Object.keys(log).map(k=>k.slice(0,10))).size,56)
   for(const d of days(today,56)){
    const r=last('SL01',d)
@@ -3065,9 +3134,26 @@ function walkthroughTests(){
   openScaleHistory();assert.equal((reviewPage().match(/class="scaleChoice"/g)||[]).length,6)
   go(3)
   const first=reportSnapshot()
-  assert.equal(first.rows,277);assert.equal(first.ds.length,56)
-  assert.equal(first.supplements.length,17);assert.equal(first.scaleTrends.length,4)
-  assert.equal(first.note,sampleMemo());assert(first.groups.every(g=>!get(g.id).confirm_export))
+  assert.equal(first.rows,333);assert.equal(first.ds.length,56)
+  assert.equal(first.supplements.length,0);assert.equal(first.scaleTrends.length,0)
+  assert.equal(name('MO15'),L('気分','Mood'))
+  assert.equal(L(...trendNames.MO15),name('MO15'))
+  includeNote=true;reportMode='detail'
+  bulkScales(true)
+  assert.deepEqual(reportSnapshot().groups,first.groups)
+  assert.equal(reportSnapshot().supplements.length,21)
+  bulkReport(false)
+  assert(!reportSet.size&&reportScaleIds.size===6&&includeNote&&reportMode==='detail')
+  assert.equal(reportSnapshot().scaleTrends.length,6)
+  bulkScales(false)
+  assert(!reportSet.size&&!reportScaleIds.size&&reportSnapshot().note===sampleMemo())
+  setScaleSelection('bdsx',true);bulkReport(true)
+  assert.equal(reportScaleIds.size,1);assert(reportScaleIds.has('bdsx'))
+  assert.deepEqual(reportSnapshot().groups,first.groups)
+  bulkScales(false);assert.deepEqual(reportSnapshot().groups,first.groups)
+  assert(includeNote&&reportMode==='summary') // Both sections were emptied, leaving only the note.
+  includeNote=false;reportMode='summary';render()
+  assert.equal(first.note,'');assert(first.groups.every(g=>!get(g.id).confirm_export))
   assert(!$('pdf').disabled&&!$('reportJump').hidden)
   assert.equal(reportScaleCounts().size,6)
   toggleLang();assert.equal(reportedNote,sampleMemo())
@@ -3075,7 +3161,7 @@ function walkthroughTests(){
   toggleLang();assert.equal(reportedNote,'edited')
   returnToday();edit('MO01');choose('MO01','4');saveAnswer('MO01','answered')
   assert.equal(ans('MO01',today),'4');assert(!reportSet.has('MO01'))
-  assert.equal(reportSet.size,4)
+  assert.equal(reportSet.size,5)
   openScaleList();openForm('gad7')
   for(let i=0;i<7;i++)pickForm('gad7',i,0)
   saveForm('gad7');assert(!reportScaleIds.has('gad7'))
@@ -3172,14 +3258,15 @@ function releaseTests(){
  window.localStorage={removeItem:key=>legacy.delete(key)}
  for(const locale of ['ja','en']){
   lang=locale
-  for(const [time,count] of [['00:00',0],['07:29',0],['07:30',1],['12:00',1],['20:14',1],['20:15',5],['23:59',5]]){
+  for(const [time,count] of [['00:00',0],['07:29',0],['07:30',1],['12:00',1],['20:14',1],['20:15',6],['23:59',6]]){
    at(time);bootDemo('?check=M12')
    assert(walkthrough&&tab===0)
    assert.equal(active(today).filter(x=>done(x.id,today)).length,count)
-   assert.equal(reportSnapshot().rows,272+count)
+   go(3);assert.equal(reportSnapshot().rows,327+count)
    assert(examplePrompts.every(id=>!last(id,today)||last(id,today).at<=time))
    assert.equal(recentForms().length,25)
-   assert.equal(reportSnapshot().supplements.length,17)
+   assert.equal(reportSnapshot().supplements.length,0)
+   bulkScales(true);assert.equal(reportSnapshot().supplements.length,21)
    assert.equal(pdfDocument(reportSnapshot()).count,2)
   }
   assert(!legacy.has('bql.scalePlans.v1')&&legacy.get('other')==='keep')
@@ -3216,7 +3303,7 @@ function releaseTests(){
   openReview();const page=$('app').innerHTML
   assert(page.includes('scrubSL01Manual')&&page.includes('scrubSL01Auto'))
   compareStep(3)
-  reportSet.add('SL01')
+  go(3)
   const snapshot=reportSnapshot()
   const g=snapshot.groups.find(g=>g.id==='SL01')
   const [auto,manual]=g.trend.sleepBands
@@ -3250,7 +3337,7 @@ function releaseTests(){
    assert(desc.includes(today+'  —'))
    assert(!/NaN|undefined|Infinity/.test(desc))
   }
-  assert.equal(snapshot.rows,273)
+  assert.equal(snapshot.rows,328)
   for(const view of ['review','scales','report','history','questions','sleep']){
    bootDemo('?view='+view);assert($('app').innerHTML.length>0)
    closeSheet()
@@ -3326,7 +3413,7 @@ async function reportSafetyTests(){
   assert(!includeNote&&!reportSnapshot().note&&!$('includeMemo').checked)
   assert.equal(reportedNote,'second')
   setReportPeriod(shift(today,-2),7)
-  assert(!reportSet.size&&!reportScaleIds.size)
+  assert.deepEqual(selectedReport(),reportIds());assert.equal(reportScaleIds.size,0)
   returnToday();go(3)
   assert.equal(reportEnd,shift(today,-2))
   assert.equal(reportedNote,'second')
@@ -3587,7 +3674,7 @@ function journalIconTests(){
  assert.equal(new Set(Object.values(categoryMarks).map(([key])=>key)).size,23)
  const icons=bank.map(q=>promptIcon(q.id))
  assert(icons.every(svg=>svg.includes('aria-hidden="true"')&&!svg.includes('undefined')))
- assert.equal(new Set(examplePrompts.map(promptIcon)).size,5)
+ assert.equal(new Set(examplePrompts.map(promptIcon)).size,6)
  assert(promptIcon('custom_example').includes(paths.pencil))
  assert.equal(new Set(Object.keys(pageMarks).map(k=>pageIcon(k))).size,4)
  for(const locale of ['ja','en']){
@@ -3601,7 +3688,7 @@ function journalIconTests(){
    assert(!menu.includes('undefined'))
   }
  }
- console.log('PASS Journal icons for all 263 prompts, 23 categories, custom fallback and four JA/EN destinations')
+ console.log('PASS Journal icons for all 264 prompts, 23 categories, custom fallback and four JA/EN destinations')
 }
 vm.runInNewContext(releaseCode+'\n;('+journalIconTests.toString()+')()',{
  ...context,document:{...document,documentElement:{}},Date:Clock,window:{addEventListener(){}}

@@ -1,5 +1,6 @@
 // Short navigation labels only. Chart headings and search retain the original prompts.
 const trendNames={
+ MO15:["気分","Mood"],
  MO01:["落ち込み","Low mood"],
  MO02:["高ぶり","Elevated mood"],
  MO03:["いら立ち","Irritability"],

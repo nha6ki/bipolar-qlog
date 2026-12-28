@@ -13,9 +13,15 @@ Bipolar Q-Log is a bilingual diary demo for exploring self-monitoring in bipolar
 Open the demo in your browser without an account or installation. To use it offline, download [docs/index.html](docs/index.html), open it in a browser, and select **EN**. External references require an internet connection.
 
 1. **Today** — Review sample sleep and mood entries, then try recording a fictional answer.
-2. **Questions** — Choose from 263 prompts, write your own, or complete and schedule assessments.
+2. **Questions** — Choose from 264 prompts, write your own, or complete and schedule assessments.
 3. **[Review](https://nha6ki.github.io/bipolar-qlog/?lang=en&view=review)** — Compare daily charts, follow scores for each assessment, and find support resources.
 4. **[Report](https://nha6ki.github.io/bipolar-qlog/?lang=en&view=report)** — Choose a date range and the entries to include. Preview the report before saving a PDF or printing it.
+
+Daily prompts ask about the day being recorded. Sleep is logged against the date you woke up. Each assessment keeps its own time frame. Earlier entries that describe a moment in time retain their original values.
+
+**Mood** is an optional daily check-in. Use 0 for your usual mood, −1 to −3 for feeling lower and +1 to +3 for feeling more elevated. It has no diagnostic cutoff. If both occur together, you can also use **Both moods at once**. Earlier low and elevated mood responses remain separate.
+
+When you first open a report or change the date range, all daily entries are selected and all assessment scales are unchecked. Each section has its own **Select all** and **Clear all** buttons. Include the discussion note separately. Flagged prompts require confirmation before export.
 
 Reorder prompts within a time slot in **My questions**. Review and appointment reports, including both PDF formats, follow that order.
 

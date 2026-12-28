@@ -2,9 +2,31 @@
 from html import escape
 from collections import Counter
 
+def apply_recall(bank,edits):
+ # Both the old momentary prompts and end-of-day prompts use the evening slot.
+ # Do not change stored plans, numeric meanings or the identifiers of earlier answers.
+ active={q['id']:q for q in bank}
+ assert edits.keys()<=active.keys()
+ for q in bank:
+  key=q['id']
+  if q['timing']['ja']=='今の状態':
+   assert set(edits[key])=={'ja','en'},key
+   q['timing']={'ja':'一日の終わり','en':'End of day'}
+  if key in edits:
+   assert edits[key].keys()<={'ja','en'}
+   q['question']={**q['question'],**edits[key]}
+  if key=='MO15':
+   labels=['とても落ち込んでいた','落ち込んでいた','少し落ち込んでいた','いつもどおり','少し高ぶっていた','高ぶっていた','とても高ぶっていた']
+   assert [o['code'] for o in q['options']]==list(map(str,range(-3,4)))
+   for option,label in zip(q['options'],labels):
+    option['ja']=label
+   q['values']['ja']='／'.join(labels)
+ for lang in ('ja','en'):
+  assert len({q['question'][lang] for q in bank})==len(bank)
+
 # Reasons are keyed to the diary domains, not to clinical diagnoses.
 reasons={
-'MO':'今の強さ、一日の変動、同時に感じた気分を区別。今の気分だけで一日を代表させない。',
+'MO':'一日を振り返り、気分の強さ、変動、落ち込みと高ぶりの重なりを分けて尋ねる。',
 'AX':'不安・焦り・身体の緊張を分ける。急な恐怖の回数は経験があった日だけ尋ねる。',
 'EN':'活力と疲れは別々に回答できる。体を動かしたい感覚と、何かをせずにいられない気持ちを区別。',
 'CO':'考えの速さと止めにくさ、同じ考えの反復を分ける。集中時間は合計と最長を混同しない表現に。',
@@ -20,7 +42,7 @@ reasons={
 'FI':'予定外の購入と予算超過を区別。金額と点数は購入した場合だけ尋ねる。',
 'DG':'利用時間と件数、通知による中断と睡眠中の目覚めを区別。',
 'FD':'飲み物は杯数、食事は回数。最後に飲んだ時刻や飲酒内容は親質問の回答に応じて表示。',
-'PH':'今の感覚と測定値を分ける。出血の有無だけで月経に伴う不調の質問を非表示にはしない。',
+'PH':'一日に感じた体の不調と、その都度測った値を分ける。出血の有無だけで月経に伴う不調の質問を非表示にはしない。',
 'ST':'その日の最大の強さと負担を感じた場面を区別。場面は複数選べる。',
 'CP':'試した対処と役立ち方を区別。追加質問だけを読み返しても、何についての回答か分かるようにする。',
 'QL':'楽しかった出来事と生活全体の満足度を分ける。自由記述ではよいことがあったと決めつけない。',
@@ -199,7 +221,7 @@ def revise(bank):
   if q['answer']['ja']=='自由記述':q['values']={'ja':'1,000文字まで','en':'Up to 1,000 characters'}
   if q['answer']['ja']=='時刻' and i not in ('SL04','SL05'):
    q['values']={'ja':'記録日の時刻（時・分）','en':'Time on entry date (HH:mm)'}
- assert len(bank)==len(by_id)==277
+ assert len(bank)==len(by_id)==278
  for lang in ('ja','en'):
   assert len({q['question'][lang] for q in bank})==len(bank)
 
@@ -272,7 +294,7 @@ def consolidate(bank):
   ('PS02','no_change','変化に気づかなかった','I noticed no change')]:
   d[key]['absence']=dict(code=code,**both(ja,en))
  active={q['id'] for q in bank}
- assert len(bank)==len(active)==263 and len(old)==14
+ assert len(bank)==len(active)==264 and len(old)==14
  assert all(not q['condition'] or q['condition']['parent'] in active for q in bank)
  reasons['AX']='強い恐怖を感じた回数を0回から記録。心配や焦りとは別に扱う。'
  reasons['CP']='試した方法を一度に選択。役立ち方だけでも記録できる。'
@@ -379,8 +401,8 @@ p.why{color:#193f3a;margin-bottom:6px}article small{display:block;color:#805823;
 form{flex-wrap:wrap;z-index:1}select{max-width:31%}input{min-width:100px}
 @media(max-width:760px){form a{display:none}input{flex:1 0 70%}output{order:1}select{order:2;max-width:100%;width:40%;flex:auto}section,article{scroll-margin:128px}}
 </style>
-<header id="top"><small>BIPOLAR Q-LOG　 /　 W5.76</small><h1>日々の質問の分類とおすすめ</h1>
-<p>23カテゴリ・全263問　｜　関連カテゴリあり """+str(cross)+"""問　｜　主カテゴリ変更 """+str(moved)+"""問</p></header>
+<header id="top"><small>BIPOLAR Q-LOG　 /　 W5.78</small><h1>日々の質問の分類とおすすめ</h1>
+<p>23カテゴリ・全264問　｜　関連カテゴリあり """+str(cross)+"""問　｜　主カテゴリ変更 """+str(moved)+"""問</p></header>
 <p>各質問を、回答する内容に最も近い主カテゴリに一度だけ掲載しています。関連カテゴリは一緒に探したいテーマを最大2つ選びました。絞り込みではどちらも対象です。関連づけは医学的な因果関係や診断を示しません。定期評価と自作質問は対象外です。</p>
 """+guide+"""<details id="independent"><summary>1問ずつ選ぶときの表示条件</summary>
 <p>追加・休止・再開・時間帯の変更は、選んだ1問だけに適用します。「眠れない時間があったか」と「予定で睡眠が限られたか」は、睡眠の長さを問わず回答できます。</p>
@@ -388,7 +410,7 @@ form{flex-wrap:wrap;z-index:1}select{max-width:31%}input{min-width:100px}
 <ul><li>普段より短く眠った日 → 睡眠の充足感</li><li>予定外の購入が1点以上 → 購入額</li><li>カフェイン飲料が1杯以上 → 最後に飲んだ時刻</li><li>対処法を試した日 → 役立ち方</li><li>変化に気づいた日 → 変化の内容</li></ul>
 <p>「飲まなかった」などは回答として数えます。時刻や点数の集計には含めません。購入額の0円は数値として集計します。</p></details>
 <details><summary>過去の統合内容を見る（274問から260問へ）</summary>"""+merger_index(old)+"""</details><details><summary>主カテゴリ別の目次</summary><nav>"""+''.join(links)+"""</nav></details>
-<form onsubmit="return false"><input type="search" placeholder="質問文・分類・ID" aria-label="質問を検索"><select aria-label="カテゴリ"><option value="">全カテゴリ</option>"""+options+"""</select><select aria-label="表示範囲"><option value="all">全項目</option><option value="rec">おすすめの質問</option><option value="cross">関連カテゴリあり</option><option value="moved">主カテゴリ変更</option><option value="merge">統合した質問</option><option value="words">質問文を改訂</option><option value="cond">組み合わせで分岐</option></select><output aria-live="polite">263問</output><a href="#top">先頭へ</a></form>
+<form onsubmit="return false"><input type="search" placeholder="質問文・分類・ID" aria-label="質問を検索"><select aria-label="カテゴリ"><option value="">全カテゴリ</option>"""+options+"""</select><select aria-label="表示範囲"><option value="all">全項目</option><option value="rec">おすすめの質問</option><option value="cross">関連カテゴリあり</option><option value="moved">主カテゴリ変更</option><option value="merge">統合した質問</option><option value="words">質問文を改訂</option><option value="cond">組み合わせで分岐</option></select><output aria-live="polite">264問</output><a href="#top">先頭へ</a></form>
 <main>"""+''.join(sections)+"""</main>
 <script>
 const form=document.querySelector('form'),[term,cat,mode,total]=form.elements

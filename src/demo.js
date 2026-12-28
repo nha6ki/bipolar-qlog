@@ -1,6 +1,6 @@
 // Public walkthrough. Sample answers never come from storage or overwrite saved reminders.
 let walkthrough=false
-const examplePrompts=['SL01','MO01','MO02','EN01','EX01']
+const examplePrompts=['SL01','MO15','MO01','MO02','EN01','EX01']
 function sampleMemo(){
  return L('少し前に睡眠が5時間台の日が続き、いつもより多く予定を入れました。睡眠と気分の変化を一緒に振り返りたいです。','Recently I had several nights with less than six hours of sleep and made more plans than usual. I’d like to review my sleep and mood together.')
 }
@@ -21,13 +21,15 @@ function seedWalkthrough(){
   [[27,25,23,21,22,24,26],'2211112','1234342','3345454','1111011'],
   [[27,29,28,30,31,29,30],'2212222','2211211','4333343','1110111']
  ]
+ // A separate fictional response. Never infer a signed value from other prompts.
+ const mood=[[-1,-1,0,-1,-2,-2,-1],[-2,-1,-1,-1,-2,0,0],[-1,-1,0,0,1,0,0],[0,1,1,0,1,2,1],[1,1,0,0,0,-1,-1],[-2,-2,-1,-1,-2,-1,0],[0,1,2,3,2,1,0],[-2,-1,0,1,2,0,-1]]
  const clock=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
  const cutoff=now()
  days(today,56).forEach((d,i)=>{
   const [quarters,low,high,energy,out]=weeks[Math.floor(i/7)],k=i%7
   const wake=420+[10,-15,5,20,0,35,25][k]+[15,5,0,-20,25,0,-10,-5][Math.floor(i/7)]
   const interval=sleepInterval(d,clock((wake-quarters[k]*15+1440)%1440),clock(wake))
-  const values={SL01:interval.minutes/60,MO01:low[k],MO02:high[k],EN01:energy[k],EX01:out[k]==='1'?'yes':'no'}
+  const values={MO15:String(mood[Math.floor(i/7)][k]),SL01:interval.minutes/60,MO01:low[k],MO02:high[k],EN01:energy[k],EX01:out[k]==='1'?'yes':'no'}
   for(const id of examplePrompts){
    // Leave a few isolated gaps in older records so that missing days are visible.
    if((id==='EN01'&&[8,31].includes(i))||(id==='EX01'&&i===18))continue
@@ -40,10 +42,9 @@ function seedWalkthrough(){
 function seedSampleReport(){
  // Only run once on the freshly constructed fictional dataset.
  reportDays=56
- reportSet=new Set(examplePrompts.filter(id=>!get(id).confirm_export))
- for(const id of ['bdsx','dmx12','phq9','gad7'])reportScaleIds.add(id)
+ // Apply the same range defaults as a personal diary on first opening.
  reportedNote=sampleMemo();sampleNoteActive=true
- includeNote=true
+ includeNote=false
 }
 function demoGuide(){
  const link=(icon,title,detail,action)=>btn((icon==='trend'?I(icon,21):pageIcon(icon,21))+'<span>'+title+'<small>'+detail+'</small></span>'+I('next',16),action,'guideLink')

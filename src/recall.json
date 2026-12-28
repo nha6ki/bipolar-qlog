@@ -1,0 +1,282 @@
+{
+ "MO01": {
+  "ja": "今日、気分の落ち込みはどのくらい強かったですか？",
+  "en": "How low did you feel today?"
+ },
+ "MO02": {
+  "ja": "今日、気分の高ぶりはどのくらい強かったですか？",
+  "en": "How elevated was your mood today?"
+ },
+ "MO03": {
+  "ja": "今日、どのくらいイライラしましたか？",
+  "en": "How irritable did you feel today?"
+ },
+ "MO04": {
+  "ja": "今日、どのくらい穏やかな気持ちでしたか？",
+  "en": "How calm did you feel today?"
+ },
+ "MO05": {
+  "ja": "今日、どのくらい悲しさを感じましたか？",
+  "en": "How sad did you feel today?"
+ },
+ "MO06": {
+  "ja": "今日、どのくらい気持ちが張り詰めていましたか？",
+  "en": "How emotionally tense did you feel today?"
+ },
+ "MO07": {
+  "ja": "今日、どのくらい楽しい気分でしたか？",
+  "en": "How cheerful did you feel today?"
+ },
+ "MO08": {
+  "ja": "今日、感情のわきにくさをどのくらい感じましたか？",
+  "en": "How emotionally numb did you feel today?"
+ },
+ "MO09": {
+  "ja": "今日、どのくらい自分を責めましたか？",
+  "en": "How much did you blame yourself today?"
+ },
+ "MO12": {
+  "ja": "今日、気分の落ち込みと体の落ち着かなさを同時に感じたことはありましたか？"
+ },
+ "AX01": {
+  "ja": "今日、どのくらい不安を感じましたか？",
+  "en": "How anxious did you feel today?"
+ },
+ "AX02": {
+  "ja": "今日、じっとしていられない感覚はどのくらい強かったですか？",
+  "en": "How strong was the feeling that you couldn’t sit still today?"
+ },
+ "AX03": {
+  "ja": "今日、心配事がどのくらい頭を占めていましたか？",
+  "en": "How preoccupied were you with worries today?"
+ },
+ "AX04": {
+  "ja": "今日、どのくらい焦りを感じましたか？",
+  "en": "How rushed did you feel today?"
+ },
+ "AX05": {
+  "ja": "今日、体の緊張をどのくらい感じましたか？",
+  "en": "How physically tense did you feel today?"
+ },
+ "AX07": {
+  "ja": "今日、急に強い恐怖を感じたことは何回ありましたか？"
+ },
+ "EN01": {
+  "ja": "今日の活力はどのくらいでしたか？",
+  "en": "How much energy did you have today?"
+ },
+ "EN02": {
+  "ja": "今日、どのくらい疲れを感じましたか？",
+  "en": "How tired did you feel today?"
+ },
+ "EN03": {
+  "ja": "今日、何かを始める意欲はどのくらいありましたか？",
+  "en": "How motivated did you feel to start doing things today?"
+ },
+ "EN04": {
+  "ja": "今日、何かをしていないと落ち着かない気持ちはどのくらい強かったですか？",
+  "en": "How strong was your need to keep busy today?"
+ },
+ "EN05": {
+  "ja": "今日、休みたい気持ちはどのくらい強かったですか？",
+  "en": "How strong was your need to rest today?"
+ },
+ "EN06": {
+  "ja": "今日、どのくらい自信を感じましたか？",
+  "en": "How confident did you feel today?"
+ },
+ "EN07": {
+  "ja": "今日、普段より多くのことをこなせそうだと感じましたか？",
+  "en": "Did you feel you could get more done than usual today?"
+ },
+ "EN11": {
+  "ja": "今日、疲れのために横になった時間は合計何分でしたか？"
+ },
+ "CO01": {
+  "ja": "今日、考えが浮かぶ速さは普段と比べてどうでしたか？",
+  "en": "How quickly did thoughts come to you today compared with usual?"
+ },
+ "CO02": {
+  "ja": "今日、一つのことに集中するのはどのくらい簡単でしたか？",
+  "en": "How easy was it to focus on one thing today?"
+ },
+ "CO04": {
+  "ja": "今日、考えが次々に浮かんで止まらない感覚はどのくらい強かったですか？",
+  "en": "How strong was the feeling that your thoughts wouldn’t stop today?"
+ },
+ "CO05": {
+  "ja": "今日、同じ考えが頭の中をぐるぐる回る感覚はどのくらい強かったですか？",
+  "en": "How repetitive did your thoughts feel today?"
+ },
+ "CO06": {
+  "ja": "今日、考えを言葉にするのはどのくらい簡単でしたか？",
+  "en": "How easy was it to put your thoughts into words today?"
+ },
+ "SL02": {
+  "ja": "今朝、目が覚めたとき、もっと眠りたい気持ちはどのくらい強かったですか？",
+  "en": "When you woke up this morning, how strong was your desire for more sleep?"
+ },
+ "SL05": {
+  "ja": "昨夜、寝ついたのは何時ごろでしたか？"
+ },
+ "SL07": {
+  "ja": "昨夜、眠りの途中で何回目が覚めましたか？"
+ },
+ "SL08": {
+  "ja": "昨夜、眠りの途中で目が覚めていた時間は、合計で何分くらいでしたか？"
+ },
+ "SL09": {
+  "ja": "今朝、最後に目が覚めたのは何時でしたか？"
+ },
+ "SL11": {
+  "ja": "昨夜の睡眠にどのくらい満足しましたか？",
+  "en": "How satisfied were you with last night’s sleep?"
+ },
+ "SL19": {
+  "ja": "今日、昼寝をした時間は合計何分でしたか？"
+ },
+ "RY01": {
+  "ja": "今日、初めて誰かと話したのは何時でしたか？"
+ },
+ "RY02": {
+  "ja": "今日、仕事や家事などの主な活動を始めたのは何時でしたか？"
+ },
+ "RY03": {
+  "ja": "今日、最初の食事を始めたのは何時でしたか？"
+ },
+ "RY04": {
+  "ja": "今日、夕食を始めたのは何時でしたか？"
+ },
+ "RY05": {
+  "ja": "今日、主な活動を終えたのは何時でしたか？"
+ },
+ "RY06": {
+  "ja": "今日、初めて屋外に出たのは何時でしたか？"
+ },
+ "RY09": {
+  "ja": "今日、仕事や授業があったのはどの時間帯でしたか？"
+ },
+ "RY10": {
+  "ja": "今日、時差のある地域に移動しましたか？"
+ },
+ "AC01": {
+  "en": "How many new plans did you make today?"
+ },
+ "AC03": {
+  "ja": "今日、新しく始めた作業は何件ありましたか？"
+ },
+ "EX01": {
+  "ja": "今日、外出しましたか？"
+ },
+ "EX02": {
+  "ja": "今日、運動した時間は合計何分でしたか？"
+ },
+ "EX03": {
+  "ja": "今日、屋外で過ごした時間は合計何分でしたか？"
+ },
+ "EX05": {
+  "ja": "今日、歩いた時間は合計何分でしたか？"
+ },
+ "EX07": {
+  "ja": "今日の運動で、最もきついときはどのくらいの負担を感じましたか？"
+ },
+ "SO02": {
+  "ja": "今日、誰かと直接会って過ごした時間は合計何分でしたか？"
+ },
+ "SO12": {
+  "ja": "この7日間、人と過ごす時間と一人で過ごす時間のバランスにどのくらい満足しましたか？"
+ },
+ "WK03": {
+  "ja": "今日、勤務予定を超えて働いた時間は合計何分でしたか？"
+ },
+ "DL12": {
+  "ja": "この7日間、暮らしの中で自分で決められる範囲にどのくらい満足しましたか？"
+ },
+ "IM01": {
+  "ja": "今日、思いついたことをすぐに実行したい気持ちはどのくらい強かったですか？",
+  "en": "Today, how strong was your urge to act on ideas as soon as they came to you?"
+ },
+ "FI03": {
+  "ja": "今日、予定していなかったものを何点買いましたか？"
+ },
+ "FI02": {
+  "en": "How much did you spend in total on unplanned purchases today, in yen?"
+ },
+ "DG01": {
+  "ja": "今日、スマートフォンの画面を見ていた時間は合計何分でしたか？"
+ },
+ "DG02": {
+  "ja": "今日、SNSを利用した時間は合計何分でしたか？"
+ },
+ "DG05": {
+  "ja": "今日、通話した時間は合計何分でしたか？"
+ },
+ "FD01": {
+  "ja": "今日の食欲は、普段と比べてどうでしたか？",
+  "en": "How strong was your appetite today compared with usual?"
+ },
+ "FD07": {
+  "ja": "今日、カフェインを含む飲み物を最後に飲んだのは何時でしたか？"
+ },
+ "FD12": {
+  "ja": "今日の食事にどのくらい満足しましたか？"
+ },
+ "PH01": {
+  "ja": "今日、体の重さをどのくらい感じましたか？",
+  "en": "How heavy did your body feel today?"
+ },
+ "PH02": {
+  "ja": "今日、体の痛みはどのくらい強かったですか？",
+  "en": "How much physical pain did you feel today?"
+ },
+ "PH03": {
+  "ja": "今日、頭痛はどのくらい強かったですか？",
+  "en": "How severe was your headache today?"
+ },
+ "PH04": {
+  "ja": "今日、おなかの不快感をどのくらい感じましたか？",
+  "en": "How much abdominal discomfort did you feel today?"
+ },
+ "PH05": {
+  "ja": "今日、吐き気をどのくらい感じましたか？",
+  "en": "How nauseated did you feel today?"
+ },
+ "PH06": {
+  "ja": "今日、口の渇きをどのくらい感じましたか？",
+  "en": "How dry did your mouth feel today?"
+ },
+ "PH07": {
+  "ja": "今日、めまいをどのくらい感じましたか？",
+  "en": "How dizzy did you feel today?"
+ },
+ "PH08": {
+  "ja": "今日、手の震えはどのくらいありましたか？",
+  "en": "How much did your hands shake today?"
+ },
+ "ST04": {
+  "ja": "今日、楽しみにしていた出来事がありましたか？"
+ },
+ "CP10": {
+  "ja": "今日、自分のために使えた時間は合計何分でしたか？"
+ },
+ "QL02": {
+  "ja": "今日、趣味に使った時間は合計何分でしたか？"
+ },
+ "PS03": {
+  "ja": "今日、調子の変化に最初に気づいたのはいつでしたか？"
+ },
+ "PS07": {
+  "ja": "以前、今回と似た調子の変化があったとき、何が役立ちましたか？",
+  "en": "What helped you when you noticed a similar change in the past?"
+ },
+ "RV10": {
+  "en": "Looking back over the past 7 days, which questions, if any, would you like to answer less often?"
+ },
+ "RV11": {
+  "en": "Looking back over the past 7 days, what, if anything, would you like to add to your tracking?"
+ },
+ "MO15": {
+  "ja": "今日の気分は、いつもと比べてどうでしたか？",
+  "en": "How was your mood today compared with usual?"
+ }
+}

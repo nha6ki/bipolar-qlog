@@ -66,7 +66,10 @@ function showReportPdf(r){
 // Every output must match the last successfully previewed document.
 function readyPdf(){
  if(tab!==3||!pdfView||$('pdf').disabled||$('printButton').disabled)return null
- if(pdfView.key!==reportKey(reportSnapshot())){reportFailure();return null}
+ const snapshot=reportSnapshot()
+ if(pdfView.key!==reportKey(snapshot)){reportFailure();return null}
+ // Bulk checks never imply permission to export flagged prompts.
+ if(!snapshot.groups.every(g=>approveReportItem(g.id)))return null
  return pdfView
 }
 function expandPdf(){

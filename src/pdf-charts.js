@@ -124,12 +124,14 @@ function pdfDiaryPlot(g,{c,text,rect,wrap},left,right,top,bottom){
  const space=(bottom-top)/divisions
  for(let k=0;k<=divisions;k++){
   const v=lo+k*(hi-lo)/divisions,y=vy(v)
-  rect(left,y,right-left,1,'#cfddda')
+  rect(left,y,right-left,1,g.id==='MO15'&&v===0?'#729e95':'#cfddda')
   if(space<16&&k!==0&&k!==divisions&&k!==divisions/2)continue
   let label=t.clock?clockLabel(v):number(v)
   if(ordinal){
    const option=get(g.id).options.find(o=>Number(o.code)===v)?.[lang]
-   const full=option?option+'  '+v:label
+   if(g.id==='MO15')label=signedMood(v)
+   const short=g.id==='MO15'?({'-3':L('落ち込み','Low'),0:L('いつもどおり','Usual'),3:L('高ぶり','High')})[v]:option
+   const full=short?short+'  '+label:label
    if(wrap(full,103,13).length===1)label=full
   }
   if(t.bars&&inputSpec(get(g.id)).unit?.code==='hour')label+=L('時間',' h')

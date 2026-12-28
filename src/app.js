@@ -51,7 +51,7 @@ function reset(showExample=false){
  comparison=null;compareDraft.clear()
  today=dayKey(new Date());savedPlans.clear();resetPeriodic();diaryStart=null
  search=category='';$('print').innerHTML='';selection=[]
- custom={};serial=0;favs=new Set();log={};reportSet=new Set();includeNote=false;reportedNote=''
+ custom={};serial=0;favs=new Set();log={};reportSet=new Set();reportDefaultPending=true;approvedReportIds.clear();includeNote=false;reportedNote=''
  archive=['SL01','SL03','EX01','EN01','MO01','MO02'].map(item);plan=starterIds.map(item)
  range=reportDays=7;date=reportEnd=today;reportMode='summary';review=0;mode=4;resetAdvice()
  if(showExample){diaryStart=shift(today,-55);seedWalkthrough();return}
@@ -112,7 +112,7 @@ function syncDay(next=dayKey(new Date())){
  if(((tab===0||tab===1)&&date===previous)||date>today||date<shift(today,-89)){
   date=today
  }
- if(reportEnd>today||reportEnd<shift(today,-89)){reportEnd=today;clearScope()}
+ if(reportEnd>today||reportEnd<shift(today,-89)){reportEnd=today;clearScope(true)}
  if(tab===1&&!viewingScales())return
  render()
  if(tab===0)toast(L('日付が変わりました。','The date changed. ')+dateLabel(date))
@@ -126,11 +126,13 @@ function states(){
 }
 const done=(id,d)=>last(id,d)&&last(id,d).state!=='void'&&eligible(get(id),d)
 function unit(q){return inputSpec(q).unit?.[lang]??''}
+function signedMood(v){return Number(v)>0?'+'+v:String(v).replace('-','−')}
 function display(id,a){
  if(!a)return L('未入力','Not logged')
  if(a.state!=='answered')return states()[a.state]
  let q=get(id),v=a.v
  if(a.absence&&a.absence===q.absence?.code)return q.absence[lang]
+ if(id==='MO15')return signedMood(v)+' · '+txt(q.options.find(o=>o.code===v))
  if(id==='SL21'||a.interval)return sleepDisplay(a.interval||v)
  if(id==='SL01')return sleepDuration(Math.round(v*60))+L('（手入力）',' (manual)')
  if(q.detail&&a.detail&&v==='yes')return L('はい','Yes')+' · '+a.detail
@@ -142,7 +144,7 @@ function versioned(id){
  return custom[id]?question(id)+' · '+id:question(id)
 }
 function name(id){
- let names={SL21:trendNames.SL21,SL01:trendNames.SL01,SL03:trendNames.SL03,EX01:['外出','Going out'],EN01:['活力','Energy'],MO01:['気分の落ち込み','Low mood'],MO02:['気分の高ぶり','Elevated mood'],AC01:['新しい予定','New plans']}
+ let names={MO15:trendNames.MO15,SL21:trendNames.SL21,SL01:trendNames.SL01,SL03:trendNames.SL03,EX01:['外出','Going out'],EN01:['活力','Energy'],MO01:['気分の落ち込み','Low mood'],MO02:['気分の高ぶり','Elevated mood'],AC01:['新しい予定','New plans']}
  return names[id]?L(...names[id]):versioned(id)
 }
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2700)}
@@ -411,7 +413,7 @@ function browseWeek(step){
  toggleDates()
  $('pickDay').focus()
 }
-// The five starter examples have specific marks. Other questions use their
+// The original five starter examples have specific marks. Other questions use their
 // primary category, independent of language, schedule, order and answer.
 const journalSymbols={
  sleep:'M18.8 15.2A8.9 8.9 0 0 1 8.8 4.1 9.1 9.1 0 1 0 18.8 15.2Z M16.8 2.5Q16.8 6.3 13.3 6.7Q16.8 7.1 16.8 10.9Q17 7.1 20.6 6.7Q17 6.3 16.8 2.5Z',
@@ -607,6 +609,9 @@ function commitDailyAnswer(id,state,v,extra,advance){
  const kids=state==='answered'?bank.filter(x=>x.condition?.parent===id&&linked(x,date)&&done(x.id,date)&&!matches(x.condition,v)):[]
  if(kids.length&&!confirm(L('追加質問の回答を履歴だけに残し、集計から外しますか？','Keep follow-up answers in history only and exclude them from summaries?')))return
  // Changes after preview require selection again, including invalidated follow-ups.
+ if(date<=reportEnd&&date>=shift(reportEnd,1-reportDays)){
+  for(const key of [id,...kids.map(x=>x.id)])approvedReportIds.delete(key)
+ }
  const changedScope=date<=reportEnd&&date>=shift(reportEnd,1-reportDays)&&[id,...kids.map(x=>x.id)].reduce((changed,k)=>reportSet.delete(k)||changed,false)
  const at=dayKey(new Date())+' '+now()
  ;(log[date+'_'+id]??=[]).push({v,state,at,...extra,seconds:Math.round((Date.now()-openedAt)/1000)})

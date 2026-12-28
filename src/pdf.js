@@ -59,7 +59,7 @@ function pdfDocument(r,detailed=false){
     const d=g.stats.ds[i]
     if(g.kind==='text')return [d]
     const band=t.sleepBands?.find(b=>b.a[i]!=null)
-    const value=t.lanes?t.lanes.filter(l=>l.hits[i]).map(l=>l.title||l.label).join(', '):
+    const value=g.id==='MO15'?signedMood(v):t.lanes?t.lanes.filter(l=>l.hits[i]).map(l=>l.title||l.label).join(', '):
      t.bin?(v?L('はい','Yes'):L('いいえ','No')):t.clock?clockLabel(v):
      band?band.label+' '+sleepDuration(Math.round(v*60)):number(v)+' '+unit(get(g.id))
     return [d+'  '+value]

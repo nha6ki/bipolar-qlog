@@ -1,6 +1,6 @@
 // Stable, locale-independent input constraints for the S03-B built-ins.
-// W5.76 is the version of the Web contract, not a clinical scale version.
-const contractVersion='W5.76'
+// W5.78 is the version of the Web contract, not a clinical scale version.
+const contractVersion='W5.78'
 const numericTypes=new Map()
 for(const [ids,code,ja,en,min=0,max=999999999,step=1] of [
  ['SL01 WK02 RV04','hour','時間','h',0,24,.01],
