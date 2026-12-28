@@ -1402,15 +1402,9 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
 }
 
 @media screen{
- main#app{padding-bottom:20px}
  .brand .aboutButton{font:inherit;letter-spacing:inherit;padding:0;gap:inherit;white-space:inherit}
  .brand .aboutButton:hover span{text-decoration:underline;text-underline-offset:4px}
- #credits{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;
-  color:var(--mut);padding:2px 10px 24px;font-size:.86rem}
- #credits a,#credits button{display:inline-flex;align-items:center;min-height:44px;
-  color:inherit;font-size:inherit;text-underline-offset:3px}
- #credits .creditOpen{padding:0;gap:4px;font-weight:600;color:var(--teal)}
- #credits a:hover,#credits button:hover,.licenses a:hover{color:var(--accent)}
+ .licenses a:hover{color:var(--accent)}
  .licenses{font-size:.94rem;line-height:1.65;overflow-wrap:anywhere}
  .licenses a{color:var(--teal);text-underline-offset:3px}
  .creditBrand,.creditBy,.licenses .licenseText summary span{display:flex;align-items:center}
@@ -1434,9 +1428,6 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
  .licenses .sourceGroup small{margin-left:auto;font-size:.82rem;font-weight:500;color:var(--mut);white-space:nowrap}
  .licenses .sourceGroup .scaleSource{font-size:.89rem}
  @media (min-width:721px){#sheet:has(.licenses){width:min(560px,94vw)}}
-}
-@media screen and (max-width:920px){
- #credits{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 
 /* A bedtime is part of the sleep prompt, not another daily question. */

@@ -70,10 +70,6 @@ function renderDemoNotice(){
 }
 
 const creatorLink=()=>sourceLink('https://nha6ki.github.io/','Haruki Niwa')
-function renderCredits(){
- $('credits').innerHTML=`<span>© 2026 ${creatorLink()}</span>
- ${btn(L('ライセンス・出典','Licenses & sources')+I('next',14),'openLicenses()','creditOpen','aria-haspopup="dialog"')}`
-}
 function openLicenses(){
  const title=L('クレジットとライセンス','Credits and licenses')
  // Reflow hard-wrapped English paragraphs without changing the license terms.

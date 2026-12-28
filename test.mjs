@@ -3348,7 +3348,7 @@ for(const phrase of ['Permission is hereby granted','copies or substantial porti
 for(const page of [html,published]){
  assert(!page.includes('Bipolar Q-Log Web Demo License'))
  assert(page.includes('<meta name="author" content="Haruki Niwa">'))
- assert(page.includes('<footer id="credits"></footer>'))
+ assert(!page.includes('<footer id="credits"')&&!page.includes('renderCredits('))
  assert(page.includes('const projectLicense='+JSON.stringify(licenseText)+';'))
 }
 function creditTests(){
@@ -3358,13 +3358,13 @@ function creditTests(){
    bootDemo('?view='+view)
    const head=$('hd').innerHTML
    assert(head.includes('class="aboutButton" onclick="openLicenses()"')&&head.includes('aria-haspopup="dialog"'))
-   const credits=$('credits').innerHTML
-   assert(credits.includes('href="https://nha6ki.github.io/" target="_blank" rel="noopener noreferrer">Haruki Niwa'))
-   assert(credits.includes('openLicenses()')&&credits.includes(L('ライセンス','Licenses')))
+   assert(head.includes(L('Bipolar Q-Log のクレジットとライセンス','Bipolar Q-Log credits and licenses')))
+   assert(![head,$('app').innerHTML].some(s=>s.includes('© 2026')||s.includes('creditOpen')))
    const state=()=>JSON.stringify([tab,review,mode,log,recentForms(),reportSnapshot()])
    const previous=state()
    openLicenses()
    const content=$('sheet').innerHTML
+   assert(content.includes('© 2026 ')&&content.includes('href="https://nha6ki.github.io/" target="_blank" rel="noopener noreferrer">Haruki Niwa'))
    assert(content.replace(/\s+/g,' ').includes(E(projectLicense).replace(/\s+/g,' ')))
    assert(content.includes(L('独自の記録用質問','original code, diary questions')))
    assert(content.includes(L('埋め込み画像も含めてMITの対象外','embedded images, are excluded from MIT')))
@@ -3379,7 +3379,7 @@ function creditTests(){
    assert.equal(state(),previous)
   }
  }
- console.log('PASS W5.74 JA/EN creator link, offline license, six separate scale notices and unchanged report contents')
+ console.log('PASS JA/EN credits via logo only, creator link, offline license, six separate scale notices and unchanged report contents')
 }
 vm.runInNewContext(releaseCode+'\n;('+creditTests.toString()+')()',{
  ...context,document:{...document},Date:Clock,window:{addEventListener(){}},URL:{createObjectURL:b=>b.type}

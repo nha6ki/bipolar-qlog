@@ -337,7 +337,6 @@ function render(){
   themeButton()+languageSwitch+'</div>'
  $('hd').innerHTML='<div class="head">'+brand+(/*DEV*/invited?languageSwitch:/*END*/'<nav aria-label="'+L('メインメニュー','Main menu')+'">'+nav+'</nav>'+utilities)+'</div>'
  renderDemoNotice()
- renderCredits()
  /*DEV*/if(invited){
   $('app').innerHTML=trialIntro();return
  }/*END*/
