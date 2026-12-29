@@ -127,7 +127,7 @@
    }
   ],
   "condition": null,
-  "confirm_export": true,
+  "confirm_export": false,
   "s02_id": "",
   "entry": false
  },

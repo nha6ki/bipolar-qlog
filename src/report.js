@@ -17,10 +17,11 @@ function editReportMemo(value){
 }
 // Initialize each new range once. An explicit clear must survive navigation.
 let reportDefaultPending=true
-const approvedReportIds=new Set()
-function clearScope(defaultAll=false){
- reportDefaultPending=defaultAll
- approvedReportIds.clear()
+// Drop an automatic pick when its prompt leaves the active plan. Keep manual choices.
+const autoReportIds=new Set()
+function clearScope(useDefaults=false){
+ reportDefaultPending=useDefaults
+ autoReportIds.clear()
  releasePdf()
  reportSet.clear();reportScaleIds.clear();reportMode='summary'
  includeNote=false
@@ -75,37 +76,30 @@ function reportPeriod(){
 function setReportPeriod(end,n){
  if(!Number.isInteger(n)||n<1||n>90||end>today||end<shift(today,-89)||reportEnd===end&&n===reportDays)return
  const changed=reportSet.size||reportScaleIds.size||includeNote
- if(changed&&!confirm(L('期間を変更すると、日々の記録は全選択、評価尺度は全解除になります。メモは下書きに戻ります。変更しますか？','Change the date range? All daily entries will be selected, all assessment scales cleared and your note kept as a draft.')))return
+ if(changed&&!confirm(L('期間を変更すると、使用中の質問だけを選択し、評価尺度は全解除します。メモは下書きに戻ります。変更しますか？','Change the date range? Only active daily prompts will be selected, all assessment scales cleared and your note kept as a draft.')))return
  reportDays=n;reportEnd=end;clearScope(true);render()
  $('reportPeriod')?.focus?.({preventScroll:true})
 }
 function changeReport(i){setReportPeriod(reportEnd,reviewRanges[i])}
-function reportChoices(ids){
- const ds=days(reportEnd,reportDays),current=new Set(reviewIds())
- const active=ids.filter(id=>current.has(id)),other=ids.filter(id=>!current.has(id))
+function reportChoices(active,other){
+ const ds=days(reportEnd,reportDays)
  const choice=id=>{
   const count=ds.filter(d=>done(id,d)).length
   return `<label class="check diaryPick"><input type="checkbox" onchange="toggleReport(this,'${id}')" ${reportSet.has(id)?'checked':''}>
-  <span>${name(id)}${get(id).confirm_export?' <small class="pill demo">'+L('要確認','Confirm')+'</small>':''}</span>
+  <span>${name(id)}${reportCheckType(id)?' <small hidden class="pill demo" data-export-check="'+id+'">'+L('要確認','Confirm')+'</small>':''}</span>
   <small>${count+L('件',count===1?' entry':' entries')}</small></label>`
  }
- if(!ids.length)return `<p class="sub">${L('この期間に日々の記録はありません。','No daily entries in this period.')}</p>`
+ if(!active.length&&!other.length)return `<p class="sub">${L('この期間に日々の記録はありません。','No daily entries in this period.')}</p>`
  const past=other.map(choice).join('')
- return active.map(choice).join('')+(other.length&&active.length?
+ return active.map(choice).join('')+(other.length?
   `<details class="pastPicks" ${other.some(id=>reportSet.has(id))?'open':''}>
-  <summary>${L('現在使っていない質問','Inactive prompts')}<small id="pastCount"></small>${I('down',16)}</summary>${past}</details>`:past)
-}
-function selectDailyEntries(ids){
- reportDefaultPending=false
- for(const id of ids)reportSet.add(id)
+  <summary>${L('現在使っていない質問','Inactive prompts')}<small id="pastCount"></small>${I('down',16)}</summary>${past}</details>`:'')
 }
 function bulkReport(all){
- if(all)selectDailyEntries(reportIds())
- else{
-  reportDefaultPending=false
-  reportSet.clear()
-  approvedReportIds.clear()
- }
+ reportDefaultPending=false
+ autoReportIds.clear()
+ if(all)for(const id of reportIds())reportSet.add(id)
+ else reportSet.clear()
  render()
  $(all?'allReport':'clearReport')?.focus?.({preventScroll:true})
 }
@@ -126,22 +120,49 @@ function reportBulkHeader(isScale,empty=false){
  ${control(true,L('全選択','Select all'))}
  ${control(false,L('全解除','Clear all'))}</div></div>`
 }
-function approveReportItem(id){
- if(!get(id).confirm_export||approvedReportIds.has(id))return true
- if(!confirm(L('この項目の内容を出力対象にしますか？','Include this sensitive item in the report?')+'\n'+name(id)+(get(id).detail?L('（任意の詳細を含む）',' (including optional details)'):'')))return false
- approvedReportIds.add(id)
- return true
+// The legacy Android backup format marks every custom prompt. Use its actual type.
+function reportCheckType(id){
+ const q=get(id)
+ if(!custom[id]&&q.confirm_export)return 'always'
+ return q.answer.ja==='自由記述'||q.detail==='text'?'written':''
+}
+function checkReportAnswer(id,a,detailed){
+ if(a?.state!=='answered'||a.absence)return false
+ const type=reportCheckType(id)
+ if(type==='always')return true
+ if(!detailed||type!=='written')return false
+ return get(id).detail==='text'?a.v==='yes'&&!!a.detail:!!a.v
+}
+function approveReport(snapshot,detailed){
+ const labels=[]
+ for(const {id,rows} of snapshot.groups){
+  if(!rows.some(({a})=>checkReportAnswer(id,a,detailed)))continue
+  const label=get(id).question[lang]+(custom[id]?' · '+id:'')
+  labels.push('・'+label+(get(id).detail==='text'?L('（記述を含む）',' (including written details)'):''))
+ }
+ if(!labels.length)return true
+ const heading=L('次の項目をレポートに含めて出力しますか？','Include these items in the exported report?')
+ return confirm([heading,...labels].join('\n'))
 }
 function reportPage(){
  const ids=reportIds(),counts=reportScaleCounts()
- if(reportDefaultPending&&ids.length)selectDailyEntries(ids)
+ const current=new Set(reviewIds())
+ const active=ids.filter(id=>current.has(id)),other=ids.filter(id=>!current.has(id))
+ for(const id of autoReportIds)if(!current.has(id)){
+  reportSet.delete(id)
+  autoReportIds.delete(id)
+ }
+ if(reportDefaultPending&&active.length){
+  reportDefaultPending=false
+  for(const id of active)if(!reportSet.has(id)){reportSet.add(id);autoReportIds.add(id)}
+ }
  return title(L('診察用レポート','Appointment report'),L('診察で見せたい記録を選ぶと、プレビューが更新されます。','Select entries to update the report preview.'))+`
  <div id="reportEditor" role="region" aria-label="${L('掲載する記録の選択','Report selection')}" tabindex="-1">${reportPeriod()}</div>
  <div class="cols reportLayout">
  <section class="card reportSetup${ids.length+counts.size>9?' manyPicks':''}">
  ${reportBulkHeader(false,!ids.length)}
  ${btn(I('doc',17)+L('プレビューを見る','View preview'),"jumpReport('previewCard')",'secondary reportJump','id="reportJump" hidden')}
- <div class="diaryPicks">${reportChoices(ids)}</div>
+ <div class="diaryPicks">${reportChoices(active,other)}</div>
  ${appendixOptions(counts)}
  <details class="reportFold" ${reportedNote?'open':''}>
  <summary>${I('pencil',19)}${L('相談メモ','Discussion note')}<small id="memoState" role="status"></small>${I('down',18)}</summary>
@@ -166,10 +187,10 @@ function jumpReport(id){
  target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
 }
 function toggleReport(box,id){
+ autoReportIds.delete(id)
  reportDefaultPending=false
- if(box.checked&&!approveReportItem(id))box.checked=false
  if(box.checked)reportSet.add(id)
- else{reportSet.delete(id);approvedReportIds.delete(id)}
+ else reportSet.delete(id)
  reportPreview()
 }
 function reportPreview(){
@@ -177,6 +198,10 @@ function reportPreview(){
  $('pdfFormat').hidden=!r.rows&&!r.supplements.length
  if($('pdfFormat').hidden)$('pdfMode').value=reportMode='summary'
  const detail=$('pdfMode').value==='detail'
+ for(const badge of document.querySelectorAll('[data-export-check]')){
+  const id=badge.dataset.exportCheck
+  badge.hidden=!r.ds.some(d=>done(id,d)&&checkReportAnswer(id,last(id,d),detail))
+ }
  const hasText=r.groups.some(g=>g.kind==='text'||get(g.id).detail)
  $('pdfScope').hidden=!hasText
  $('pdfScope').textContent=!hasText?'':detail?

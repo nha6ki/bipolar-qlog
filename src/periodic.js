@@ -1,5 +1,5 @@
 // Standard questionnaires are fixed, optional and independent of the daily bank.
-const webVersion='W5.78'
+const webVersion='W5.79'
 const instruments=@SCALES@
 const scales=instruments.forms
 const moodForms=['phq4','phq9','gad7']

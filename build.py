@@ -45,6 +45,8 @@ diary=runpy.run_path('src/diary.py')
 diary['revise'](a)
 previous=copy.deepcopy(a)
 legacy=diary['consolidate'](a)
+# Original import flags predate separate summary/detail exports. Text is checked at output.
+for q in a+legacy:q['confirm_export']=q['id'] in {'IM08','IM09','FI02'}
 # Apply only to active diary prompts. Keep the import, retired items and scales intact.
 diary['apply_recall'](a,json.loads(read('recall.json')))
 # The original category labels form a bilingual dictionary. Never infer

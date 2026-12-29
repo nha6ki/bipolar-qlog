@@ -64,12 +64,12 @@ function showReportPdf(r){
  }catch(error){reportFailure(error)}
 }
 // Every output must match the last successfully previewed document.
-function readyPdf(){
+function readyPdf(approvedView=null){
  if(tab!==3||!pdfView||$('pdf').disabled||$('printButton').disabled)return null
  const snapshot=reportSnapshot()
  if(pdfView.key!==reportKey(snapshot)){reportFailure();return null}
- // Bulk checks never imply permission to export flagged prompts.
- if(!snapshot.groups.every(g=>approveReportItem(g.id)))return null
+ // One confirmation per export. Reuse it only for the same print operation and preview.
+ if(approvedView!==pdfView&&!approveReport(snapshot,!$('pdfFormat').hidden&&$('pdfMode').value==='detail'))return null
  return pdfView
 }
 function expandPdf(){
@@ -103,10 +103,10 @@ function changePdfPage(delta){
   }
  }catch(error){reportFailure(error)}
 }
-function prepareReportPrint(){
+function prepareReportPrint(approvedView=null){
  const host=$('print')
  try{
-  const view=readyPdf()
+  const view=readyPdf(approvedView)
   if(!view){host.innerHTML='';return}
   if(!host.firstElementChild){
    host.innerHTML=Array.from({length:view.doc.count},(_,i)=>
@@ -115,7 +115,7 @@ function prepareReportPrint(){
   return view
  }catch(error){reportFailure(error)}
 }
-let printing=false
+let printing=false,activePrintView=null
 async function printReport(){
  if(printing)return
  const view=prepareReportPrint()
@@ -130,9 +130,12 @@ async function printReport(){
     img.addEventListener('error',reject,{once:true})
    })
   }))
-  if(pdfView===view&&readyPdf()===view)window.print()
+  if(pdfView===view&&readyPdf(view)===view){
+   activePrintView=view
+   window.print()
+  }
  }catch{if(pdfView===view)reportFailure()}
- finally{printing=false}
+ finally{printing=false;activePrintView=null}
 }
-window.onbeforeprint=prepareReportPrint
+window.onbeforeprint=()=>prepareReportPrint(activePrintView)
 window.onafterprint=()=>$('print').innerHTML=''

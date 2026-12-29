@@ -17,11 +17,13 @@ Open the demo in your browser without an account or installation. To use it offl
 3. **[Review](https://nha6ki.github.io/bipolar-qlog/?lang=en&view=review)** — Compare daily charts, follow scores for each assessment, and find support resources.
 4. **[Report](https://nha6ki.github.io/bipolar-qlog/?lang=en&view=report)** — Choose a date range and the entries to include. Preview the report before saving a PDF or printing it.
 
+In **My questions**, open **Paused** and choose **Remove from list**. Earlier answers remain available in Review and Report. Use **Browse** to add the prompt again, including prompts you wrote yourself.
+
 Daily prompts ask about the day being recorded. Sleep is logged against the date you woke up. Each assessment keeps its own time frame. Earlier entries that describe a moment in time retain their original values.
 
 **Mood** is an optional daily check-in. Use 0 for your usual mood, −1 to −3 for feeling lower and +1 to +3 for feeling more elevated. It has no diagnostic cutoff. If both occur together, you can also use **Both moods at once**. Earlier low and elevated mood responses remain separate.
 
-When you first open a report or change the date range, all daily entries are selected and all assessment scales are unchecked. Each section has its own **Select all** and **Clear all** buttons. Include the discussion note separately. Flagged prompts require confirmation before export.
+When you first open a report or change the date range, only active daily prompts with entries in the period are selected. Inactive prompts and assessment scales start unchecked. Select inactive prompts individually or include them with **Select all** under daily entries. Each section has its own **Select all** and **Clear all** buttons. Include the discussion note separately. One confirmation at export covers gambling, sexual interest and the amount spent on unplanned purchases. Detailed reports also include written answers in that same check, including custom free text and optional notes about alcohol. No prompt appears when none of these are included.
 
 Reorder prompts within a time slot in **My questions**. Review and appointment reports, including both PDF formats, follow that order.
 

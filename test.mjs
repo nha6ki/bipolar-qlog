@@ -32,7 +32,7 @@ function checks(){
     }
   }
   assert.equal(bank.length,264)
-  assert.equal(bank.filter(q=>q.confirm_export).length,50)
+  assert.deepEqual(bank.filter(q=>q.confirm_export).map(q=>q.id).sort(),['FI02','IM08','IM09'])
   assert(!['AX10','EX08','IM10'].some(get))
   assert.equal(new Set(bank.map(q=>q.category.ja)).size,23)
   for(lang of ['ja','en']){
@@ -344,7 +344,7 @@ function reviewChecks(){
   toggleReport({checked:false},'SL01')
   assert(!$('pdf').disabled&&!$('printButton').disabled&&!$('preview').innerHTML.includes(question('SL01')))
   toggleReport(yes,'EX01');changeReport(1)
-  assert.deepEqual(selectedReport(),reportIds());assert(!includeNote&&!$('pdf').disabled);bulkReport(false)
+  assert.deepEqual(selectedReport(),reportIds().filter(id=>reviewIds().includes(id)));assert(!includeNote&&!$('pdf').disabled);bulkReport(false)
   assert.equal(reportedNote,'<memo-private>')
   toggleReport(yes,'SL01');$('val').type='number';$('val').value='2.75'
   saveAnswer('SL01','answered');assert(!reportSet.size)
@@ -353,33 +353,33 @@ function reviewChecks(){
   assert.equal(reportSnapshot().groups[0].rows[0].text,'=demo,"sample"\nline2')
   clearScope()
   const oldConfirm=confirm
-  let calls=0
-  for(const q of bank.filter(q=>q.confirm_export)){
-   const cond=q.condition
-   if(cond)log[today+'_'+cond.parent]=[{state:'answered',v:cond.operator==='excludes'?'1':cond.value}]
-   log[today+'_'+q.id]=[{state:'skip',v:null}]
-   const box={checked:true}
-   confirm=()=>{calls++;return false}
-   toggleReport(box,q.id)
-   assert(!box.checked&&!reportSet.size)
-   confirm=()=>{calls++;return true}
-   box.checked=true;toggleReport(box,q.id)
-   assert.equal(reportSnapshot().groups[0]?.id,q.id)
-   box.checked=false;toggleReport(box,q.id)
-   assert(!reportSnapshot().rows)
+  confirm=()=>{throw Error('Selection must not request export approval')}
+  for(const q of bank){
+   const a={state:'answered',v:'yes',detail:'FICTION'}
+   const always=['IM08','IM09','FI02'].includes(q.id)
+   assert.equal(checkReportAnswer(q.id,a,false),always,q.id)
+   assert.equal(checkReportAnswer(q.id,a,true),always||q.answer.ja==='自由記述'||q.id==='FD08',q.id)
+   assert(!checkReportAnswer(q.id,{state:'skip'},true))
   }
-  assert.equal(calls,100);confirm=oldConfirm
+  assert(!checkReportAnswer('FD08',{state:'answered',v:'yes'},true))
+  assert(!checkReportAnswer('FD08',{state:'answered',v:'no',detail:'OLD'},true))
+  for(const id of ['IM08','IM09','FI02','MD11','PH14']){
+   const box={checked:true}
+   toggleReport(box,id);assert(box.checked&&reportSet.has(id))
+   box.checked=false;toggleReport(box,id);assert(!reportSet.has(id))
+  }
+  confirm=oldConfirm
  }
- console.log('PASS JA/EN trends 7/14, gaps, correction, print preview, note scope, free text and 50 confirmations')
+ console.log('PASS JA/EN trends 7/14, gaps, correction, print preview, note scope, format-specific export checks across 264 prompts')
 }
 vm.runInNewContext('('+reviewChecks.toString()+')()',context)
 
-// W5.78. An intentional change must update version, expected digest and handoff notes.
+// W5.79. An intentional change must update version, expected digest and handoff notes.
 const {createHash}=await import('node:crypto')
 const spec=vm.runInNewContext('questionContract()',context)
-assert.equal(spec.version,'W5.78')
+assert.equal(spec.version,'W5.79')
 assert.equal(createHash('sha256').update(JSON.stringify(spec)).digest('hex'),
- 'dc93fb1061372df68011dbf65d5a74afcd78bdf3c3013d42200ae44b06d239a0')
+ '9a5da4a5b92ba664e0bcaf4e073bedcbd743ee34b88cdb53f8248cac8a0536ed')
 const expectedBank=['questions','daily-additions'].flatMap(file=>JSON.parse(fs.readFileSync('src/'+file+'.json','utf8')))
 const webLabels={
  AC12:['主な活動は特になかった','I had no main activity today'],
@@ -437,9 +437,10 @@ for(const q of original){
  assert.equal(JSON.stringify(spec.categories[q.id.slice(0,2)]),JSON.stringify(base.category))
  assert.equal(JSON.stringify(q.category),JSON.stringify(spec.categories[expected]))
  if(!q.merged_into)assert.equal(q.primary_category,expected)
- for(const key of ['id','answer','timing','entry','s02_id','confirm_export'])
+ for(const key of ['id','answer','timing','entry','s02_id'])
   assert.equal(JSON.stringify(q[key]),JSON.stringify(base[key]),q.id+' '+key)
  if(!['SL15','SL16','CP02','CP03','PS02','PS03','FI02','FI03','AX07'].includes(q.id))assert.equal(JSON.stringify(q.condition),JSON.stringify(base.condition))
+ assert.equal(q.confirm_export,['IM08','IM09','FI02'].includes(q.id),q.id)
  const opts=[...q.options,...(q.legacy_options||[])]
  for(const o of base.options){
   const found=opts.find(x=>x.code===o.code);assert(found,q.id)
@@ -775,7 +776,7 @@ function appearanceTests(){
     new Function(body)
    }
   }
-  assert.deepEqual(selectedReport(),reportIds());bulkReport(false)
+  assert.deepEqual(selectedReport(),reportIds().filter(id=>reviewIds().includes(id)));bulkReport(false)
   assert($('exportButtons').hidden&&$('exportHint').hidden&&$('exportSummary').hidden)
   assert($('preview').innerHTML.includes('previewPlaceholder'))
   reportSet.add('SL01');reportPreview()
@@ -1024,6 +1025,20 @@ function planEditorTests(){
   pausePrompt('SL01');assert(!$('sheet').open);assert(page().includes('pausedList'))
   assert.equal(active(today).length,2)
   toggleQ('SL01');assert(!page().includes('pausedList'));assert.equal(ans('SL01',today),7.5)
+  const originalPlan=plan.map(p=>({...p})),keepLog=JSON.stringify(log),savedConfirm=confirm
+  try{
+   confirm=()=>{throw Error('Cannot remove an active prompt')}
+   removePaused('SL01');assert.deepEqual(plan,originalPlan)
+   toggleQ('SL01');assert(page().includes('data-remove-paused="SL01"'))
+   confirm=()=>false;removePaused('SL01');assert(findPlan('SL01').paused)
+   confirm=()=>true;removePaused('SL01')
+   assert(!findPlan('SL01')&&!page().includes('pausedList'))
+   assert.equal(JSON.stringify(log),keepLog)
+   assert(reviewItems().past.includes('SL01')&&reportIds().includes('SL01'))
+   assert.equal(ans('SL01',today),7.5)
+   addQ('SL01');assert.equal(plan.filter(x=>x.id==='SL01').length,1)
+   assert.equal(JSON.stringify(log),keepLog)
+  }finally{confirm=savedConfirm;plan=originalPlan;render()}
   changeMode(5);move('MO02',-1);move('MO02',-1)
   assert.deepEqual(active(today).map(x=>x.id),['SL01','MO02','MO01'])
   assert(!page().includes('previewTopic('))
@@ -2104,7 +2119,7 @@ function appointmentReportTests(){
  for(const l of ['ja','en']){
   lang=l;bootDemo('?check=all&view=report')
   assert.equal(tab,3)
-  assert.deepEqual(selectedReport(),reportIds())
+  assert.deepEqual(selectedReport(),reportIds().filter(id=>reviewIds().includes(id)))
   assert.equal(reportScaleIds.size,0)
   bulkReport(false)
   assert(!reportSet.size&&!reportScaleIds.size&&!includeNote)
@@ -2138,7 +2153,7 @@ function appointmentReportTests(){
   assert(appendixOptions().includes('id="allScales"')&&appendixOptions().includes('id="clearScales"'))
   assert.equal((appendixOptions().match(/type="checkbox"/g)||[]).length,6)
   assert(!appendixOptions().includes('disabled'))
-  assert(!includeNote&&reportScaleIds.size===0&&reportSet.size===reportIds().length&&!$('pdf').disabled)
+  assert(!includeNote&&reportScaleIds.size===0&&reportSet.size===reportIds().filter(id=>reviewIds().includes(id)).length&&!$('pdf').disabled)
   assert.equal(reportedNote,'<draft>')
   reviewCalendar(true);pickReviewDate(shift(today,-1));closeSheet()
   assert.equal(reportDays,40);assert.equal(date,today)
@@ -2153,6 +2168,29 @@ function appointmentReportTests(){
  console.log('PASS W5.46 JA/EN report ranges, cancellation, selection reset, eligible scales, memo-only, score-only and demo link')
 }
 vm.runInNewContext('('+appointmentReportTests.toString()+')()',context)
+function reportDefaultsTests(){
+ for(lang of ['ja','en']){
+  reset();log={};plan=['MO01','MO02'].map(item)
+  for(const id of ['MO01','MO02','EN01'])log[today+'_'+id]=[{state:'answered',v:'3'}]
+  go(3)
+  assert.deepEqual(selectedReport(),['MO01','MO02'])
+  go(1);toggleQ('MO02');go(3)
+  assert.deepEqual(selectedReport(),['MO01'])
+  toggleReport({checked:true},'MO02');go(0);go(3)
+  assert.deepEqual(selectedReport(),['MO01','MO02'])
+  changeReport(1);assert.deepEqual(selectedReport(),['MO01'])
+  bulkReport(true);assert.deepEqual(selectedReport(),reportIds())
+  bulkReport(false);go(1);go(3);assert(!selectedReport().length)
+  plan=[];changeReport(2)
+  assert(!selectedReport().length&&$('exportButtons').hidden)
+  assert($('app').innerHTML.includes('class="pastPicks"'))
+  toggleReport({checked:true},'EN01');assert.deepEqual(selectedReport(),['EN01'])
+  assert(reportSnapshot().groups[0].stats.n===1)
+ }
+ reset()
+ console.log('PASS JA/EN active-only defaults, pause, manual picks, range reset, bulk controls and history only')
+}
+vm.runInNewContext('('+reportDefaultsTests.toString()+')()',context)
 function signedReportTests(){
  for(const l of ['ja','en']){
   lang=l;reset();log={};plan=['MO15','PH14'].map(item);reportedNote='DRAFT'
@@ -2170,15 +2208,31 @@ function signedReportTests(){
   assert.equal(reportSnapshot().groups[0].stats.value,L('−3 〜 +3','−3 to +3'))
   const ask=confirm
   try{
-   confirm=()=>false
-   assert(!readyPdf());assert(!prepareReportPrint());assert(!approvedReportIds.has('PH14'))
-   confirm=()=>true
-   assert(readyPdf());assert(approvedReportIds.has('PH14'))
+   confirm=()=>{throw Error('PH14 should never need approval')}
+   assert(readyPdf()&&prepareReportPrint())
+   for(const [id,v] of [['IM08','yes'],['IM09','3'],['FI02',0],['FD08','yes'],['MD11','FICTITIOUS']]){
+    log[today+'_'+id]=[{state:'answered',v,standalone:true,...(id==='FD08'?{detail:'EXAMPLE'}:{})}]
+   }
+   bulkReport(true)
+   for(const detailed of [false,true]){
+    $('pdfMode').value=detailed?'detail':'summary';reportPreview()
+    let calls=0
+    confirm=message=>{
+     calls++
+     for(const id of ['IM08','IM09','FI02'])assert(message.includes(get(id).question[lang]))
+     for(const id of ['MD11','FD08'])assert.equal(message.includes(get(id).question[lang]),detailed)
+     assert(!message.includes(get('PH14').question[lang])&&!message.includes('FICTITIOUS')&&!message.includes('EXAMPLE'))
+     return calls>1
+    }
+    assert(!readyPdf());assert.equal(calls,1)
+    assert(readyPdf());assert.equal(calls,2)
+   }
+   for(const id of ['IM08','IM09','FI02','MD11','FD08'])delete log[today+'_'+id]
   }finally{confirm=ask}
   bulkReport(false);go(0);go(3)
   assert(!reportSet.size&&!reportScaleIds.size&&!readyPdf())
   bulkReport(true)
-  assert(!approvedReportIds.size&&!includeNote&&reportSet.size===2)
+  assert(!includeNote&&reportSet.size===2)
   reset()
  }
  console.log('PASS JA/EN signed endpoints, neutral, default all, clear across tabs, memo exclusion and export consent')
@@ -2624,7 +2678,7 @@ function diaryAudit(){
   if(codes)assert.equal(spec.codes.join(''),codes,id)
   else assert.equal(spec.min,0)
  }
- assert(get('PH14').confirm_export)
+ assert(!get('PH14').confirm_export)
 
  for(lang of ['ja','en']){
   bootDemo('?view=questions');assert.equal(tab,1);assert.equal(mode,0)
@@ -3413,7 +3467,7 @@ async function reportSafetyTests(){
   assert(!includeNote&&!reportSnapshot().note&&!$('includeMemo').checked)
   assert.equal(reportedNote,'second')
   setReportPeriod(shift(today,-2),7)
-  assert.deepEqual(selectedReport(),reportIds());assert.equal(reportScaleIds.size,0)
+  assert.deepEqual(selectedReport(),reportIds().filter(id=>reviewIds().includes(id)));assert.equal(reportScaleIds.size,0)
   returnToday();go(3)
   assert.equal(reportEnd,shift(today,-2))
   assert.equal(reportedNote,'second')

@@ -17,8 +17,8 @@ const checkCases=[
   'SL14だけを追加して単独で表示されることを確認。回答前にSL13も追加し、「はい」と答えてSL14を記録。SL13を「いいえ」に訂正して確認後、再度「はい」にするとSL14は未回答。',
   'Add SL14 alone and verify it appears. Before answering, add SL13, answer Yes, then log SL14. Change SL13 to No and confirm. Change it back to Yes and verify SL14 needs a new answer.'],
  ['M6','長文と出力の確認','Long text and confirmation',
-  '「質問」→「質問を探す」でMD11を追加。文字を拡大し、架空の長文を改行して入力する。変換で保存されず、保存ボタンまで移動できる。レポートでMD11を選び確認を断ると、出力に入らない。',
-  'Add MD11 under Questions → Browse. Enlarge text and type several lines of fictional text. Check that composing text does not save it and Save is reachable. Save, then select MD11 in Report and decline. It stays excluded.'],
+  '「質問」→「質問を探す」でMD11を追加。文字を拡大し、架空の長文を改行して入力する。変換で保存されず、保存ボタンまで移動できる。詳細版でMD11を選び、保存時の確認を断ると、保存されない。',
+  'Add MD11 under Questions → Browse. Enlarge text and type several lines of fictional text. Check that composing text does not save it and Save is reachable. Select MD11 in a detailed report and decline at export. No file is saved.'],
  ['M7','PDF・印刷','PDF and print',
   '「端末での動作確認」で56日分の初期状態に戻し、7日で睡眠・外出・気分の落ち込みだけを選択。3項目20件。相談メモに「見本」と入力して掲載を選ぶ。要約版・詳細版のPDFと印刷にメモがあることを確認する。文字と改ページも確認する。',
   'Restore the 56-day sample in Device checks. For 7 days select only Sleep duration, Going out and Low mood. Expect 3 prompts, 20 entries. Include a note “Example”. Verify the note in both summary and detailed PDFs and in print. Check characters and page breaks.'],
@@ -178,6 +178,7 @@ function questionContract(){
   value_types:{sleep_interval:'{bed:string,wake:string,minutes:integer}',binary:'string',ordinal:'string',single:'string',multiple:'string[]',number:'number',local_datetime:'string',text:'string'},
   enrollment:'Independent per question. Apply conditions only on dates with both prompts scheduled. A skipped prerequisite allows standalone entry.',
   absence:'Standalone explicit response: state=answered, v=null, absence=prompt.absence.code. Count as answered, never as a time, score or zero.',
+  export_check:'Confirm once per export for answered confirm_export prompts. Also check written answers and optional text included in detailed reports.',
   categories:categoryLabels,
   merged:Object.fromEntries(legacyBank.map(q=>[q.id,q.merged_into])),
   prompts:bank.map(q=>({...q,version:contractVersion,input:inputSpec(q)}))

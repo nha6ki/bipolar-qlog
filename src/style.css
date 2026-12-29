@@ -630,8 +630,10 @@ summary,.tagbtn,.tabset button,.chips button,.mini,.hero button{min-height:44px}
  .promptPlan .planFold{padding:0 19px}
  .planFold summary{font-weight:600;font-size:1rem}
  .pausedRow{border-top:1px solid var(--line)}
- .pausedRow .promptEdit{border:0;min-width:0;flex:1;padding-inline:0}
- .pausedRow .mini{flex:none}
+ .pausedRow .promptEdit{border:0;min-width:0;padding:12px 0 5px}
+ .pausedActions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:10px}
+ .pausedActions .mini{min-height:44px}
+ .pausedActions .link{color:var(--danger)}
  .pausedRow .editMark span{display:none}
  .backPlan{padding-inline:0;gap:4px}
  .libraryView .title{gap:8px;margin-bottom:14px}

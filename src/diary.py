@@ -356,7 +356,7 @@ def review_page(previous,bank,labels,why,topics):
   hint='<p class="tip">'+escape(q['hint']['ja'])+'</p>' if 'hint' in q else ''
   if 'absence' in q:hint+='<p class="tip">単独での回答時は「'+escape(q['absence']['ja'])+'」も選べます。</p>'
   if key=='FI02':hint+='<p class="tip">金額だけを記録する場合、買わなかった日は0円と記録できます。</p>'
-  safety=' · 出力時に確認' if q['confirm_export'] else ''
+  safety=' · 出力時に確認' if q['confirm_export'] else ' · 記述を掲載するときに確認' if q['answer']['ja']=='自由記述' or q.get('detail')=='text' else ''
   primary=q['primary_category']
   other=q['related_categories']
   former=old[key]['category']['ja']
@@ -401,7 +401,7 @@ p.why{color:#193f3a;margin-bottom:6px}article small{display:block;color:#805823;
 form{flex-wrap:wrap;z-index:1}select{max-width:31%}input{min-width:100px}
 @media(max-width:760px){form a{display:none}input{flex:1 0 70%}output{order:1}select{order:2;max-width:100%;width:40%;flex:auto}section,article{scroll-margin:128px}}
 </style>
-<header id="top"><small>BIPOLAR Q-LOG　 /　 W5.78</small><h1>日々の質問の分類とおすすめ</h1>
+<header id="top"><small>BIPOLAR Q-LOG　 /　 W5.79</small><h1>日々の質問の分類とおすすめ</h1>
 <p>23カテゴリ・全264問　｜　関連カテゴリあり """+str(cross)+"""問　｜　主カテゴリ変更 """+str(moved)+"""問</p></header>
 <p>各質問を、回答する内容に最も近い主カテゴリに一度だけ掲載しています。関連カテゴリは一緒に探したいテーマを最大2つ選びました。絞り込みではどちらも対象です。関連づけは医学的な因果関係や診断を示しません。定期評価と自作質問は対象外です。</p>
 """+guide+"""<details id="independent"><summary>1問ずつ選ぶときの表示条件</summary>

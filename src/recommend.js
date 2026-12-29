@@ -59,7 +59,27 @@ function planRow(x,rows,i,sorting){
  const edit='<span class="editMark">'+I('pencil',17)+'<span>'+L('編集','Edit')+'</span></span>'
  const detail=btn(label+edit,"config('"+id+"')",'promptEdit','data-plan="'+id+'" aria-label="'+L('編集','Edit')+' · '+versioned(id)+' · '+meta.join(' · ')+'"')
  if(!x.paused)return detail
- return '<div class="flex pausedRow">'+detail+btn(L('再開','Resume'),"toggleQ('"+id+"')",'outline mini')+'</div>'
+ const resume=btn(L('再開','Resume'),"toggleQ('"+id+"')",'outline mini','aria-label="'+L('再開','Resume')+' · '+name(id)+'"')
+ const remove=btn(L('一覧から削除','Remove from list'),"removePaused('"+id+"')",'link mini','data-remove-paused="'+id+'" aria-label="'+L('一覧から削除','Remove from list')+' · '+name(id)+'"')
+ return '<div class="pausedRow">'+detail+'<div class="pausedActions">'+remove+resume+'</div></div>'
+}
+// Only remove plan membership. Keep the prompt, previous schedules and answers.
+function removePaused(id){
+ const x=findPlan(id)
+ if(!x?.paused)return
+ const label=get(id).question[lang]
+ if(!confirm(L('「'+label+'」を休止中の一覧から削除しますか？\n過去の回答は残ります。「質問を探す」から再追加できます。',
+  'Remove “'+label+'” from the paused list?\nYour entries will be kept. You can add it again from Browse.')))return
+ const index=plan.indexOf(x)
+ plan=plan.filter(p=>p!==x)
+ const next=plan.slice(index).find(p=>p.paused)||plan.filter(p=>p.paused).at(-1)
+ render()
+ const list=$('pausedList')
+ if(next&&list){
+  list.open=true
+  list.querySelector?.('[data-plan="'+next.id+'"]')?.focus?.()
+ }else $('browsePrompts')?.focus?.({preventScroll:true})
+ toast(L('一覧から削除しました。回答は残っています。','Removed from the list. Your entries are still available.'))
 }
 function libraryPanel(){
  const all=availableQuestions(),n=all.length,groups=new Set(all.map(primaryCategory)).size
@@ -69,7 +89,7 @@ function libraryPanel(){
  <p>${L(groups+'カテゴリ・全'+n+'問',n+' prompts in '+groups+' categories')}</p></div>
  <div class="books" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
  <div class="catalogActions">
- ${btn(I('search',18)+L('質問を探す','Browse'),'changeMode(0)','primary')}
+ ${btn(I('search',18)+L('質問を探す','Browse'),'changeMode(0)','primary','id="browsePrompts"')}
  ${btn(I('star',18,stars>0)+L('お気に入り','Favorites')+(stars?' '+stars:''),'changeMode(2)','outline')}
  </div></section>`
 }

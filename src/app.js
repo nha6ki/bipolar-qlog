@@ -51,7 +51,7 @@ function reset(showExample=false){
  comparison=null;compareDraft.clear()
  today=dayKey(new Date());savedPlans.clear();resetPeriodic();diaryStart=null
  search=category='';$('print').innerHTML='';selection=[]
- custom={};serial=0;favs=new Set();log={};reportSet=new Set();reportDefaultPending=true;approvedReportIds.clear();includeNote=false;reportedNote=''
+ custom={};serial=0;favs=new Set();log={};reportSet=new Set();autoReportIds.clear();reportDefaultPending=true;includeNote=false;reportedNote=''
  archive=['SL01','SL03','EX01','EN01','MO01','MO02'].map(item);plan=starterIds.map(item)
  range=reportDays=7;date=reportEnd=today;reportMode='summary';review=0;mode=4;resetAdvice()
  if(showExample){diaryStart=shift(today,-55);seedWalkthrough();return}
@@ -609,9 +609,6 @@ function commitDailyAnswer(id,state,v,extra,advance){
  const kids=state==='answered'?bank.filter(x=>x.condition?.parent===id&&linked(x,date)&&done(x.id,date)&&!matches(x.condition,v)):[]
  if(kids.length&&!confirm(L('追加質問の回答を履歴だけに残し、集計から外しますか？','Keep follow-up answers in history only and exclude them from summaries?')))return
  // Changes after preview require selection again, including invalidated follow-ups.
- if(date<=reportEnd&&date>=shift(reportEnd,1-reportDays)){
-  for(const key of [id,...kids.map(x=>x.id)])approvedReportIds.delete(key)
- }
  const changedScope=date<=reportEnd&&date>=shift(reportEnd,1-reportDays)&&[id,...kids.map(x=>x.id)].reduce((changed,k)=>reportSet.delete(k)||changed,false)
  const at=dayKey(new Date())+' '+now()
  ;(log[date+'_'+id]??=[]).push({v,state,at,...extra,seconds:Math.round((Date.now()-openedAt)/1000)})
@@ -723,7 +720,7 @@ function config(id){
  modal(L('質問の詳細','Prompt details'),`<div class="stack"><small>${id} · ${classification}</small><h3>${question(id)}</h3><div class="info">${inputLabel(q)}　${txt(q.values)}${q.absence?'<br>'+L('単独で使う場合は「'+txt(q.absence)+'」も選べます。','On its own, you can also select “'+txt(q.absence)+'”.'):''}</div>${q.hint?'<small>'+txt(q.hint)+'</small>':''}
  ${c?'<small>'+conditionNote(q)+'</small>':''}
  ${'<label>'+L('回答する時間帯','Schedule')+'<select class="full" id="slot" onchange="weekField()">'+slots().map((s,i)=>opt(i,s,p.slot)).join('')+'</select></label><select class="full" id="wd" aria-label="'+L('曜日','Weekday')+'">'+Array.from({length:7},(_,i)=>opt(i,fmt(shift(today,i-dow(today)),{weekday:'long'}),p.weekday)).join('')+'</select>'}
- ${q.confirm_export?'<p class="alert">'+L('出力時は項目ごとの確認が必要です。','Extra confirmation is required to share this entry.')+'</p>':''}
+ ${reportCheckType(id)?'<p class="alert">'+(reportCheckType(id)==='always'?L('レポート出力時に確認します。','You’ll be asked before exporting this item.'):L('記述を詳細版に載せるときに確認します。','You’ll be asked before exporting written answers in a detailed report.'))+'</p>':''}
  ${custom[id]?btn(L('新版を作成','Create revision'),"newQ('"+id+"')",'outline'):''}
  <div class="saveRow">${inUse?btn(L('休止する','Pause'),"pausePrompt('"+id+"')",'link skipAction'):''}
  ${btn(inUse?L('保存','Save'):existing?L('再開','Resume'):L('追加','Add'),"applyQ('"+id+"')",'primary')}</div></div>`)
@@ -740,7 +737,7 @@ function newQ(old=''){
  if(dirty&&!confirm(L('保存していない設定を破棄しますか？','Discard unsaved settings?')))return
  let q=custom[old],t=q?.answer.ja||'二択'
  modal(L('自分で質問を作る','New custom prompt'),`<form id="newForm" class="stack" onsubmit="createQ(event,'${old}')">
- ${old?'<p class="info">'+L('元の質問は休止し、記録は旧版に残します。','The old version will be paused. Its entries will remain separate.')+'</p>':''}
+ ${old?'<p class="info">'+L('元の質問は新版に置き換わります。過去の回答は旧版に残ります。','The new version replaces this prompt. Earlier entries stay with the old version.')+'</p>':''}
  <label>${L('質問文','Prompt')}<input id="customName" required maxlength="100" value="${E(q?.question.ja||'')}"></label>
  <label>${L('回答形式','Answer type')}<select id="customType" onchange="customFields()">${qqTypes.map((k,i)=>opt(k,L(k,['Yes or no','5 points','7 points','Number','Date and time','Minutes','Single choice','Multiple choice','Text'][i]),t)).join('')}</select></label>
  <label id="unitBox">${L('単位','Unit')}<input id="customUnit" maxlength="12" value="${E(q?.unit||'')}"></label>
@@ -761,7 +758,7 @@ function createQ(e,old){
  }
  let id='UQ'+(++serial),aen=['Yes or no','5 points','7 points','Number','Date and time','Minutes','Single choice','Multiple choice','Text'][qqTypes.indexOf(t)]
  custom[id]={id,question:{ja:promptText,en:promptText},answer:{ja:t,en:aen},category:{ja:'自作',en:'Custom'},values:{ja:o.length?o.map(x=>x.ja).join('／'):t==='時間'?'0〜1440分・整数':t==='数値'?'0以上・小数可 '+unit:t,en:o.length?o.map(x=>x.en).join(' / '):t==='時間'?'0–1440 minutes':t==='数値'?'Non-negative '+unit:aen},unit,options:o,timing:{ja:'随時'},confirm_export:true,previous:old}
- let x=addQ(id);if(old){let p=findPlan(old);p.paused=true;custom[old].retired=true;plan=plan.filter(x=>x.id!==old);x.slot=p.slot;x.weekday=p.weekday}
+ let x=addQ(id);if(old){const p=findPlan(old);custom[old].retired=true;plan=plan.filter(x=>x.id!==old);if(p){x.slot=p.slot;x.weekday=p.weekday}}
  changeMode(4);config(id)
 }
 function recorded(end,n){
